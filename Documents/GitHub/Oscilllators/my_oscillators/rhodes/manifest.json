@@ -1,0 +1,38 @@
+{
+    "header": {
+        "platform": "minilogue-xd",
+        "module": "osc",
+        "api": "1.1-0",
+        "dev_id": 0,
+        "prg_id": 0,
+        "version": "1.2-0",
+        "name": "Rhodes V29",
+        "num_param": 4,
+        "params": [
+            [
+                "Rotary Depth",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Rotary Speed",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Drive",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Sub Mix",
+                0,
+                100,
+                "%"
+            ]
+        ]
+    }
+}

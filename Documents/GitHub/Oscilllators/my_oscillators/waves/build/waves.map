@@ -1,0 +1,264 @@
+Archive member included to satisfy reference by file (symbol)
+
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o (memset)
+
+Discarded input sections
+
+ .group         0x0000000000000000        0xc /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+SRAM             0x0000000020000000 0x0000000000008000 xr
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+LOAD /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+
+.hooks          0x0000000020000000       0x40
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _hooks_start = .
+ *(.hooks)
+ .hooks         0x0000000020000000       0x40 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+                0x0000000020000040                . = ALIGN (0x4)
+                0x0000000020000040                _hooks_end = .
+
+.init_array     0x0000000020000040        0x4
+                0x0000000020000040                . = ALIGN (0x4)
+                0x0000000020000040                PROVIDE (__init_array_start = .)
+ *(SORT_BY_NAME(.init_array.*))
+ *(.init_array*)
+ .init_array    0x0000000020000040        0x4 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+                0x0000000020000044                . = ALIGN (0x4)
+                0x0000000020000044                PROVIDE (__init_array_end = .)
+
+.text           0x0000000020000048      0x838
+                0x0000000020000048                . = ALIGN (0x4)
+                0x0000000020000048                _text_start = .
+ *(.text)
+ .text          0x0000000020000048       0x5c /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+                0x000000002000004c                _hook_value
+                0x0000000020000050                _hook_mute
+                0x0000000020000056                _entry
+ .text          0x00000000200000a4      0x5e8 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+                0x00000000200000a4                _hook_init
+                0x00000000200000a6                _hook_cycle
+                0x0000000020000504                _hook_on
+                0x0000000020000518                _hook_off
+                0x000000002000051a                _hook_param
+ .text          0x000000002000068c        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+ *(.text.*)
+ .text._ZN5Waves5StateC2Ev
+                0x000000002000068c       0x60 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+                0x000000002000068c                Waves::State::State()
+                0x000000002000068c                Waves::State::State()
+ .text.startup  0x00000000200006ec       0xe8 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+ .text.memset   0x00000000200007d4       0xa4 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+                0x00000000200007d4                memset
+ .text.memset.__stub
+                0x0000000020000878        0x8 linker stubs
+ *(.glue_7)
+ .glue_7        0x0000000020000880        0x0 linker stubs
+ *(.glue_7t)
+ .glue_7t       0x0000000020000880        0x0 linker stubs
+ *(.gcc*)
+                0x0000000020000880                . = ALIGN (0x4)
+                0x0000000020000880                _text_end = .
+
+.vfp11_veneer   0x0000000020000880        0x0
+ .vfp11_veneer  0x0000000020000880        0x0 linker stubs
+
+.v4_bx          0x0000000020000880        0x0
+ .v4_bx         0x0000000020000880        0x0 linker stubs
+
+.iplt           0x0000000020000880        0x0
+ .iplt          0x0000000020000880        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+
+.rel.dyn        0x0000000020000880        0x0
+ .rel.iplt      0x0000000020000880        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+
+.rodata         0x0000000020000880        0x0
+                0x0000000020000880                . = ALIGN (0x4)
+                0x0000000020000880                _rodata_start = .
+ *(.rodata)
+ *(.rodata.*)
+                0x0000000020000880                . = ALIGN (0x4)
+                0x0000000020000880                _rodata_end = .
+
+.data           0x0000000020000880        0x0
+                0x0000000020000880                . = ALIGN (0x8)
+                0x0000000020000880                _data_start = .
+ *(.data)
+ .data          0x0000000020000880        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+ .data          0x0000000020000880        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+ .data          0x0000000020000880        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+ *(.data.*)
+                0x0000000020000880                . = ALIGN (0x8)
+                0x0000000020000880                _data_end = .
+
+.igot.plt       0x0000000020000880        0x0
+ .igot.plt      0x0000000020000880        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+
+.bss            0x0000000020000880       0x90
+                0x0000000020000880                . = ALIGN (0x4)
+                0x0000000020000880                _bss_start = .
+ *(.bss)
+ .bss           0x0000000020000880        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+ .bss           0x0000000020000880       0x90 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+ .bss           0x0000000020000910        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+ *(.bss.*)
+ *(COMMON)
+                0x0000000020000910                . = ALIGN (0x4)
+                0x0000000020000910                _bss_end = .
+
+.ARM.extab      0x0000000020000910        0x0
+                0x0000000020000910                . = ALIGN (0x4)
+                0x0000000020000910                __extab_start = .
+ *(.ARM.extab* .gnu.linkonce.armextab.*)
+                0x0000000020000910                . = ALIGN (0x4)
+                0x0000000020000910                __extab_end = .
+
+.ARM.exidx      0x0000000020000910        0x0
+                0x0000000020000910                __exidx_start = .
+ *(.ARM.exidx* .gnu.linkonce.armexidx.*)
+                0x0000000020000910                __exidx_end = .
+
+.eh_frame_hdr   0x0000000020000910        0x0
+                0x0000000020000910                . = ALIGN (0x4)
+                0x0000000020000910                _eh_frame_hdr_start = .
+ *(.eh_frame_hdr)
+                0x0000000020000910                . = ALIGN (0x4)
+                0x0000000020000910                _eh_frame_hdr_end = .
+
+.eh_frame       0x0000000020000910        0x0
+                0x0000000020000910                . = ALIGN (0x4)
+                0x0000000020000910                _eh_frame_start = .
+ *(.eh_frame)
+                0x0000000020000910                . = ALIGN (0x4)
+                0x0000000020000910                _eh_frame_end = .
+LOAD /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/ld/osc_api.syms
+                0x000000000800f000                k_osc_api_version = 0x800f000
+                0x000000000800f004                k_osc_api_platform = 0x800f004
+                0x000000000800f100                midi_to_hz_lut_f = 0x800f100
+                0x000000000800f360                sqrtm2log_lut_f = 0x800f360
+                0x000000000800f764                tanpi_lut_f = 0x800f764
+                0x000000000800fb68                log_lut_f = 0x800fb68
+                0x000000000800ff6c                bitres_lut_f = 0x800ff6c
+                0x0000000008010170                wt_par_lut_f = 0x8010170
+                0x0000000008010f8c                wt_par_notes = 0x8010f8c
+                0x0000000008010f94                wt_sqr_lut_f = 0x8010f94
+                0x0000000008011db0                wt_sqr_notes = 0x8011db0
+                0x0000000008011db8                wt_saw_lut_f = 0x8011db8
+                0x0000000008012bd4                wt_saw_notes = 0x8012bd4
+                0x0000000008012bdc                wt_sine_lut_f = 0x8012bdc
+                0x0000000008012de0                schetzen_lut_f = 0x8012de0
+                0x0000000008012fe4                cubicsat_lut_f = 0x8012fe4
+                0x00000000080131e8                wavesA = 0x80131e8
+                0x000000000801546c                wavesB = 0x801546c
+                0x00000000080174ec                wavesC = 0x80174ec
+                0x000000000801915c                wavesD = 0x801915c
+                0x000000000801abc4                wavesE = 0x801abc4
+                0x000000000801ca3c                wavesF = 0x801ca3c
+                0x000000000801eabc                _osc_mcu_hash = 0x801eabc
+                0x000000000801eac8                _osc_bl_saw_idx = 0x801eac8
+                0x000000000801ebb0                _osc_bl_sqr_idx = 0x801ebb0
+                0x000000000801ec98                _osc_bl_par_idx = 0x801ec98
+                0x000000000801ed80                _osc_rand = 0x801ed80
+                0x000000000801edb8                _osc_white = 0x801edb8
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a
+START GROUP
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m+fp/hard/libgcc.a
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a
+END GROUP
+OUTPUT(/Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/waves.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000     0x38c4
+ .debug_info    0x0000000000000000      0x5b9 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+ .debug_info    0x00000000000005b9     0x330b /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+
+.debug_abbrev   0x0000000000000000      0x816
+ .debug_abbrev  0x0000000000000000      0x227 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+ .debug_abbrev  0x0000000000000227      0x5ef /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+
+.debug_loc      0x0000000000000000     0x1326
+ .debug_loc     0x0000000000000000       0x91 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+ .debug_loc     0x0000000000000091     0x1295 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+
+.debug_aranges  0x0000000000000000       0x50
+ .debug_aranges
+                0x0000000000000000       0x20 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+ .debug_aranges
+                0x0000000000000020       0x30 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+
+.debug_ranges   0x0000000000000000      0x5f8
+ .debug_ranges  0x0000000000000000       0x18 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+ .debug_ranges  0x0000000000000018      0x5e0 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+
+.debug_line     0x0000000000000000     0x120c
+ .debug_line    0x0000000000000000      0x2d2 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+ .debug_line    0x00000000000002d2      0xf3a /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+
+.debug_str      0x0000000000000000     0x17fe
+ .debug_str     0x0000000000000000      0x42d /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+                                        0x4ae (size before relaxing)
+ .debug_str     0x000000000000042d     0x13d1 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+                                       0x1680 (size before relaxing)
+
+.comment        0x0000000000000000       0x49
+ .comment       0x0000000000000000       0x49 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+                                         0x4a (size before relaxing)
+ .comment       0x0000000000000049       0x4a /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+
+.ARM.attributes
+                0x0000000000000000       0x34
+ .ARM.attributes
+                0x0000000000000000       0x34 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+ .ARM.attributes
+                0x0000000000000034       0x34 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+ .ARM.attributes
+                0x0000000000000068       0x34 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+
+.debug_frame    0x0000000000000000      0x1cc
+ .debug_frame   0x0000000000000000       0xa0 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+ .debug_frame   0x00000000000000a0      0x100 /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+ .debug_frame   0x00000000000001a0       0x2c /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+
+Cross Reference Table
+
+Symbol                                            File
+Waves::State::State()                             /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+Waves::State::State()                             /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+__init_array_end                                  /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+__init_array_start                                /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+_bss_end                                          /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+_bss_start                                        /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+_entry                                            /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+_hook_cycle                                       /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+_hook_init                                        /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+_hook_mute                                        /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+_hook_off                                         /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+_hook_on                                          /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+_hook_param                                       /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+_hook_value                                       /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+_osc_white                                        /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+bitres_lut_f                                      /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+memset                                            /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/_unit.o
+midi_to_hz_lut_f                                  /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+tanpi_lut_f                                       /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+wavesA                                            /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+wavesB                                            /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+wavesC                                            /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+wavesD                                            /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+wavesE                                            /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o
+wavesF                                            /Users/paul/Documents/GitHub/Oscilllators/my_oscillators/waves/build/obj/waves.o

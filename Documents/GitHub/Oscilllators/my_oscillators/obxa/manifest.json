@@ -1,0 +1,50 @@
+{
+    "header": {
+        "platform": "minilogue-xd",
+        "module": "osc",
+        "api": "1.1-0",
+        "dev_id": 0,
+        "prg_id": 0,
+        "version": "1.0-0",
+        "name": "OB-Xa",
+        "num_param": 6,
+        "params": [
+            [
+                "Detune",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Slop",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Drift",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Mix",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Vibrato",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Drive",
+                0,
+                100,
+                "%"
+            ]
+        ]
+    }
+}

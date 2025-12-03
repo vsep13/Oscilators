@@ -1,0 +1,706 @@
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 6
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"dispersion.cpp"
+  14              		.text
+  15              		.section	.sdram,"aw"
+  16              		.align	2
+  17              		.type	_ZL11s_delay_ram, %object
+  18              		.size	_ZL11s_delay_ram, 384000
+  19              	_ZL11s_delay_ram:
+  20 0000 00000000 		.space	384000
+  20      00000000 
+  20      00000000 
+  20      00000000 
+  20      00000000 
+  21              		.bss
+  22              		.align	2
+  23              	_ZL12s_dispersion:
+  24 0000 00000000 		.space	20
+  24      00000000 
+  24      00000000 
+  24      00000000 
+  24      00000000 
+  25              		.size	_ZL12s_dispersion, 20
+  26              		.text
+  27              		.align	1
+  28              		.p2align 2,,3
+  29              		.global	_ZN10Dispersion4InitEmm
+  30              		.syntax unified
+  31              		.thumb
+  32              		.thumb_func
+  33              		.type	_ZN10Dispersion4InitEmm, %function
+  34              	_ZN10Dispersion4InitEmm:
+  35              		.fnstart
+  36              	.LFB452:
+  37              		@ args = 0, pretend = 0, frame = 24
+  38              		@ frame_needed = 1, uses_anonymous_args = 0
+  39              		@ link register save eliminated.
+  40 0000 80B4     		push	{r7}
+  41 0002 87B0     		sub	sp, sp, #28
+  42 0004 00AF     		add	r7, sp, #0
+  43 0006 F860     		str	r0, [r7, #12]
+  44 0008 B960     		str	r1, [r7, #8]
+  45 000a 7A60     		str	r2, [r7, #4]
+  46 000c FB68     		ldr	r3, [r7, #12]
+  47 000e 144A     		ldr	r2, .L5
+  48 0010 DA60     		str	r2, [r3, #12]
+  49 0012 FB68     		ldr	r3, [r7, #12]
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s 			page 2
+
+
+  50 0014 0022     		movs	r2, #0
+  51 0016 1A61     		str	r2, [r3, #16]
+  52 0018 FB68     		ldr	r3, [r7, #12]
+  53 001a 4FF07C52 		mov	r2, #1056964608
+  54 001e 1A60     		str	r2, [r3]	@ float
+  55 0020 FB68     		ldr	r3, [r7, #12]
+  56 0022 4FF07C52 		mov	r2, #1056964608
+  57 0026 5A60     		str	r2, [r3, #4]	@ float
+  58 0028 FB68     		ldr	r3, [r7, #12]
+  59 002a 4FF07C52 		mov	r2, #1056964608
+  60 002e 9A60     		str	r2, [r3, #8]	@ float
+  61 0030 0023     		movs	r3, #0
+  62 0032 7B61     		str	r3, [r7, #20]
+  63              	.L3:
+  64 0034 7B69     		ldr	r3, [r7, #20]
+  65 0036 0B4A     		ldr	r2, .L5+4
+  66 0038 9342     		cmp	r3, r2
+  67 003a 0BDC     		bgt	.L4
+  68 003c FB68     		ldr	r3, [r7, #12]
+  69 003e DA68     		ldr	r2, [r3, #12]
+  70 0040 7B69     		ldr	r3, [r7, #20]
+  71 0042 9B00     		lsls	r3, r3, #2
+  72 0044 1344     		add	r3, r3, r2
+  73 0046 4FF00002 		mov	r2, #0
+  74 004a 1A60     		str	r2, [r3]	@ float
+  75 004c 7B69     		ldr	r3, [r7, #20]
+  76 004e 0133     		adds	r3, r3, #1
+  77 0050 7B61     		str	r3, [r7, #20]
+  78 0052 EFE7     		b	.L3
+  79              	.L4:
+  80 0054 00BF     		nop
+  81 0056 1C37     		adds	r7, r7, #28
+  82 0058 BD46     		mov	sp, r7
+  83              		@ sp needed
+  84 005a 80BC     		pop	{r7}
+  85 005c 7047     		bx	lr
+  86              	.L6:
+  87 005e 00BF     		.align	2
+  88              	.L5:
+  89 0060 00000000 		.word	_ZL11s_delay_ram
+  90 0064 FF760100 		.word	95999
+  91              		.cantunwind
+  92              		.fnend
+  93              		.size	_ZN10Dispersion4InitEmm, .-_ZN10Dispersion4InitEmm
+  94              		.global	__aeabi_fmul
+  95              		.global	__aeabi_fadd
+  96              		.global	__aeabi_ui2f
+  97              		.global	__aeabi_fsub
+  98              		.global	__aeabi_fcmplt
+  99              		.global	__aeabi_f2iz
+ 100              		.global	__aeabi_i2f
+ 101              		.global	__aeabi_fcmpge
+ 102              		.global	__aeabi_f2uiz
+ 103              		.align	1
+ 104              		.p2align 2,,3
+ 105              		.global	_ZN10Dispersion7ProcessEPfm
+ 106              		.syntax unified
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s 			page 3
+
+
+ 107              		.thumb
+ 108              		.thumb_func
+ 109              		.type	_ZN10Dispersion7ProcessEPfm, %function
+ 110              	_ZN10Dispersion7ProcessEPfm:
+ 111              		.fnstart
+ 112              	.LFB453:
+ 113              		@ args = 0, pretend = 0, frame = 104
+ 114              		@ frame_needed = 1, uses_anonymous_args = 0
+ 115 0068 B0B5     		push	{r4, r5, r7, lr}
+ 116 006a 9AB0     		sub	sp, sp, #104
+ 117 006c 00AF     		add	r7, sp, #0
+ 118 006e F860     		str	r0, [r7, #12]
+ 119 0070 B960     		str	r1, [r7, #8]
+ 120 0072 7A60     		str	r2, [r7, #4]
+ 121 0074 BB68     		ldr	r3, [r7, #8]
+ 122 0076 7B66     		str	r3, [r7, #100]
+ 123 0078 7B68     		ldr	r3, [r7, #4]
+ 124 007a DB00     		lsls	r3, r3, #3
+ 125 007c 7A6E     		ldr	r2, [r7, #100]
+ 126 007e 1344     		add	r3, r3, r2
+ 127 0080 7B64     		str	r3, [r7, #68]
+ 128 0082 FB68     		ldr	r3, [r7, #12]
+ 129 0084 1B68     		ldr	r3, [r3]	@ float
+ 130 0086 8149     		ldr	r1, .L19
+ 131 0088 1846     		mov	r0, r3
+ 132 008a FFF7FEFF 		bl	__aeabi_fmul
+ 133 008e 0346     		mov	r3, r0
+ 134 0090 7F49     		ldr	r1, .L19+4
+ 135 0092 1846     		mov	r0, r3
+ 136 0094 FFF7FEFF 		bl	__aeabi_fadd
+ 137 0098 0346     		mov	r3, r0
+ 138 009a 3B64     		str	r3, [r7, #64]	@ float
+ 139 009c FB68     		ldr	r3, [r7, #12]
+ 140 009e 5B68     		ldr	r3, [r3, #4]	@ float
+ 141 00a0 7C49     		ldr	r1, .L19+8
+ 142 00a2 1846     		mov	r0, r3
+ 143 00a4 FFF7FEFF 		bl	__aeabi_fmul
+ 144 00a8 0346     		mov	r3, r0
+ 145 00aa 7B49     		ldr	r1, .L19+12
+ 146 00ac 1846     		mov	r0, r3
+ 147 00ae FFF7FEFF 		bl	__aeabi_fadd
+ 148 00b2 0346     		mov	r3, r0
+ 149 00b4 FB63     		str	r3, [r7, #60]	@ float
+ 150              	.L16:
+ 151 00b6 7A6E     		ldr	r2, [r7, #100]
+ 152 00b8 7B6C     		ldr	r3, [r7, #68]
+ 153 00ba 9A42     		cmp	r2, r3
+ 154 00bc 00F05181 		beq	.L18
+ 155 00c0 7B6E     		ldr	r3, [r7, #100]
+ 156 00c2 1B68     		ldr	r3, [r3]	@ float
+ 157 00c4 BB63     		str	r3, [r7, #56]	@ float
+ 158 00c6 7B6E     		ldr	r3, [r7, #100]
+ 159 00c8 5B68     		ldr	r3, [r3, #4]	@ float
+ 160 00ca 7B63     		str	r3, [r7, #52]	@ float
+ 161 00cc 796B     		ldr	r1, [r7, #52]	@ float
+ 162 00ce B86B     		ldr	r0, [r7, #56]	@ float
+ 163 00d0 FFF7FEFF 		bl	__aeabi_fadd
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s 			page 4
+
+
+ 164 00d4 0346     		mov	r3, r0
+ 165 00d6 4FF07C51 		mov	r1, #1056964608
+ 166 00da 1846     		mov	r0, r3
+ 167 00dc FFF7FEFF 		bl	__aeabi_fmul
+ 168 00e0 0346     		mov	r3, r0
+ 169 00e2 3B63     		str	r3, [r7, #48]	@ float
+ 170 00e4 FB68     		ldr	r3, [r7, #12]
+ 171 00e6 DA68     		ldr	r2, [r3, #12]
+ 172 00e8 FB68     		ldr	r3, [r7, #12]
+ 173 00ea 1B69     		ldr	r3, [r3, #16]
+ 174 00ec 9B00     		lsls	r3, r3, #2
+ 175 00ee 1344     		add	r3, r3, r2
+ 176 00f0 3A6B     		ldr	r2, [r7, #48]	@ float
+ 177 00f2 1A60     		str	r2, [r3]	@ float
+ 178 00f4 4FF00003 		mov	r3, #0
+ 179 00f8 3B66     		str	r3, [r7, #96]	@ float
+ 180 00fa 4FF00003 		mov	r3, #0
+ 181 00fe FB65     		str	r3, [r7, #92]	@ float
+ 182 0100 3B6C     		ldr	r3, [r7, #64]	@ float
+ 183 0102 BB65     		str	r3, [r7, #88]	@ float
+ 184 0104 4FF07E53 		mov	r3, #1065353216
+ 185 0108 7B65     		str	r3, [r7, #84]	@ float
+ 186 010a 0023     		movs	r3, #0
+ 187 010c 3B65     		str	r3, [r7, #80]
+ 188              	.L14:
+ 189 010e 3B6D     		ldr	r3, [r7, #80]
+ 190 0110 032B     		cmp	r3, #3
+ 191 0112 00F3CD80 		bgt	.L9
+ 192 0116 FB68     		ldr	r3, [r7, #12]
+ 193 0118 1B69     		ldr	r3, [r3, #16]
+ 194 011a 1846     		mov	r0, r3
+ 195 011c FFF7FEFF 		bl	__aeabi_ui2f
+ 196 0120 0346     		mov	r3, r0
+ 197 0122 B96D     		ldr	r1, [r7, #88]	@ float
+ 198 0124 1846     		mov	r0, r3
+ 199 0126 FFF7FEFF 		bl	__aeabi_fsub
+ 200 012a 0346     		mov	r3, r0
+ 201 012c FB64     		str	r3, [r7, #76]	@ float
+ 202 012e 4FF00001 		mov	r1, #0
+ 203 0132 F86C     		ldr	r0, [r7, #76]	@ float
+ 204 0134 FFF7FEFF 		bl	__aeabi_fcmplt
+ 205 0138 0346     		mov	r3, r0
+ 206 013a 002B     		cmp	r3, #0
+ 207 013c 05D0     		beq	.L10
+ 208 013e 5749     		ldr	r1, .L19+16
+ 209 0140 F86C     		ldr	r0, [r7, #76]	@ float
+ 210 0142 FFF7FEFF 		bl	__aeabi_fadd
+ 211 0146 0346     		mov	r3, r0
+ 212 0148 FB64     		str	r3, [r7, #76]	@ float
+ 213              	.L10:
+ 214 014a F86C     		ldr	r0, [r7, #76]	@ float
+ 215 014c FFF7FEFF 		bl	__aeabi_f2iz
+ 216 0150 0346     		mov	r3, r0
+ 217 0152 FB62     		str	r3, [r7, #44]
+ 218 0154 F86A     		ldr	r0, [r7, #44]
+ 219 0156 FFF7FEFF 		bl	__aeabi_i2f
+ 220 015a 0346     		mov	r3, r0
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s 			page 5
+
+
+ 221 015c 1946     		mov	r1, r3
+ 222 015e F86C     		ldr	r0, [r7, #76]	@ float
+ 223 0160 FFF7FEFF 		bl	__aeabi_fsub
+ 224 0164 0346     		mov	r3, r0
+ 225 0166 BB62     		str	r3, [r7, #40]	@ float
+ 226 0168 FB6A     		ldr	r3, [r7, #44]
+ 227 016a 0133     		adds	r3, r3, #1
+ 228 016c BB64     		str	r3, [r7, #72]
+ 229 016e BB6C     		ldr	r3, [r7, #72]
+ 230 0170 4B4A     		ldr	r2, .L19+20
+ 231 0172 9342     		cmp	r3, r2
+ 232 0174 01DD     		ble	.L12
+ 233 0176 0023     		movs	r3, #0
+ 234 0178 BB64     		str	r3, [r7, #72]
+ 235              	.L12:
+ 236 017a FB68     		ldr	r3, [r7, #12]
+ 237 017c DA68     		ldr	r2, [r3, #12]
+ 238 017e FB6A     		ldr	r3, [r7, #44]
+ 239 0180 9B00     		lsls	r3, r3, #2
+ 240 0182 1344     		add	r3, r3, r2
+ 241 0184 1C68     		ldr	r4, [r3]	@ float
+ 242 0186 B96A     		ldr	r1, [r7, #40]	@ float
+ 243 0188 4FF07E50 		mov	r0, #1065353216
+ 244 018c FFF7FEFF 		bl	__aeabi_fsub
+ 245 0190 0346     		mov	r3, r0
+ 246 0192 1946     		mov	r1, r3
+ 247 0194 2046     		mov	r0, r4
+ 248 0196 FFF7FEFF 		bl	__aeabi_fmul
+ 249 019a 0346     		mov	r3, r0
+ 250 019c 1C46     		mov	r4, r3
+ 251 019e FB68     		ldr	r3, [r7, #12]
+ 252 01a0 DA68     		ldr	r2, [r3, #12]
+ 253 01a2 BB6C     		ldr	r3, [r7, #72]
+ 254 01a4 9B00     		lsls	r3, r3, #2
+ 255 01a6 1344     		add	r3, r3, r2
+ 256 01a8 1B68     		ldr	r3, [r3]	@ float
+ 257 01aa B96A     		ldr	r1, [r7, #40]	@ float
+ 258 01ac 1846     		mov	r0, r3
+ 259 01ae FFF7FEFF 		bl	__aeabi_fmul
+ 260 01b2 0346     		mov	r3, r0
+ 261 01b4 1946     		mov	r1, r3
+ 262 01b6 2046     		mov	r0, r4
+ 263 01b8 FFF7FEFF 		bl	__aeabi_fadd
+ 264 01bc 0346     		mov	r3, r0
+ 265 01be 7B62     		str	r3, [r7, #36]	@ float
+ 266 01c0 796D     		ldr	r1, [r7, #84]	@ float
+ 267 01c2 786A     		ldr	r0, [r7, #36]	@ float
+ 268 01c4 FFF7FEFF 		bl	__aeabi_fmul
+ 269 01c8 0346     		mov	r3, r0
+ 270 01ca 1946     		mov	r1, r3
+ 271 01cc 386E     		ldr	r0, [r7, #96]	@ float
+ 272 01ce FFF7FEFF 		bl	__aeabi_fadd
+ 273 01d2 0346     		mov	r3, r0
+ 274 01d4 3B66     		str	r3, [r7, #96]	@ float
+ 275 01d6 796D     		ldr	r1, [r7, #84]	@ float
+ 276 01d8 786A     		ldr	r0, [r7, #36]	@ float
+ 277 01da FFF7FEFF 		bl	__aeabi_fmul
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s 			page 6
+
+
+ 278 01de 0346     		mov	r3, r0
+ 279 01e0 1946     		mov	r1, r3
+ 280 01e2 F86D     		ldr	r0, [r7, #92]	@ float
+ 281 01e4 FFF7FEFF 		bl	__aeabi_fadd
+ 282 01e8 0346     		mov	r3, r0
+ 283 01ea FB65     		str	r3, [r7, #92]	@ float
+ 284 01ec 3B6D     		ldr	r3, [r7, #80]
+ 285 01ee 0133     		adds	r3, r3, #1
+ 286 01f0 1846     		mov	r0, r3
+ 287 01f2 FFF7FEFF 		bl	__aeabi_i2f
+ 288 01f6 0246     		mov	r2, r0
+ 289 01f8 FB6B     		ldr	r3, [r7, #60]	@ float
+ 290 01fa 3B62     		str	r3, [r7, #32]	@ float
+ 291 01fc FA61     		str	r2, [r7, #28]	@ float
+ 292 01fe 3B6A     		ldr	r3, [r7, #32]
+ 293 0200 1846     		mov	r0, r3
+ 294 0202 FFF7FEFF 		bl	__aeabi_ui2f
+ 295 0206 0346     		mov	r3, r0
+ 296 0208 BB61     		str	r3, [r7, #24]	@ float
+ 297 020a 4FF05051 		mov	r1, #872415232
+ 298 020e B869     		ldr	r0, [r7, #24]	@ float
+ 299 0210 FFF7FEFF 		bl	__aeabi_fmul
+ 300 0214 0346     		mov	r3, r0
+ 301 0216 BB61     		str	r3, [r7, #24]	@ float
+ 302 0218 2249     		ldr	r1, .L19+24
+ 303 021a B869     		ldr	r0, [r7, #24]	@ float
+ 304 021c FFF7FEFF 		bl	__aeabi_fsub
+ 305 0220 0346     		mov	r3, r0
+ 306 0222 F969     		ldr	r1, [r7, #28]	@ float
+ 307 0224 1846     		mov	r0, r3
+ 308 0226 FFF7FEFF 		bl	__aeabi_fmul
+ 309 022a 0346     		mov	r3, r0
+ 310 022c 1C46     		mov	r4, r3
+ 311 022e 1E49     		ldr	r1, .L19+28
+ 312 0230 2046     		mov	r0, r4
+ 313 0232 FFF7FEFF 		bl	__aeabi_fcmpge
+ 314 0236 0346     		mov	r3, r0
+ 315 0238 002B     		cmp	r3, #0
+ 316 023a 00D1     		bne	.L13
+ 317 023c 1A4C     		ldr	r4, .L19+28
+ 318              	.L13:
+ 319 023e 7C61     		str	r4, [r7, #20]	@ float
+ 320 0240 1849     		ldr	r1, .L19+24
+ 321 0242 7869     		ldr	r0, [r7, #20]	@ float
+ 322 0244 FFF7FEFF 		bl	__aeabi_fadd
+ 323 0248 0346     		mov	r3, r0
+ 324 024a 4FF09641 		mov	r1, #1258291200
+ 325 024e 1846     		mov	r0, r3
+ 326 0250 FFF7FEFF 		bl	__aeabi_fmul
+ 327 0254 0346     		mov	r3, r0
+ 328 0256 1846     		mov	r0, r3
+ 329 0258 FFF7FEFF 		bl	__aeabi_f2uiz
+ 330 025c 0346     		mov	r3, r0
+ 331 025e 00BF     		nop
+ 332 0260 396C     		ldr	r1, [r7, #64]	@ float
+ 333 0262 1846     		mov	r0, r3
+ 334 0264 FFF7FEFF 		bl	__aeabi_fmul
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s 			page 7
+
+
+ 335 0268 0346     		mov	r3, r0
+ 336 026a 1946     		mov	r1, r3
+ 337 026c B86D     		ldr	r0, [r7, #88]	@ float
+ 338 026e FFF7FEFF 		bl	__aeabi_fadd
+ 339 0272 0346     		mov	r3, r0
+ 340 0274 BB65     		str	r3, [r7, #88]	@ float
+ 341 0276 0D49     		ldr	r1, .L19+32
+ 342 0278 786D     		ldr	r0, [r7, #84]	@ float
+ 343 027a FFF7FEFF 		bl	__aeabi_fmul
+ 344 027e 0346     		mov	r3, r0
+ 345 0280 7B65     		str	r3, [r7, #84]	@ float
+ 346 0282 3B6D     		ldr	r3, [r7, #80]
+ 347 0284 0133     		adds	r3, r3, #1
+ 348 0286 3B65     		str	r3, [r7, #80]
+ 349 0288 41E7     		b	.L14
+ 350              	.L20:
+ 351 028a 00BF     		.align	2
+ 352              	.L19:
+ 353 028c 0080BB46 		.word	1186693120
+ 354 0290 0000F043 		.word	1139802112
+ 355 0294 3333B33F 		.word	1068708659
+ 356 0298 CDCCCC3D 		.word	1036831949
+ 357 029c 0080BB47 		.word	1203470336
+ 358 02a0 FF760100 		.word	95999
+ 359 02a4 A9E2FD42 		.word	1123934889
+ 360 02a8 0000FCC2 		.word	-1023672320
+ 361 02ac CDCC4C3F 		.word	1061997773
+ 362              	.L9:
+ 363 02b0 2E49     		ldr	r1, .L21
+ 364 02b2 386E     		ldr	r0, [r7, #96]	@ float
+ 365 02b4 FFF7FEFF 		bl	__aeabi_fmul
+ 366 02b8 0346     		mov	r3, r0
+ 367 02ba 3B66     		str	r3, [r7, #96]	@ float
+ 368 02bc 2B49     		ldr	r1, .L21
+ 369 02be F86D     		ldr	r0, [r7, #92]	@ float
+ 370 02c0 FFF7FEFF 		bl	__aeabi_fmul
+ 371 02c4 0346     		mov	r3, r0
+ 372 02c6 FB65     		str	r3, [r7, #92]	@ float
+ 373 02c8 FB68     		ldr	r3, [r7, #12]
+ 374 02ca 9B68     		ldr	r3, [r3, #8]	@ float
+ 375 02cc 1946     		mov	r1, r3
+ 376 02ce 4FF07E50 		mov	r0, #1065353216
+ 377 02d2 FFF7FEFF 		bl	__aeabi_fsub
+ 378 02d6 0346     		mov	r3, r0
+ 379 02d8 B96B     		ldr	r1, [r7, #56]	@ float
+ 380 02da 1846     		mov	r0, r3
+ 381 02dc FFF7FEFF 		bl	__aeabi_fmul
+ 382 02e0 0346     		mov	r3, r0
+ 383 02e2 1C46     		mov	r4, r3
+ 384 02e4 FB68     		ldr	r3, [r7, #12]
+ 385 02e6 9B68     		ldr	r3, [r3, #8]	@ float
+ 386 02e8 396E     		ldr	r1, [r7, #96]	@ float
+ 387 02ea 1846     		mov	r0, r3
+ 388 02ec FFF7FEFF 		bl	__aeabi_fmul
+ 389 02f0 0346     		mov	r3, r0
+ 390 02f2 1946     		mov	r1, r3
+ 391 02f4 2046     		mov	r0, r4
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s 			page 8
+
+
+ 392 02f6 FFF7FEFF 		bl	__aeabi_fadd
+ 393 02fa 0346     		mov	r3, r0
+ 394 02fc 1A46     		mov	r2, r3
+ 395 02fe 7B6E     		ldr	r3, [r7, #100]
+ 396 0300 1A60     		str	r2, [r3]	@ float
+ 397 0302 FB68     		ldr	r3, [r7, #12]
+ 398 0304 9B68     		ldr	r3, [r3, #8]	@ float
+ 399 0306 1946     		mov	r1, r3
+ 400 0308 4FF07E50 		mov	r0, #1065353216
+ 401 030c FFF7FEFF 		bl	__aeabi_fsub
+ 402 0310 0346     		mov	r3, r0
+ 403 0312 796B     		ldr	r1, [r7, #52]	@ float
+ 404 0314 1846     		mov	r0, r3
+ 405 0316 FFF7FEFF 		bl	__aeabi_fmul
+ 406 031a 0346     		mov	r3, r0
+ 407 031c 1D46     		mov	r5, r3
+ 408 031e FB68     		ldr	r3, [r7, #12]
+ 409 0320 9B68     		ldr	r3, [r3, #8]	@ float
+ 410 0322 F96D     		ldr	r1, [r7, #92]	@ float
+ 411 0324 1846     		mov	r0, r3
+ 412 0326 FFF7FEFF 		bl	__aeabi_fmul
+ 413 032a 0346     		mov	r3, r0
+ 414 032c 1A46     		mov	r2, r3
+ 415 032e 7B6E     		ldr	r3, [r7, #100]
+ 416 0330 1C1D     		adds	r4, r3, #4
+ 417 0332 1146     		mov	r1, r2
+ 418 0334 2846     		mov	r0, r5
+ 419 0336 FFF7FEFF 		bl	__aeabi_fadd
+ 420 033a 0346     		mov	r3, r0
+ 421 033c 2360     		str	r3, [r4]	@ float
+ 422 033e 7B6E     		ldr	r3, [r7, #100]
+ 423 0340 0833     		adds	r3, r3, #8
+ 424 0342 7B66     		str	r3, [r7, #100]
+ 425 0344 FB68     		ldr	r3, [r7, #12]
+ 426 0346 1B69     		ldr	r3, [r3, #16]
+ 427 0348 5A1C     		adds	r2, r3, #1
+ 428 034a FB68     		ldr	r3, [r7, #12]
+ 429 034c 1A61     		str	r2, [r3, #16]
+ 430 034e FB68     		ldr	r3, [r7, #12]
+ 431 0350 1B69     		ldr	r3, [r3, #16]
+ 432 0352 074A     		ldr	r2, .L21+4
+ 433 0354 9342     		cmp	r3, r2
+ 434 0356 7FF6AEAE 		bls	.L16
+ 435 035a FB68     		ldr	r3, [r7, #12]
+ 436 035c 0022     		movs	r2, #0
+ 437 035e 1A61     		str	r2, [r3, #16]
+ 438 0360 A9E6     		b	.L16
+ 439              	.L18:
+ 440 0362 00BF     		nop
+ 441 0364 6837     		adds	r7, r7, #104
+ 442 0366 BD46     		mov	sp, r7
+ 443              		@ sp needed
+ 444 0368 B0BD     		pop	{r4, r5, r7, pc}
+ 445              	.L22:
+ 446 036a 00BF     		.align	2
+ 447              	.L21:
+ 448 036c CDCCCC3E 		.word	1053609165
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s 			page 9
+
+
+ 449 0370 FF760100 		.word	95999
+ 450              		.cantunwind
+ 451              		.fnend
+ 452              		.size	_ZN10Dispersion7ProcessEPfm, .-_ZN10Dispersion7ProcessEPfm
+ 453              		.align	1
+ 454              		.p2align 2,,3
+ 455              		.global	_ZN10Dispersion7OnParamEhl
+ 456              		.syntax unified
+ 457              		.thumb
+ 458              		.thumb_func
+ 459              		.type	_ZN10Dispersion7OnParamEhl, %function
+ 460              	_ZN10Dispersion7OnParamEhl:
+ 461              		.fnstart
+ 462              	.LFB454:
+ 463              		@ args = 0, pretend = 0, frame = 24
+ 464              		@ frame_needed = 1, uses_anonymous_args = 0
+ 465 0374 80B5     		push	{r7, lr}
+ 466 0376 86B0     		sub	sp, sp, #24
+ 467 0378 00AF     		add	r7, sp, #0
+ 468 037a F860     		str	r0, [r7, #12]
+ 469 037c 0B46     		mov	r3, r1
+ 470 037e 7A60     		str	r2, [r7, #4]
+ 471 0380 FB72     		strb	r3, [r7, #11]
+ 472 0382 7868     		ldr	r0, [r7, #4]
+ 473 0384 FFF7FEFF 		bl	__aeabi_i2f
+ 474 0388 0346     		mov	r3, r0
+ 475 038a 1049     		ldr	r1, .L30
+ 476 038c 1846     		mov	r0, r3
+ 477 038e FFF7FEFF 		bl	__aeabi_fmul
+ 478 0392 0346     		mov	r3, r0
+ 479 0394 7B61     		str	r3, [r7, #20]	@ float
+ 480 0396 FB7A     		ldrb	r3, [r7, #11]	@ zero_extendqisi2
+ 481 0398 032B     		cmp	r3, #3
+ 482 039a 0ED0     		beq	.L24
+ 483 039c 032B     		cmp	r3, #3
+ 484 039e 10DC     		bgt	.L29
+ 485 03a0 002B     		cmp	r3, #0
+ 486 03a2 02D0     		beq	.L26
+ 487 03a4 012B     		cmp	r3, #1
+ 488 03a6 04D0     		beq	.L27
+ 489 03a8 0BE0     		b	.L29
+ 490              	.L26:
+ 491 03aa FB68     		ldr	r3, [r7, #12]
+ 492 03ac 7A69     		ldr	r2, [r7, #20]	@ float
+ 493 03ae 1A60     		str	r2, [r3]	@ float
+ 494 03b0 08E0     		b	.L28
+ 495              	.L27:
+ 496 03b2 FB68     		ldr	r3, [r7, #12]
+ 497 03b4 7A69     		ldr	r2, [r7, #20]	@ float
+ 498 03b6 5A60     		str	r2, [r3, #4]	@ float
+ 499 03b8 04E0     		b	.L28
+ 500              	.L24:
+ 501 03ba FB68     		ldr	r3, [r7, #12]
+ 502 03bc 7A69     		ldr	r2, [r7, #20]	@ float
+ 503 03be 9A60     		str	r2, [r3, #8]	@ float
+ 504 03c0 00E0     		b	.L28
+ 505              	.L29:
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s 			page 10
+
+
+ 506 03c2 00BF     		nop
+ 507              	.L28:
+ 508 03c4 00BF     		nop
+ 509 03c6 1837     		adds	r7, r7, #24
+ 510 03c8 BD46     		mov	sp, r7
+ 511              		@ sp needed
+ 512 03ca 80BD     		pop	{r7, pc}
+ 513              	.L31:
+ 514              		.align	2
+ 515              	.L30:
+ 516 03cc 0820803A 		.word	981475336
+ 517              		.cantunwind
+ 518              		.fnend
+ 519              		.size	_ZN10Dispersion7OnParamEhl, .-_ZN10Dispersion7OnParamEhl
+ 520              		.align	1
+ 521              		.p2align 2,,3
+ 522              		.global	_hook_init
+ 523              		.syntax unified
+ 524              		.thumb
+ 525              		.thumb_func
+ 526              		.type	_hook_init, %function
+ 527              	_hook_init:
+ 528              		.fnstart
+ 529              	.LFB455:
+ 530              		@ args = 0, pretend = 0, frame = 8
+ 531              		@ frame_needed = 1, uses_anonymous_args = 0
+ 532 03d0 80B5     		push	{r7, lr}
+ 533 03d2 82B0     		sub	sp, sp, #8
+ 534 03d4 00AF     		add	r7, sp, #0
+ 535 03d6 7860     		str	r0, [r7, #4]
+ 536 03d8 3960     		str	r1, [r7]
+ 537 03da 3A68     		ldr	r2, [r7]
+ 538 03dc 7968     		ldr	r1, [r7, #4]
+ 539 03de 0348     		ldr	r0, .L33
+ 540 03e0 FFF7FEFF 		bl	_ZN10Dispersion4InitEmm
+ 541 03e4 00BF     		nop
+ 542 03e6 0837     		adds	r7, r7, #8
+ 543 03e8 BD46     		mov	sp, r7
+ 544              		@ sp needed
+ 545 03ea 80BD     		pop	{r7, pc}
+ 546              	.L34:
+ 547              		.align	2
+ 548              	.L33:
+ 549 03ec 00000000 		.word	_ZL12s_dispersion
+ 550              		.cantunwind
+ 551              		.fnend
+ 552              		.size	_hook_init, .-_hook_init
+ 553              		.align	1
+ 554              		.p2align 2,,3
+ 555              		.global	_hook_process
+ 556              		.syntax unified
+ 557              		.thumb
+ 558              		.thumb_func
+ 559              		.type	_hook_process, %function
+ 560              	_hook_process:
+ 561              		.fnstart
+ 562              	.LFB456:
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s 			page 11
+
+
+ 563              		@ args = 0, pretend = 0, frame = 8
+ 564              		@ frame_needed = 1, uses_anonymous_args = 0
+ 565 03f0 80B5     		push	{r7, lr}
+ 566 03f2 82B0     		sub	sp, sp, #8
+ 567 03f4 00AF     		add	r7, sp, #0
+ 568 03f6 7860     		str	r0, [r7, #4]
+ 569 03f8 3960     		str	r1, [r7]
+ 570 03fa 3A68     		ldr	r2, [r7]
+ 571 03fc 7968     		ldr	r1, [r7, #4]
+ 572 03fe 0348     		ldr	r0, .L36
+ 573 0400 FFF7FEFF 		bl	_ZN10Dispersion7ProcessEPfm
+ 574 0404 00BF     		nop
+ 575 0406 0837     		adds	r7, r7, #8
+ 576 0408 BD46     		mov	sp, r7
+ 577              		@ sp needed
+ 578 040a 80BD     		pop	{r7, pc}
+ 579              	.L37:
+ 580              		.align	2
+ 581              	.L36:
+ 582 040c 00000000 		.word	_ZL12s_dispersion
+ 583              		.cantunwind
+ 584              		.fnend
+ 585              		.size	_hook_process, .-_hook_process
+ 586              		.align	1
+ 587              		.p2align 2,,3
+ 588              		.global	_hook_param
+ 589              		.syntax unified
+ 590              		.thumb
+ 591              		.thumb_func
+ 592              		.type	_hook_param, %function
+ 593              	_hook_param:
+ 594              		.fnstart
+ 595              	.LFB457:
+ 596              		@ args = 0, pretend = 0, frame = 8
+ 597              		@ frame_needed = 1, uses_anonymous_args = 0
+ 598 0410 80B5     		push	{r7, lr}
+ 599 0412 82B0     		sub	sp, sp, #8
+ 600 0414 00AF     		add	r7, sp, #0
+ 601 0416 0346     		mov	r3, r0
+ 602 0418 3960     		str	r1, [r7]
+ 603 041a FB71     		strb	r3, [r7, #7]
+ 604 041c FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 605 041e 3A68     		ldr	r2, [r7]
+ 606 0420 1946     		mov	r1, r3
+ 607 0422 0348     		ldr	r0, .L39
+ 608 0424 FFF7FEFF 		bl	_ZN10Dispersion7OnParamEhl
+ 609 0428 00BF     		nop
+ 610 042a 0837     		adds	r7, r7, #8
+ 611 042c BD46     		mov	sp, r7
+ 612              		@ sp needed
+ 613 042e 80BD     		pop	{r7, pc}
+ 614              	.L40:
+ 615              		.align	2
+ 616              	.L39:
+ 617 0430 00000000 		.word	_ZL12s_dispersion
+ 618              		.cantunwind
+ 619              		.fnend
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s 			page 12
+
+
+ 620              		.size	_hook_param, .-_hook_param
+ 621              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s 			page 13
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 dispersion.cpp
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:16     .sdram:0000000000000000 $d
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:19     .sdram:0000000000000000 _ZL11s_delay_ram
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:22     .bss:0000000000000000 $d
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:23     .bss:0000000000000000 _ZL12s_dispersion
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:27     .text:0000000000000000 $t
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:34     .text:0000000000000000 _ZN10Dispersion4InitEmm
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:89     .text:0000000000000060 $d
+                       .ARM.exidx:0000000000000000 $d
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:103    .text:0000000000000068 $t
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:110    .text:0000000000000068 _ZN10Dispersion7ProcessEPfm
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:353    .text:000000000000028c $d
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:363    .text:00000000000002b0 $t
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:448    .text:000000000000036c $d
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:453    .text:0000000000000374 $t
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:460    .text:0000000000000374 _ZN10Dispersion7OnParamEhl
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:516    .text:00000000000003cc $d
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:520    .text:00000000000003d0 $t
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:527    .text:00000000000003d0 _hook_init
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:549    .text:00000000000003ec $d
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:553    .text:00000000000003f0 $t
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:560    .text:00000000000003f0 _hook_process
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:582    .text:000000000000040c $d
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:586    .text:0000000000000410 $t
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:593    .text:0000000000000410 _hook_param
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//ccDUk3LG.s:617    .text:0000000000000430 $d
+
+UNDEFINED SYMBOLS
+__aeabi_fmul
+__aeabi_fadd
+__aeabi_ui2f
+__aeabi_fsub
+__aeabi_fcmplt
+__aeabi_f2iz
+__aeabi_i2f
+__aeabi_fcmpge
+__aeabi_f2uiz

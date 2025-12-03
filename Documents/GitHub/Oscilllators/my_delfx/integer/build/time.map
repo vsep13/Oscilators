@@ -1,0 +1,371 @@
+Archive member included to satisfy reference by file (symbol)
+
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-wf_sqrt.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o (sqrtf)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-ef_sqrt.o)
+                              /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-wf_sqrt.o) (__ieee754_sqrtf)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o (__aeabi_fmul)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o (__aeabi_fsub)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o (__aeabi_fdiv)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o (__aeabi_fcmplt)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_unordsf2.o)
+                              /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-wf_sqrt.o) (__aeabi_fcmpun)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixsfsi.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o (__aeabi_f2iz)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-errno.o)
+                              /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-wf_sqrt.o) (__errno)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-impure.o)
+                              /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-errno.o) (_impure_ptr)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+SRAM             0x0000000020019000 0x0000000000003000 xr
+SDRAM            0x00000000c0420000 0x0000000000260000 rw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+LOAD /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+
+.hooks          0x0000000020019000       0x40
+                0x0000000020019000                . = ALIGN (0x4)
+                0x0000000020019000                _hooks_start = .
+ *(.hooks)
+ .hooks         0x0000000020019000       0x40 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+                0x0000000020019040                . = ALIGN (0x4)
+                0x0000000020019040                _hooks_end = .
+
+.init_array     0x0000000020019040        0x0
+                0x0000000020019040                . = ALIGN (0x4)
+                0x0000000020019040                PROVIDE (__init_array_start = .)
+ *(SORT_BY_NAME(.init_array.*))
+ *(.init_array*)
+                0x0000000020019040                . = ALIGN (0x4)
+                0x0000000020019040                PROVIDE (__init_array_end = .)
+
+.text           0x0000000020019040      0xf4c
+                0x0000000020019040                . = ALIGN (0x4)
+                0x0000000020019040                _text_start = .
+ *(.text)
+ .text          0x0000000020019040       0xd0 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+                0x0000000020019040                _entry
+                0x00000000200190e0                _hook_suspend
+                0x00000000200190ec                _hook_resume
+ .text          0x0000000020019110      0x600 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+                0x0000000020019110                Time::Init(unsigned long, unsigned long)
+                0x00000000200191a4                Time::Process(float*, unsigned long)
+                0x0000000020019650                Time::OnParam(unsigned char, long)
+                0x00000000200196ac                _hook_init
+                0x00000000200196cc                _hook_process
+                0x00000000200196ec                _hook_param
+ .text          0x0000000020019710        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-wf_sqrt.o)
+ .text          0x0000000020019710        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-ef_sqrt.o)
+ .text          0x0000000020019710      0x168 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .text          0x0000000020019878      0x21c /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                0x0000000020019878                __aeabi_frsub
+                0x0000000020019880                __aeabi_fsub
+                0x0000000020019880                __subsf3
+                0x0000000020019884                __aeabi_fadd
+                0x0000000020019884                __addsf3
+                0x00000000200199e4                __aeabi_ui2f
+                0x00000000200199e4                __floatunsisf
+                0x00000000200199ec                __floatsisf
+                0x00000000200199ec                __aeabi_i2f
+                0x0000000020019a08                __aeabi_ul2f
+                0x0000000020019a08                __floatundisf
+                0x0000000020019a18                __aeabi_l2f
+                0x0000000020019a18                __floatdisf
+ .text          0x0000000020019a94      0x2a0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+                0x0000000020019a94                __mulsf3
+                0x0000000020019a94                __aeabi_fmul
+                0x0000000020019bfc                __divsf3
+                0x0000000020019bfc                __aeabi_fdiv
+ .text          0x0000000020019d34       0xec /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                0x0000000020019d34                __gesf2
+                0x0000000020019d34                __gtsf2
+                0x0000000020019d3c                __ltsf2
+                0x0000000020019d3c                __lesf2
+                0x0000000020019d44                __nesf2
+                0x0000000020019d44                __eqsf2
+                0x0000000020019d44                __cmpsf2
+                0x0000000020019da4                __aeabi_cfrcmple
+                0x0000000020019dac                __aeabi_cfcmpeq
+                0x0000000020019dac                __aeabi_cfcmple
+                0x0000000020019dbc                __aeabi_fcmpeq
+                0x0000000020019dd0                __aeabi_fcmplt
+                0x0000000020019de4                __aeabi_fcmple
+                0x0000000020019df8                __aeabi_fcmpge
+                0x0000000020019e0c                __aeabi_fcmpgt
+ .text          0x0000000020019e20       0x2c /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_unordsf2.o)
+                0x0000000020019e20                __aeabi_fcmpun
+                0x0000000020019e20                __unordsf2
+ .text          0x0000000020019e4c       0x4c /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixsfsi.o)
+                0x0000000020019e4c                __fixsfsi
+                0x0000000020019e4c                __aeabi_f2iz
+ .text          0x0000000020019e98        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-errno.o)
+ .text          0x0000000020019e98        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-impure.o)
+ *(.text.*)
+ .text.sqrtf    0x0000000020019e98       0x38 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-wf_sqrt.o)
+                0x0000000020019e98                sqrtf
+ .text.__ieee754_sqrtf
+                0x0000000020019ed0       0xb0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-ef_sqrt.o)
+                0x0000000020019ed0                __ieee754_sqrtf
+ .text.__errno  0x0000000020019f80        0xc /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-errno.o)
+                0x0000000020019f80                __errno
+ *(.glue_7)
+ .glue_7        0x0000000020019f8c        0x0 linker stubs
+ *(.glue_7t)
+ .glue_7t       0x0000000020019f8c        0x0 linker stubs
+ *(.gcc*)
+                0x0000000020019f8c                . = ALIGN (0x4)
+                0x0000000020019f8c                _text_end = .
+
+.vfp11_veneer   0x0000000020019f8c        0x0
+ .vfp11_veneer  0x0000000020019f8c        0x0 linker stubs
+
+.v4_bx          0x0000000020019f8c        0x0
+ .v4_bx         0x0000000020019f8c        0x0 linker stubs
+
+.iplt           0x0000000020019f8c        0x0
+ .iplt          0x0000000020019f8c        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+
+.rodata         0x0000000020019f8c        0x4
+                0x0000000020019f8c                . = ALIGN (0x4)
+                0x0000000020019f8c                _rodata_start = .
+ *(.rodata)
+ *(.rodata.*)
+ .rodata._global_impure_ptr
+                0x0000000020019f8c        0x4 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-impure.o)
+                0x0000000020019f8c                _global_impure_ptr
+                0x0000000020019f90                . = ALIGN (0x4)
+                0x0000000020019f90                _rodata_end = .
+
+.data           0x0000000020019f90      0x430
+                0x0000000020019f90                . = ALIGN (0x8)
+                0x0000000020019f90                _data_start = .
+ *(.data)
+ .data          0x0000000020019f90        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+ .data          0x0000000020019f90        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+ .data          0x0000000020019f90        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-wf_sqrt.o)
+ .data          0x0000000020019f90        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-ef_sqrt.o)
+ .data          0x0000000020019f90        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .data          0x0000000020019f90        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .data          0x0000000020019f90        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+ .data          0x0000000020019f90        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+ .data          0x0000000020019f90        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_unordsf2.o)
+ .data          0x0000000020019f90        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixsfsi.o)
+ .data          0x0000000020019f90        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-errno.o)
+ .data          0x0000000020019f90        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-impure.o)
+ *(.data.*)
+ .data._impure_ptr
+                0x0000000020019f90        0x4 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-impure.o)
+                0x0000000020019f90                _impure_ptr
+ *fill*         0x0000000020019f94        0x4 
+ .data.impure_data
+                0x0000000020019f98      0x428 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-impure.o)
+                0x000000002001a3c0                . = ALIGN (0x8)
+                0x000000002001a3c0                _data_end = .
+
+.igot.plt       0x000000002001a3c0        0x0
+ .igot.plt      0x000000002001a3c0        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+
+.bss            0x000000002001a3c0      0x198
+                0x000000002001a3c0                . = ALIGN (0x4)
+                0x000000002001a3c0                _bss_start = .
+ *(.bss)
+ .bss           0x000000002001a3c0        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+ .bss           0x000000002001a3c0      0x198 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+ .bss           0x000000002001a558        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-wf_sqrt.o)
+ .bss           0x000000002001a558        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-ef_sqrt.o)
+ .bss           0x000000002001a558        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .bss           0x000000002001a558        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .bss           0x000000002001a558        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+ .bss           0x000000002001a558        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+ .bss           0x000000002001a558        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_unordsf2.o)
+ .bss           0x000000002001a558        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixsfsi.o)
+ .bss           0x000000002001a558        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-errno.o)
+ .bss           0x000000002001a558        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-impure.o)
+ *(.bss.*)
+ *(COMMON)
+                0x000000002001a558                . = ALIGN (0x4)
+                0x000000002001a558                _bss_end = .
+
+.ARM.extab      0x000000002001a558        0x0
+                0x000000002001a558                . = ALIGN (0x4)
+                0x000000002001a558                __extab_start = .
+ *(.ARM.extab* .gnu.linkonce.armextab.*)
+ .ARM.extab     0x000000002001a558        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+                0x000000002001a558                . = ALIGN (0x4)
+                0x000000002001a558                __extab_end = .
+
+.ARM.exidx      0x000000002001a558        0x8
+                0x000000002001a558                __exidx_start = .
+ *(.ARM.exidx* .gnu.linkonce.armexidx.*)
+ .ARM.exidx     0x000000002001a558        0x8 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+                                         0x30 (size before relaxing)
+                0x000000002001a560                __exidx_end = .
+
+.rel.dyn        0x000000002001a560        0x0
+ .rel.iplt      0x000000002001a560        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+
+.eh_frame_hdr   0x000000002001a560        0x0
+                0x000000002001a560                . = ALIGN (0x4)
+                0x000000002001a560                _eh_frame_hdr_start = .
+ *(.eh_frame_hdr)
+                0x000000002001a560                . = ALIGN (0x4)
+                0x000000002001a560                _eh_frame_hdr_end = .
+
+.eh_frame       0x000000002001a560        0x0
+                0x000000002001a560                . = ALIGN (0x4)
+                0x000000002001a560                _eh_frame_start = .
+ *(.eh_frame)
+                0x000000002001a560                . = ALIGN (0x4)
+                0x000000002001a560                _eh_frame_end = .
+
+.sdram          0x00000000c0420000    0xbb800
+                0x00000000c0420000                . = ALIGN (0x4)
+                0x00000000c0420000                _usr_sdram_start = .
+ *(.sdram*)
+ .sdram         0x00000000c0420000    0xbb800 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+                0x00000000c04db800                . = ALIGN (0x4)
+                0x00000000c04db800                _usr_sdram_end = .
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a
+START GROUP
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a
+END GROUP
+OUTPUT(/Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/time.elf elf32-littlearm)
+LOAD linker stubs
+
+.comment        0x0000000000000000       0x49
+ .comment       0x0000000000000000       0x49 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+                                         0x4a (size before relaxing)
+ .comment       0x0000000000000049       0x4a /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+
+.ARM.attributes
+                0x0000000000000000       0x2e
+ .ARM.attributes
+                0x0000000000000000       0x2e /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+ .ARM.attributes
+                0x000000000000002e       0x2e /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+ .ARM.attributes
+                0x000000000000005c       0x2e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-wf_sqrt.o)
+ .ARM.attributes
+                0x000000000000008a       0x2e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-ef_sqrt.o)
+ .ARM.attributes
+                0x00000000000000b8       0x1e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .ARM.attributes
+                0x00000000000000d6       0x1e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .ARM.attributes
+                0x00000000000000f4       0x1e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+ .ARM.attributes
+                0x0000000000000112       0x1e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+ .ARM.attributes
+                0x0000000000000130       0x1e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_unordsf2.o)
+ .ARM.attributes
+                0x000000000000014e       0x1e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixsfsi.o)
+ .ARM.attributes
+                0x000000000000016c       0x2e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-errno.o)
+ .ARM.attributes
+                0x000000000000019a       0x2e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-impure.o)
+
+.debug_frame    0x0000000000000000      0x22c
+ .debug_frame   0x0000000000000000       0x2c /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-wf_sqrt.o)
+ .debug_frame   0x000000000000002c       0x28 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-ef_sqrt.o)
+ .debug_frame   0x0000000000000054       0x24 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .debug_frame   0x0000000000000078       0x4c /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .debug_frame   0x00000000000000c4       0x38 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+ .debug_frame   0x00000000000000fc       0xc8 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+ .debug_frame   0x00000000000001c4       0x24 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_unordsf2.o)
+ .debug_frame   0x00000000000001e8       0x24 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixsfsi.o)
+ .debug_frame   0x000000000000020c       0x20 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-errno.o)
+
+Cross Reference Table
+
+Symbol                                            File
+Time::Init(unsigned long, unsigned long)          /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+Time::OnParam(unsigned char, long)                /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+Time::Process(float*, unsigned long)              /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+__addsf3                                          /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__aeabi_cfcmpeq                                   /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_cfcmple                                   /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_cfrcmple                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_f2iz                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixsfsi.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+__aeabi_fadd                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-ef_sqrt.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+__aeabi_fcmpeq                                    /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_fcmpge                                    /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+__aeabi_fcmpgt                                    /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_fcmple                                    /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+__aeabi_fcmplt                                    /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-wf_sqrt.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+__aeabi_fcmpun                                    /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_unordsf2.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-wf_sqrt.o)
+__aeabi_fdiv                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-ef_sqrt.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-wf_sqrt.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+__aeabi_fmul                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-ef_sqrt.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+__aeabi_frsub                                     /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__aeabi_fsub                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-ef_sqrt.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+__aeabi_i2f                                       /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+__aeabi_l2f                                       /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__aeabi_ui2f                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+__aeabi_ul2f                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__cmpsf2                                          /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__divsf3                                          /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+__eqsf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__errno                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-errno.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-wf_sqrt.o)
+__fixsfsi                                         /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixsfsi.o)
+__floatdisf                                       /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__floatsisf                                       /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__floatundisf                                     /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__floatunsisf                                     /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__gesf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__gtsf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__ieee754_sqrtf                                   /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-ef_sqrt.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-wf_sqrt.o)
+__init_array_end                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+__init_array_start                                /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+__lesf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__ltsf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__mulsf3                                          /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+__nesf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__subsf3                                          /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__unordsf2                                        /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_unordsf2.o)
+_bss_end                                          /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+_bss_start                                        /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+_entry                                            /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+_global_impure_ptr                                /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-impure.o)
+_hook_init                                        /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+_hook_param                                       /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+_hook_process                                     /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+_hook_resume                                      /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+_hook_suspend                                     /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+_impure_ptr                                       /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-impure.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a(lib_a-errno.o)
+sqrtf                                             /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a(lib_a-wf_sqrt.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/time.o

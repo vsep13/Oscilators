@@ -1,0 +1,38 @@
+{
+    "header": {
+        "platform": "minilogue-xd",
+        "module": "osc",
+        "api": "1.1-0",
+        "dev_id": 0,
+        "prg_id": 0,
+        "version": "1.0-0",
+        "name": "Ambnt",
+        "num_param": 4,
+        "params": [
+            [
+                "Detune",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Sub Mix",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Space",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Grit",
+                0,
+                100,
+                "%"
+            ]
+        ]
+    }
+}

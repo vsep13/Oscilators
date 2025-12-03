@@ -1,0 +1,232 @@
+Archive member included to satisfy reference by file (symbol)
+
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o (memset)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+SRAM             0x0000000020019000 0x0000000000003000 xr
+SDRAM            0x00000000c0420000 0x0000000000260000 rw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+LOAD /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+
+.hooks          0x0000000020019000       0x40
+                0x0000000020019000                . = ALIGN (0x4)
+                0x0000000020019000                _hooks_start = .
+ *(.hooks)
+ .hooks         0x0000000020019000       0x40 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+                0x0000000020019040                . = ALIGN (0x4)
+                0x0000000020019040                _hooks_end = .
+
+.init_array     0x0000000020019040        0x4
+                0x0000000020019040                . = ALIGN (0x4)
+                0x0000000020019040                PROVIDE (__init_array_start = .)
+ *(SORT_BY_NAME(.init_array.*))
+ *(.init_array*)
+ .init_array    0x0000000020019040        0x4 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+                0x0000000020019044                . = ALIGN (0x4)
+                0x0000000020019044                PROVIDE (__init_array_end = .)
+
+.text           0x0000000020019044      0x460
+                0x0000000020019044                . = ALIGN (0x4)
+                0x0000000020019044                _text_start = .
+ *(.text)
+ .text          0x0000000020019044       0x58 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+                0x0000000020019046                _hook_suspend
+                0x000000002001904a                _hook_resume
+                0x000000002001904e                _entry
+ .text          0x000000002001909c      0x34c /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+                0x000000002001909c                _hook_init
+                0x00000000200190ec                _hook_process
+                0x00000000200193c4                _hook_param
+ .text          0x00000000200193e8        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+ *(.text.*)
+ .text.startup  0x00000000200193e8       0x18 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+ .text.memset   0x0000000020019400       0xa4 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+                0x0000000020019400                memset
+ *(.glue_7)
+ .glue_7        0x00000000200194a4        0x0 linker stubs
+ *(.glue_7t)
+ .glue_7t       0x00000000200194a4        0x0 linker stubs
+ *(.gcc*)
+                0x00000000200194a4                . = ALIGN (0x4)
+                0x00000000200194a4                _text_end = .
+
+.vfp11_veneer   0x00000000200194a4        0x0
+ .vfp11_veneer  0x00000000200194a4        0x0 linker stubs
+
+.v4_bx          0x00000000200194a4        0x0
+ .v4_bx         0x00000000200194a4        0x0 linker stubs
+
+.iplt           0x00000000200194a4        0x0
+ .iplt          0x00000000200194a4        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+
+.rel.dyn        0x00000000200194a4        0x0
+ .rel.iplt      0x00000000200194a4        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+
+.rodata         0x00000000200194a4        0x0
+                0x00000000200194a4                . = ALIGN (0x4)
+                0x00000000200194a4                _rodata_start = .
+ *(.rodata)
+ *(.rodata.*)
+                0x00000000200194a4                . = ALIGN (0x4)
+                0x00000000200194a4                _rodata_end = .
+
+.data           0x00000000200194a8        0x0
+                0x00000000200194a8                . = ALIGN (0x8)
+                0x00000000200194a8                _data_start = .
+ *(.data)
+ .data          0x00000000200194a8        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+ .data          0x00000000200194a8        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+ .data          0x00000000200194a8        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+ *(.data.*)
+                0x00000000200194a8                . = ALIGN (0x8)
+                0x00000000200194a8                _data_end = .
+
+.igot.plt       0x00000000200194a8        0x0
+ .igot.plt      0x00000000200194a8        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+
+.bss            0x00000000200194a8       0x3c
+                0x00000000200194a8                . = ALIGN (0x4)
+                0x00000000200194a8                _bss_start = .
+ *(.bss)
+ .bss           0x00000000200194a8        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+ .bss           0x00000000200194a8       0x3c /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+ .bss           0x00000000200194e4        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+ *(.bss.*)
+ *(COMMON)
+                0x00000000200194e4                . = ALIGN (0x4)
+                0x00000000200194e4                _bss_end = .
+
+.ARM.extab      0x00000000200194e4        0x0
+                0x00000000200194e4                . = ALIGN (0x4)
+                0x00000000200194e4                __extab_start = .
+ *(.ARM.extab* .gnu.linkonce.armextab.*)
+                0x00000000200194e4                . = ALIGN (0x4)
+                0x00000000200194e4                __extab_end = .
+
+.ARM.exidx      0x00000000200194e4        0x0
+                0x00000000200194e4                __exidx_start = .
+ *(.ARM.exidx* .gnu.linkonce.armexidx.*)
+                0x00000000200194e4                __exidx_end = .
+
+.eh_frame_hdr   0x00000000200194e4        0x0
+                0x00000000200194e4                . = ALIGN (0x4)
+                0x00000000200194e4                _eh_frame_hdr_start = .
+ *(.eh_frame_hdr)
+                0x00000000200194e4                . = ALIGN (0x4)
+                0x00000000200194e4                _eh_frame_hdr_end = .
+
+.eh_frame       0x00000000200194e4        0x0
+                0x00000000200194e4                . = ALIGN (0x4)
+                0x00000000200194e4                _eh_frame_start = .
+ *(.eh_frame)
+                0x00000000200194e4                . = ALIGN (0x4)
+                0x00000000200194e4                _eh_frame_end = .
+
+.sdram          0x00000000c0420000    0x2ee00
+                0x00000000c0420000                . = ALIGN (0x4)
+                0x00000000c0420000                _usr_sdram_start = .
+ *(.sdram*)
+ .sdram         0x00000000c0420000    0x2ee00 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+                0x00000000c044ee00                . = ALIGN (0x4)
+                0x00000000c044ee00                _usr_sdram_end = .
+LOAD /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/ld/main_api.syms
+                0x000000000807b000                k_fx_api_version = 0x807b000
+                0x000000000807b004                k_fx_api_platform = 0x807b004
+                0x000000000807b100                sqrtm2log_lut_f = 0x807b100
+                0x000000000807b504                tanpi_lut_f = 0x807b504
+                0x000000000807b908                log_lut_f = 0x807b908
+                0x000000000807bd0c                bitres_lut_f = 0x807bd0c
+                0x000000000807bf10                wt_sine_lut_f = 0x807bf10
+                0x000000000807c114                schetzen_lut_f = 0x807c114
+                0x000000000807c318                cubicsat_lut_f = 0x807c318
+                0x000000000807c51c                pow2_lut_f = 0x807c51c
+                0x000000000807c920                _fx_mcu_hash = 0x807c920
+                0x000000000807c92c                _fx_rand = 0x807c92c
+                0x000000000807c964                _fx_white = 0x807c964
+                0x000000000807ca88                _fx_get_bpm = 0x807ca88
+                0x000000000807ca8c                _fx_get_bpmf = 0x807ca8c
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a
+START GROUP
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m+fp/hard/libgcc.a
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a
+END GROUP
+OUTPUT(/Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/tape_degrade.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000     0x269a
+ .debug_info    0x0000000000000000      0x44e /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+ .debug_info    0x000000000000044e     0x224c /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+
+.debug_abbrev   0x0000000000000000      0x608
+ .debug_abbrev  0x0000000000000000      0x209 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+ .debug_abbrev  0x0000000000000209      0x3ff /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+
+.debug_loc      0x0000000000000000      0x753
+ .debug_loc     0x0000000000000000       0x91 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+ .debug_loc     0x0000000000000091      0x6c2 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+
+.debug_aranges  0x0000000000000000       0x48
+ .debug_aranges
+                0x0000000000000000       0x20 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+ .debug_aranges
+                0x0000000000000020       0x28 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+
+.debug_ranges   0x0000000000000000      0x200
+ .debug_ranges  0x0000000000000000       0x18 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+ .debug_ranges  0x0000000000000018      0x1e8 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+
+.debug_line     0x0000000000000000      0xb8f
+ .debug_line    0x0000000000000000      0x2c5 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+ .debug_line    0x00000000000002c5      0x8ca /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+
+.debug_str      0x0000000000000000     0x131c
+ .debug_str     0x0000000000000000      0x3ac /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+                                        0x42e (size before relaxing)
+ .debug_str     0x00000000000003ac      0xf70 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+                                       0x1122 (size before relaxing)
+
+.comment        0x0000000000000000       0x49
+ .comment       0x0000000000000000       0x49 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+                                         0x4a (size before relaxing)
+ .comment       0x0000000000000049       0x4a /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+
+.ARM.attributes
+                0x0000000000000000       0x34
+ .ARM.attributes
+                0x0000000000000000       0x34 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+ .ARM.attributes
+                0x0000000000000034       0x34 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+ .ARM.attributes
+                0x0000000000000068       0x34 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+
+.debug_frame    0x0000000000000000      0x140
+ .debug_frame   0x0000000000000000       0x80 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+ .debug_frame   0x0000000000000080       0x94 /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+ .debug_frame   0x0000000000000114       0x2c /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+
+Cross Reference Table
+
+Symbol                                            File
+__init_array_end                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+__init_array_start                                /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+_bss_end                                          /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+_bss_start                                        /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+_entry                                            /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+_hook_init                                        /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+_hook_param                                       /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+_hook_process                                     /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/tape_degrade.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+_hook_resume                                      /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+_hook_suspend                                     /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o
+memset                                            /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/obj/_unit.o

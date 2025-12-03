@@ -1,0 +1,882 @@
+
+/Users/paul/Documents/GitHub/Oscilllators/my_oscillators/model_d/build/model_d.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+20000040 <_text_start>:
+void _hook_cycle(const user_osc_param_t * const params, int32_t *yn, const uint32_t frames)
+{
+  (void)params;
+  (void)yn;
+  (void)frames;
+}
+20000040:	4770      	bx	lr
+
+__attribute__((weak))
+void _hook_on(const user_osc_param_t * const params)
+{
+  (void)params;
+}
+20000042:	4770      	bx	lr
+
+20000044 <_hook_value>:
+
+__attribute__((weak))
+void _hook_value(uint16_t value)
+{
+  (void)value;
+}
+20000044:	4770      	bx	lr
+__attribute__((weak))
+void _hook_param(uint16_t index, uint16_t value)
+{
+  (void)index;
+  (void)value;
+}
+20000046:	4770      	bx	lr
+
+20000048 <_hook_mute>:
+20000048:	4770      	bx	lr
+2000004a:	4770      	bx	lr
+}
+2000004c:	4770      	bx	lr
+
+2000004e <_entry>:
+{
+2000004e:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+    *(bss_p++) = 0;
+20000052:	4a0e      	ldr	r2, [pc, #56]	; (2000008c <_entry+0x3e>)
+  const size_t count = __init_array_end - __init_array_start;
+20000054:	4d0e      	ldr	r5, [pc, #56]	; (20000090 <_entry+0x42>)
+20000056:	4c0f      	ldr	r4, [pc, #60]	; (20000094 <_entry+0x46>)
+{
+20000058:	4606      	mov	r6, r0
+    *(bss_p++) = 0;
+2000005a:	480f      	ldr	r0, [pc, #60]	; (20000098 <_entry+0x4a>)
+{
+2000005c:	460f      	mov	r7, r1
+    *(bss_p++) = 0;
+2000005e:	1a12      	subs	r2, r2, r0
+20000060:	2100      	movs	r1, #0
+20000062:	f000 fafb 	bl	2000065c <memset>
+  const size_t count = __init_array_end - __init_array_start;
+20000066:	1b64      	subs	r4, r4, r5
+20000068:	10a4      	asrs	r4, r4, #2
+  for (size_t i = 0; i<count; ++i) {
+2000006a:	f04f 0800 	mov.w	r8, #0
+2000006e:	45a0      	cmp	r8, r4
+20000070:	d105      	bne.n	2000007e <_entry+0x30>
+  _hook_init(platform, api);
+20000072:	4639      	mov	r1, r7
+20000074:	4630      	mov	r0, r6
+20000076:	f000 fa17 	bl	200004a8 <_hook_init>
+}
+2000007a:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+    __init_fptr init_p = (__init_fptr)__init_array_start[i];
+2000007e:	f855 3b04 	ldr.w	r3, [r5], #4
+    if (init_p != NULL)
+20000082:	b103      	cbz	r3, 20000086 <_entry+0x38>
+      init_p();
+20000084:	4798      	blx	r3
+  for (size_t i = 0; i<count; ++i) {
+20000086:	f108 0801 	add.w	r8, r8, #1
+2000008a:	e7f0      	b.n	2000006e <_entry+0x20>
+2000008c:	20000b80 	.word	0x20000b80
+20000090:	20000040 	.word	0x20000040
+20000094:	20000040 	.word	0x20000040
+20000098:	20000b40 	.word	0x20000b40
+
+2000009c <_ZN6ModelD4InitEPK14user_osc_param>:
+  *state = *state * 1664525 + 1013904223;
+  return (float)(*state) / (float)0xFFFFFFFF;
+}
+
+void ModelD::Init(const user_osc_param_t *const params) {
+  mix = 0.0f;
+2000009c:	2300      	movs	r3, #0
+2000009e:	6003      	str	r3, [r0, #0]
+  detune = 0.0f;
+200000a0:	6043      	str	r3, [r0, #4]
+  waveform = 0;
+200000a2:	2200      	movs	r2, #0
+  sub_level = 0.0f;
+200000a4:	60c3      	str	r3, [r0, #12]
+  drift_amt = 0.0f;
+200000a6:	6103      	str	r3, [r0, #16]
+
+  for (int i = 0; i < 3; i++) {
+    phi[i] = 0.0f;
+200000a8:	6143      	str	r3, [r0, #20]
+    drift_val[i] = 0.0f;
+200000aa:	6283      	str	r3, [r0, #40]	; 0x28
+    drift_target[i] = 0.0f;
+200000ac:	6343      	str	r3, [r0, #52]	; 0x34
+    phi[i] = 0.0f;
+200000ae:	6183      	str	r3, [r0, #24]
+    drift_val[i] = 0.0f;
+200000b0:	62c3      	str	r3, [r0, #44]	; 0x2c
+    drift_target[i] = 0.0f;
+200000b2:	6383      	str	r3, [r0, #56]	; 0x38
+    phi[i] = 0.0f;
+200000b4:	61c3      	str	r3, [r0, #28]
+    drift_val[i] = 0.0f;
+200000b6:	6303      	str	r3, [r0, #48]	; 0x30
+    drift_target[i] = 0.0f;
+200000b8:	63c3      	str	r3, [r0, #60]	; 0x3c
+  }
+  phi_sub = 0.0f;
+200000ba:	6203      	str	r3, [r0, #32]
+  rng_state = 0xDEADBEEF;
+200000bc:	4b01      	ldr	r3, [pc, #4]	; (200000c4 <_ZN6ModelD4InitEPK14user_osc_param+0x28>)
+  waveform = 0;
+200000be:	7202      	strb	r2, [r0, #8]
+  rng_state = 0xDEADBEEF;
+200000c0:	6243      	str	r3, [r0, #36]	; 0x24
+}
+200000c2:	4770      	bx	lr
+200000c4:	deadbeef 	.word	0xdeadbeef
+
+200000c8 <_ZN6ModelD8PolyBLEPEff>:
+
+// PolyBLEP for anti-aliasing
+// t: current phase (0.0 - 1.0)
+// dt: phase increment per sample
+float ModelD::PolyBLEP(float t, float dt) {
+  if (t < dt) {
+200000c8:	eeb4 0ae0 	vcmpe.f32	s0, s1
+200000cc:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200000d0:	eef7 7a00 	vmov.f32	s15, #112	; 0x3f800000  1.0
+200000d4:	d50a      	bpl.n	200000ec <_ZN6ModelD8PolyBLEPEff+0x24>
+    t /= dt;
+200000d6:	ee80 7a20 	vdiv.f32	s14, s0, s1
+    return t + t - t * t - 1.0f;
+200000da:	eef0 6a00 	vmov.f32	s13, #0	; 0x40000000  2.0
+200000de:	ee27 0a47 	vnmul.f32	s0, s14, s14
+200000e2:	eea7 0a26 	vfma.f32	s0, s14, s13
+200000e6:	ee30 0a67 	vsub.f32	s0, s0, s15
+200000ea:	4770      	bx	lr
+  } else if (t > 1.0f - dt) {
+200000ec:	ee37 7ae0 	vsub.f32	s14, s15, s1
+200000f0:	eeb4 7ac0 	vcmpe.f32	s14, s0
+200000f4:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+    t = (t - 1.0f) / dt;
+200000f8:	bf41      	itttt	mi
+200000fa:	ee30 0a67 	vsubmi.f32	s0, s0, s15
+200000fe:	ee80 7a20 	vdivmi.f32	s14, s0, s1
+    return t * t + t + t + 1.0f;
+20000102:	eeb0 0a47 	vmovmi.f32	s0, s14
+20000106:	eea7 0a07 	vfmami.f32	s0, s14, s14
+2000010a:	bf46      	itte	mi
+2000010c:	ee37 0a00 	vaddmi.f32	s0, s14, s0
+20000110:	ee30 0a27 	vaddmi.f32	s0, s0, s15
+  }
+  return 0.0f;
+20000114:	ed9f 0a01 	vldrpl	s0, [pc, #4]	; 2000011c <_ZN6ModelD8PolyBLEPEff+0x54>
+}
+20000118:	4770      	bx	lr
+2000011a:	bf00      	nop
+2000011c:	00000000 	.word	0x00000000
+
+20000120 <_ZN6ModelD5CycleEPK14user_osc_paramPlm>:
+
+void ModelD::Cycle(const user_osc_param_t *const params, int32_t *yn,
+                   const uint32_t frames) {
+  // Base frequency
+  float w0 = osc_w0f_for_note((params->pitch) >> 8, params->pitch & 0xFF);
+20000120:	8889      	ldrh	r1, [r1, #4]
+   */
+  __fast_inline float osc_w0f_for_note(uint8_t note, uint8_t mod) {    
+    const float f0 = osc_notehzf(note);
+    const float f1 = osc_notehzf(note+1);
+    
+    const float f = clipmaxf(linintf(mod * k_note_mod_fscale, f0, f1), k_note_max_hz);
+20000122:	ed9f 7ac1 	vldr	s14, [pc, #772]	; 20000428 <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x308>
+
+  // Drift update (slow random walk)
+  // Only update drift occasionally to save cycles, or just very slowly every
+  // sample? Let's do a simple per-sample slew towards a target
+  for (int i = 0; i < 3; i++) {
+    if (fabsf(drift_target[i] - drift_val[i]) < 0.0001f) {
+20000126:	eddf 5ac1 	vldr	s11, [pc, #772]	; 2000042c <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x30c>
+      drift_target[i] = (frand(&rng_state) - 0.5f) * 0.005f *
+2000012a:	ed9f 5ac1 	vldr	s10, [pc, #772]	; 20000430 <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x310>
+2000012e:	ed9f 4ac1 	vldr	s8, [pc, #772]	; 20000434 <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x314>
+                        drift_amt; // Small pitch deviation
+    }
+    drift_val[i] += (drift_target[i] - drift_val[i]) * 0.001f;
+20000132:	ed9f 6ac1 	vldr	s12, [pc, #772]	; 20000438 <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x318>
+                   const uint32_t frames) {
+20000136:	e92d 43f0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, lr}
+2000013a:	4604      	mov	r4, r0
+  float w0 = osc_w0f_for_note((params->pitch) >> 8, params->pitch & 0xFF);
+2000013c:	0a08      	lsrs	r0, r1, #8
+2000013e:	b2c9      	uxtb	r1, r1
+20000140:	ee07 1a90 	vmov	s15, r1
+    const float f1 = osc_notehzf(note+1);
+20000144:	1c41      	adds	r1, r0, #1
+    return midi_to_hz_lut_f[clipmaxu32(note,k_midi_to_hz_size-1)];
+20000146:	2897      	cmp	r0, #151	; 0x97
+20000148:	b2c9      	uxtb	r1, r1
+2000014a:	4606      	mov	r6, r0
+                   const uint32_t frames) {
+2000014c:	4615      	mov	r5, r2
+2000014e:	bf28      	it	cs
+20000150:	2697      	movcs	r6, #151	; 0x97
+20000152:	4aba      	ldr	r2, [pc, #744]	; (2000043c <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x31c>)
+  *state = *state * 1664525 + 1013904223;
+20000154:	4fba      	ldr	r7, [pc, #744]	; (20000440 <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x320>)
+20000156:	2997      	cmp	r1, #151	; 0x97
+20000158:	bf28      	it	cs
+2000015a:	2197      	movcs	r1, #151	; 0x97
+    const float f = clipmaxf(linintf(mod * k_note_mod_fscale, f0, f1), k_note_max_hz);
+2000015c:	eef8 7ae7 	vcvt.f32.s32	s15, s15
+    return midi_to_hz_lut_f[clipmaxu32(note,k_midi_to_hz_size-1)];
+20000160:	eb02 0686 	add.w	r6, r2, r6, lsl #2
+20000164:	eb02 0281 	add.w	r2, r2, r1, lsl #2
+20000168:	edd6 0a00 	vldr	s1, [r6]
+2000016c:	4eb5      	ldr	r6, [pc, #724]	; (20000444 <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x324>)
+    const float f = clipmaxf(linintf(mod * k_note_mod_fscale, f0, f1), k_note_max_hz);
+2000016e:	ee67 7a87 	vmul.f32	s15, s15, s14
+
+/** Linear interpolation
+ */
+static inline __attribute__((optimize("Ofast"), always_inline))
+float linintf(const float fr, const float x0, const float x1) {
+  return x0 + fr * (x1 - x0);
+20000172:	ed92 7a00 	vldr	s14, [r2]
+20000176:	ee37 7a60 	vsub.f32	s14, s14, s1
+                   const uint32_t frames) {
+2000017a:	ed2d 8b08 	vpush	{d8-d11}
+2000017e:	eee7 0a87 	vfma.f32	s1, s15, s14
+20000182:	b085      	sub	sp, #20
+20000184:	f104 0234 	add.w	r2, r4, #52	; 0x34
+
+    return f * k_samplerate_recipf;
+20000188:	eddf 7aaf 	vldr	s15, [pc, #700]	; 20000448 <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x328>
+2000018c:	eef4 0ae7 	vcmpe.f32	s1, s15
+20000190:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000194:	bf88      	it	hi
+20000196:	eef0 0a67 	vmovhi.f32	s1, s15
+2000019a:	eddf 7aac 	vldr	s15, [pc, #688]	; 2000044c <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x32c>
+2000019e:	ee60 0aa7 	vmul.f32	s1, s1, s15
+  for (int i = 0; i < 3; i++) {
+200001a2:	f104 0040 	add.w	r0, r4, #64	; 0x40
+      drift_target[i] = (frand(&rng_state) - 0.5f) * 0.005f *
+200001a6:	eefe 4a00 	vmov.f32	s9, #224	; 0xbf000000 -0.5
+    if (fabsf(drift_target[i] - drift_val[i]) < 0.0001f) {
+200001aa:	ecf2 7a01 	vldmia	r2!, {s15}
+200001ae:	ed12 7a04 	vldr	s14, [r2, #-16]
+200001b2:	ee77 7ac7 	vsub.f32	s15, s15, s14
+200001b6:	eef0 7ae7 	vabs.f32	s15, s15
+200001ba:	eef4 7ae5 	vcmpe.f32	s15, s11
+200001be:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200001c2:	d513      	bpl.n	200001ec <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0xcc>
+  *state = *state * 1664525 + 1013904223;
+200001c4:	6a61      	ldr	r1, [r4, #36]	; 0x24
+200001c6:	fb06 7101 	mla	r1, r6, r1, r7
+  return (float)(*state) / (float)0xFFFFFFFF;
+200001ca:	ee07 1a90 	vmov	s15, r1
+200001ce:	eef8 7a67 	vcvt.f32.u32	s15, s15
+      drift_target[i] = (frand(&rng_state) - 0.5f) * 0.005f *
+200001d2:	eef0 6a64 	vmov.f32	s13, s9
+200001d6:	eee7 6a85 	vfma.f32	s13, s15, s10
+  *state = *state * 1664525 + 1013904223;
+200001da:	6261      	str	r1, [r4, #36]	; 0x24
+      drift_target[i] = (frand(&rng_state) - 0.5f) * 0.005f *
+200001dc:	ee66 7a84 	vmul.f32	s15, s13, s8
+200001e0:	edd4 6a04 	vldr	s13, [r4, #16]
+200001e4:	ee67 7aa6 	vmul.f32	s15, s15, s13
+200001e8:	ed42 7a01 	vstr	s15, [r2, #-4]
+    drift_val[i] += (drift_target[i] - drift_val[i]) * 0.001f;
+200001ec:	ed52 7a01 	vldr	s15, [r2, #-4]
+200001f0:	ee77 7ac7 	vsub.f32	s15, s15, s14
+  for (int i = 0; i < 3; i++) {
+200001f4:	4290      	cmp	r0, r2
+    drift_val[i] += (drift_target[i] - drift_val[i]) * 0.001f;
+200001f6:	eea7 7a86 	vfma.f32	s14, s15, s12
+200001fa:	ed02 7a04 	vstr	s14, [r2, #-16]
+  for (int i = 0; i < 3; i++) {
+200001fe:	d1d4      	bne.n	200001aa <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x8a>
+  // Shift-Shape controls spread.
+  // Osc 2: +Detune, Osc 3: -Detune
+  float detune_factor = detune * 0.05f; // Max 5% detune
+
+  float w[3];
+  w[0] = w0 * (1.0f + drift_val[0]);
+20000200:	edd4 7a0a 	vldr	s15, [r4, #40]	; 0x28
+  w[1] = w0 * (1.0f + detune_factor + drift_val[1]);
+20000204:	ed9f 7a92 	vldr	s14, [pc, #584]	; 20000450 <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x330>
+  float detune_factor = detune * 0.05f; // Max 5% detune
+20000208:	edd4 6a01 	vldr	s13, [r4, #4]
+  w[1] = w0 * (1.0f + detune_factor + drift_val[1]);
+2000020c:	ed94 6a0b 	vldr	s12, [r4, #44]	; 0x2c
+    for (int i = 0; i < 3; i++) {
+      float osc_out = 0.0f;
+      float t = phi[i];
+      float dt = w[i];
+
+      switch (waveform) {
+20000210:	ed9f aa90 	vldr	s20, [pc, #576]	; 20000454 <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x334>
+  w[0] = w0 * (1.0f + drift_val[0]);
+20000214:	eeb7 ba00 	vmov.f32	s22, #112	; 0x3f800000  1.0
+20000218:	ee77 7a8b 	vadd.f32	s15, s15, s22
+  float w_sub = w0 * 0.5f;
+2000021c:	eef6 9a00 	vmov.f32	s19, #96	; 0x3f000000  0.5
+  w[0] = w0 * (1.0f + drift_val[0]);
+20000220:	ee67 7aa0 	vmul.f32	s15, s15, s1
+  float w_sub = w0 * 0.5f;
+20000224:	ee60 8aa9 	vmul.f32	s17, s1, s19
+  w[0] = w0 * (1.0f + drift_val[0]);
+20000228:	edcd 7a01 	vstr	s15, [sp, #4]
+  w[1] = w0 * (1.0f + detune_factor + drift_val[1]);
+2000022c:	eef0 7a4b 	vmov.f32	s15, s22
+20000230:	eee6 7a87 	vfma.f32	s15, s13, s14
+  const q31_t *y_e = y + frames;
+20000234:	eb05 0883 	add.w	r8, r5, r3, lsl #2
+  w[1] = w0 * (1.0f + detune_factor + drift_val[1]);
+20000238:	ee77 7a86 	vadd.f32	s15, s15, s12
+2000023c:	ee67 7aa0 	vmul.f32	s15, s15, s1
+20000240:	edcd 7a02 	vstr	s15, [sp, #8]
+  w[2] = w0 * (1.0f - detune_factor + drift_val[2]);
+20000244:	eef0 7a4b 	vmov.f32	s15, s22
+20000248:	eee6 7ac7 	vfms.f32	s15, s13, s14
+2000024c:	ed94 7a0c 	vldr	s14, [r4, #48]	; 0x30
+20000250:	ee77 7a87 	vadd.f32	s15, s15, s14
+20000254:	ee67 7aa0 	vmul.f32	s15, s15, s1
+20000258:	edcd 7a03 	vstr	s15, [sp, #12]
+  for (; y != y_e;) {
+2000025c:	4545      	cmp	r5, r8
+2000025e:	f000 80de 	beq.w	2000041e <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x2fe>
+    float sig = 0.0f;
+20000262:	eddf aa7c 	vldr	s21, [pc, #496]	; 20000454 <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x334>
+20000266:	f104 0614 	add.w	r6, r4, #20
+2000026a:	f10d 0904 	add.w	r9, sp, #4
+    for (int i = 0; i < 3; i++) {
+2000026e:	2700      	movs	r7, #0
+        osc_out = (t < 0.5f) ? 1.0f : -1.0f;
+        osc_out += PolyBLEP(t, dt);
+        osc_out -= PolyBLEP(fmodf(t + 0.5f, 1.0f), dt);
+        break;
+      case 3: // Sharktooth (Saw + Tri mix)
+        float saw = (2.0f * t) - 1.0f;
+20000270:	eeff ba00 	vmov.f32	s23, #240	; 0xbf800000 -1.0
+      switch (waveform) {
+20000274:	7a23      	ldrb	r3, [r4, #8]
+      float t = phi[i];
+20000276:	ecf6 5a01 	vldmia	r6!, {s11}
+      float dt = w[i];
+2000027a:	ecb9 9a01 	vldmia	r9!, {s18}
+      switch (waveform) {
+2000027e:	2b03      	cmp	r3, #3
+20000280:	f200 80c7 	bhi.w	20000412 <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x2f2>
+20000284:	e8df f003 	tbb	[pc, r3]
+20000288:	a4827402 	.word	0xa4827402
+        osc_out = (2.0f * t) - 1.0f;
+2000028c:	eef0 7a00 	vmov.f32	s15, #0	; 0x40000000  2.0
+20000290:	eeb0 6a6b 	vmov.f32	s12, s23
+20000294:	eea5 6aa7 	vfma.f32	s12, s11, s15
+        osc_out -= PolyBLEP(t, dt);
+20000298:	4620      	mov	r0, r4
+2000029a:	eef0 0a49 	vmov.f32	s1, s18
+2000029e:	eeb0 0a65 	vmov.f32	s0, s11
+200002a2:	f7ff ff11 	bl	200000c8 <_ZN6ModelD8PolyBLEPEff>
+200002a6:	ee36 0a40 	vsub.f32	s0, s12, s0
+
+      // Mix logic
+      // If Mix (Shape) is 0: Only Osc 1
+      // If Mix is 1: Osc 1 + Osc 2 + Osc 3
+      float level = 1.0f;
+      if (i > 0) {
+200002aa:	2f00      	cmp	r7, #0
+200002ac:	f000 80b4 	beq.w	20000418 <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x2f8>
+        level = mix; // Osc 2 and 3 fade in with Mix knob
+200002b0:	edd4 7a00 	vldr	s15, [r4]
+      }
+
+      sig += osc_out * level;
+200002b4:	eee0 aa27 	vfma.f32	s21, s0, s15
+    for (int i = 0; i < 3; i++) {
+200002b8:	3701      	adds	r7, #1
+
+      // Increment phase
+      phi[i] += w[i];
+200002ba:	ed56 7a01 	vldr	s15, [r6, #-4]
+200002be:	ee39 9a27 	vadd.f32	s18, s18, s15
+      if (phi[i] >= 1.0f)
+200002c2:	eeb4 9acb 	vcmpe.f32	s18, s22
+200002c6:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+        phi[i] -= 1.0f;
+200002ca:	bfa8      	it	ge
+200002cc:	ee39 9a4b 	vsubge.f32	s18, s18, s22
+    for (int i = 0; i < 3; i++) {
+200002d0:	2f03      	cmp	r7, #3
+        phi[i] -= 1.0f;
+200002d2:	ed06 9a01 	vstr	s18, [r6, #-4]
+    for (int i = 0; i < 3; i++) {
+200002d6:	d1cd      	bne.n	20000274 <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x154>
+
+    // Normalize logic
+    // If mix is high, we sum 3 oscs, so we should scale down to avoid clipping
+    // 1 osc = 1.0, 3 oscs = 3.0.
+    // Scale by 1 / (1 + 2*mix)
+    sig *= 1.0f / (1.0f + 1.5f * mix);
+200002d8:	edd4 6a00 	vldr	s13, [r4]
+200002dc:	eeb7 7a08 	vmov.f32	s14, #120	; 0x3fc00000  1.5
+200002e0:	eef0 7a4b 	vmov.f32	s15, s22
+200002e4:	eee6 7a87 	vfma.f32	s15, s13, s14
+200002e8:	ee8b 8a27 	vdiv.f32	s16, s22, s15
+
+    // Sub Oscillator (Square)
+    if (sub_level > 0.0f) {
+200002ec:	edd4 7a03 	vldr	s15, [r4, #12]
+200002f0:	eef5 7ac0 	vcmpe.f32	s15, #0.0
+200002f4:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+    sig *= 1.0f / (1.0f + 1.5f * mix);
+200002f8:	ee28 8a2a 	vmul.f32	s16, s16, s21
+    if (sub_level > 0.0f) {
+200002fc:	dd33      	ble.n	20000366 <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x246>
+      float sub_out = (phi_sub < 0.5f) ? 1.0f : -1.0f;
+200002fe:	edd4 5a08 	vldr	s11, [r4, #32]
+20000302:	eef4 5ae9 	vcmpe.f32	s11, s19
+20000306:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+2000030a:	eeb7 5a00 	vmov.f32	s10, #112	; 0x3f800000  1.0
+      // Simple anti-aliasing for sub
+      sub_out += PolyBLEP(phi_sub, w_sub);
+2000030e:	4620      	mov	r0, r4
+20000310:	eef0 0a68 	vmov.f32	s1, s17
+20000314:	eeb0 0a65 	vmov.f32	s0, s11
+      float sub_out = (phi_sub < 0.5f) ? 1.0f : -1.0f;
+20000318:	eebf 9a00 	vmov.f32	s18, #240	; 0xbf800000 -1.0
+2000031c:	bf48      	it	mi
+2000031e:	eeb0 9a45 	vmovmi.f32	s18, s10
+      sub_out += PolyBLEP(phi_sub, w_sub);
+20000322:	f7ff fed1 	bl	200000c8 <_ZN6ModelD8PolyBLEPEff>
+      sub_out -= PolyBLEP(fmodf(phi_sub + 0.5f, 1.0f), w_sub);
+20000326:	eef0 0a45 	vmov.f32	s1, s10
+      sub_out += PolyBLEP(phi_sub, w_sub);
+2000032a:	ee39 9a00 	vadd.f32	s18, s18, s0
+      sub_out -= PolyBLEP(fmodf(phi_sub + 0.5f, 1.0f), w_sub);
+2000032e:	ee35 0aa9 	vadd.f32	s0, s11, s19
+20000332:	f000 f8d9 	bl	200004e8 <fmodf>
+20000336:	eef0 0a68 	vmov.f32	s1, s17
+2000033a:	4620      	mov	r0, r4
+2000033c:	f7ff fec4 	bl	200000c8 <_ZN6ModelD8PolyBLEPEff>
+
+      sig += sub_out * sub_level;
+20000340:	edd4 7a03 	vldr	s15, [r4, #12]
+      sub_out -= PolyBLEP(fmodf(phi_sub + 0.5f, 1.0f), w_sub);
+20000344:	ee39 0a40 	vsub.f32	s0, s18, s0
+      sig += sub_out * sub_level;
+20000348:	eea7 8a80 	vfma.f32	s16, s15, s0
+
+      phi_sub += w_sub;
+2000034c:	edd4 7a08 	vldr	s15, [r4, #32]
+20000350:	ee78 7aa7 	vadd.f32	s15, s17, s15
+      if (phi_sub >= 1.0f)
+20000354:	eef4 7acb 	vcmpe.f32	s15, s22
+20000358:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+        phi_sub -= 1.0f;
+2000035c:	bfa8      	it	ge
+2000035e:	ee77 7acb 	vsubge.f32	s15, s15, s22
+20000362:	edc4 7a08 	vstr	s15, [r4, #32]
+    }
+
+    *y++ = f32_to_q31(sig);
+20000366:	eebe 8ae0 	vcvt.s32.f32	s16, s16, #31
+2000036a:	eca5 8a01 	vstmia	r5!, {s16}
+  for (; y != y_e;) {
+2000036e:	e775      	b.n	2000025c <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x13c>
+        osc_out = -1.0f + 4.0f * (t < 0.5f ? t : 1.0f - t);
+20000370:	eef4 5ae9 	vcmpe.f32	s11, s19
+20000374:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000378:	bf58      	it	pl
+2000037a:	ee7b 5a65 	vsubpl.f32	s11, s22, s11
+2000037e:	eef1 7a00 	vmov.f32	s15, #16	; 0x40800000  4.0
+20000382:	eeb0 0a6b 	vmov.f32	s0, s23
+20000386:	eea5 0aa7 	vfma.f32	s0, s11, s15
+        break;
+2000038a:	e78e      	b.n	200002aa <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x18a>
+        osc_out = (t < 0.5f) ? 1.0f : -1.0f;
+2000038c:	eef4 5ae9 	vcmpe.f32	s11, s19
+20000390:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000394:	eeb7 5a00 	vmov.f32	s10, #112	; 0x3f800000  1.0
+        osc_out += PolyBLEP(t, dt);
+20000398:	4620      	mov	r0, r4
+2000039a:	eef0 0a49 	vmov.f32	s1, s18
+2000039e:	eeb0 0a65 	vmov.f32	s0, s11
+        osc_out = (t < 0.5f) ? 1.0f : -1.0f;
+200003a2:	bf54      	ite	pl
+200003a4:	eeb0 8a6b 	vmovpl.f32	s16, s23
+200003a8:	eeb0 8a45 	vmovmi.f32	s16, s10
+        osc_out += PolyBLEP(t, dt);
+200003ac:	f7ff fe8c 	bl	200000c8 <_ZN6ModelD8PolyBLEPEff>
+        osc_out -= PolyBLEP(fmodf(t + 0.5f, 1.0f), dt);
+200003b0:	eef0 0a45 	vmov.f32	s1, s10
+        osc_out += PolyBLEP(t, dt);
+200003b4:	ee38 8a00 	vadd.f32	s16, s16, s0
+        osc_out -= PolyBLEP(fmodf(t + 0.5f, 1.0f), dt);
+200003b8:	ee35 0aa9 	vadd.f32	s0, s11, s19
+200003bc:	f000 f894 	bl	200004e8 <fmodf>
+200003c0:	eef0 0a49 	vmov.f32	s1, s18
+200003c4:	4620      	mov	r0, r4
+200003c6:	f7ff fe7f 	bl	200000c8 <_ZN6ModelD8PolyBLEPEff>
+200003ca:	ee38 0a40 	vsub.f32	s0, s16, s0
+        break;
+200003ce:	e76c      	b.n	200002aa <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x18a>
+        float saw = (2.0f * t) - 1.0f;
+200003d0:	eef0 7a00 	vmov.f32	s15, #0	; 0x40000000  2.0
+200003d4:	eeb0 6a6b 	vmov.f32	s12, s23
+200003d8:	eea5 6aa7 	vfma.f32	s12, s11, s15
+        saw -= PolyBLEP(t, dt);
+200003dc:	4620      	mov	r0, r4
+200003de:	eeb0 0a65 	vmov.f32	s0, s11
+200003e2:	eef0 0a49 	vmov.f32	s1, s18
+200003e6:	f7ff fe6f 	bl	200000c8 <_ZN6ModelD8PolyBLEPEff>
+        float tri = -1.0f + 4.0f * (t < 0.5f ? t : 1.0f - t);
+200003ea:	eef4 5ae9 	vcmpe.f32	s11, s19
+200003ee:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200003f2:	bf58      	it	pl
+200003f4:	ee7b 5a65 	vsubpl.f32	s11, s22, s11
+        saw -= PolyBLEP(t, dt);
+200003f8:	ee36 0a40 	vsub.f32	s0, s12, s0
+        float tri = -1.0f + 4.0f * (t < 0.5f ? t : 1.0f - t);
+200003fc:	eef1 7a00 	vmov.f32	s15, #16	; 0x40800000  4.0
+20000400:	eeb0 6a6b 	vmov.f32	s12, s23
+20000404:	eea5 6aa7 	vfma.f32	s12, s11, s15
+        osc_out = (saw + tri) * 0.5f;
+20000408:	ee30 0a06 	vadd.f32	s0, s0, s12
+2000040c:	ee20 0a29 	vmul.f32	s0, s0, s19
+        break;
+20000410:	e74b      	b.n	200002aa <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x18a>
+      switch (waveform) {
+20000412:	eeb0 0a4a 	vmov.f32	s0, s20
+20000416:	e748      	b.n	200002aa <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x18a>
+      float level = 1.0f;
+20000418:	eef7 7a00 	vmov.f32	s15, #112	; 0x3f800000  1.0
+2000041c:	e74a      	b.n	200002b4 <_ZN6ModelD5CycleEPK14user_osc_paramPlm+0x194>
+  }
+}
+2000041e:	b005      	add	sp, #20
+20000420:	ecbd 8b08 	vpop	{d8-d11}
+20000424:	e8bd 83f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+20000428:	3b808081 	.word	0x3b808081
+2000042c:	38d1b717 	.word	0x38d1b717
+20000430:	2f800000 	.word	0x2f800000
+20000434:	3ba3d70a 	.word	0x3ba3d70a
+20000438:	3a83126f 	.word	0x3a83126f
+2000043c:	0800f100 	.word	0x0800f100
+20000440:	3c6ef35f 	.word	0x3c6ef35f
+20000444:	0019660d 	.word	0x0019660d
+20000448:	46b8ff49 	.word	0x46b8ff49
+2000044c:	37aec33e 	.word	0x37aec33e
+20000450:	3d4ccccd 	.word	0x3d4ccccd
+20000454:	00000000 	.word	0x00000000
+
+20000458 <_ZN6ModelD7OnParamEtt>:
+
+void ModelD::OnParam(uint16_t index, uint16_t value) {
+  float val_f = (float)value * 0.01f; // 0.0 - 1.0
+20000458:	ee07 2a90 	vmov	s15, r2
+2000045c:	ed9f 7a11 	vldr	s14, [pc, #68]	; 200004a4 <_ZN6ModelD7OnParamEtt+0x4c>
+20000460:	eef8 7a67 	vcvt.f32.u32	s15, s15
+void ModelD::OnParam(uint16_t index, uint16_t value) {
+20000464:	b082      	sub	sp, #8
+  float val_f = (float)value * 0.01f; // 0.0 - 1.0
+20000466:	ee67 7a87 	vmul.f32	s15, s15, s14
+void ModelD::OnParam(uint16_t index, uint16_t value) {
+2000046a:	9201      	str	r2, [sp, #4]
+
+  switch (index) {
+2000046c:	2907      	cmp	r1, #7
+2000046e:	d807      	bhi.n	20000480 <_ZN6ModelD7OnParamEtt+0x28>
+20000470:	e8df f001 	tbb	[pc, r1]
+20000474:	0615120b 	.word	0x0615120b
+20000478:	08040606 	.word	0x08040606
+  case k_user_osc_param_shape: // Mix
+    mix = val_f;
+2000047c:	edc0 7a00 	vstr	s15, [r0]
+    drift_amt = val_f;
+    break;
+  default:
+    break;
+  }
+}
+20000480:	b002      	add	sp, #8
+20000482:	4770      	bx	lr
+    detune = val_f;
+20000484:	edc0 7a01 	vstr	s15, [r0, #4]
+    break;
+20000488:	e7fa      	b.n	20000480 <_ZN6ModelD7OnParamEtt+0x28>
+    waveform = value;
+2000048a:	f89d 3004 	ldrb.w	r3, [sp, #4]
+    if (waveform > 3)
+2000048e:	2b03      	cmp	r3, #3
+      waveform = 3;
+20000490:	bf88      	it	hi
+20000492:	2303      	movhi	r3, #3
+20000494:	7203      	strb	r3, [r0, #8]
+20000496:	e7f3      	b.n	20000480 <_ZN6ModelD7OnParamEtt+0x28>
+    sub_level = val_f;
+20000498:	edc0 7a03 	vstr	s15, [r0, #12]
+    break;
+2000049c:	e7f0      	b.n	20000480 <_ZN6ModelD7OnParamEtt+0x28>
+    drift_amt = val_f;
+2000049e:	edc0 7a04 	vstr	s15, [r0, #16]
+}
+200004a2:	e7ed      	b.n	20000480 <_ZN6ModelD7OnParamEtt+0x28>
+200004a4:	3c23d70a 	.word	0x3c23d70a
+
+200004a8 <_hook_init>:
+
+// Hooks
+void OSC_INIT(uint32_t platform, uint32_t api) { s_osc.Init(NULL); }
+200004a8:	4801      	ldr	r0, [pc, #4]	; (200004b0 <_hook_init+0x8>)
+200004aa:	2100      	movs	r1, #0
+200004ac:	f7ff bdf6 	b.w	2000009c <_ZN6ModelD4InitEPK14user_osc_param>
+200004b0:	20000b40 	.word	0x20000b40
+
+200004b4 <_hook_cycle>:
+
+void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn,
+               const uint32_t frames) {
+200004b4:	4613      	mov	r3, r2
+  s_osc.Cycle(params, yn, frames);
+200004b6:	460a      	mov	r2, r1
+200004b8:	4601      	mov	r1, r0
+200004ba:	4801      	ldr	r0, [pc, #4]	; (200004c0 <_hook_cycle+0xc>)
+200004bc:	f7ff be30 	b.w	20000120 <_ZN6ModelD5CycleEPK14user_osc_paramPlm>
+200004c0:	20000b40 	.word	0x20000b40
+
+200004c4 <_hook_on>:
+  // Minimoog is free-running usually, but for digital consistency reset is
+  // often preferred. Let's make it free running (don't reset) for that "Drift"
+  // feel, OR reset if it's a mono synth emulation. Let's reset for now to
+  // ensure consistent attack.
+  for (int i = 0; i < 3; i++)
+    s_osc.phi[i] = 0.0f;
+200004c4:	4b03      	ldr	r3, [pc, #12]	; (200004d4 <_hook_on+0x10>)
+200004c6:	2200      	movs	r2, #0
+200004c8:	615a      	str	r2, [r3, #20]
+200004ca:	619a      	str	r2, [r3, #24]
+200004cc:	61da      	str	r2, [r3, #28]
+  s_osc.phi_sub = 0.0f;
+200004ce:	621a      	str	r2, [r3, #32]
+}
+200004d0:	4770      	bx	lr
+200004d2:	bf00      	nop
+200004d4:	20000b40 	.word	0x20000b40
+
+200004d8 <_hook_off>:
+
+void OSC_NOTEOFF(const user_osc_param_t *const params) { (void)params; }
+200004d8:	4770      	bx	lr
+
+200004da <_hook_param>:
+
+void OSC_PARAM(uint16_t index, uint16_t value) { s_osc.OnParam(index, value); }
+200004da:	460a      	mov	r2, r1
+200004dc:	4601      	mov	r1, r0
+200004de:	4801      	ldr	r0, [pc, #4]	; (200004e4 <_hook_param+0xa>)
+200004e0:	f7ff bfba 	b.w	20000458 <_ZN6ModelD7OnParamEtt>
+200004e4:	20000b40 	.word	0x20000b40
+
+200004e8 <fmodf>:
+200004e8:	b508      	push	{r3, lr}
+200004ea:	ed2d 8b02 	vpush	{d8}
+200004ee:	eef0 8a40 	vmov.f32	s17, s0
+200004f2:	eeb0 8a60 	vmov.f32	s16, s1
+200004f6:	f000 f81b 	bl	20000530 <__ieee754_fmodf>
+200004fa:	eef4 8a48 	vcmp.f32	s17, s16
+200004fe:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000502:	d606      	bvs.n	20000512 <fmodf+0x2a>
+20000504:	eddf 8a09 	vldr	s17, [pc, #36]	; 2000052c <fmodf+0x44>
+20000508:	eeb4 8a68 	vcmp.f32	s16, s17
+2000050c:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000510:	d002      	beq.n	20000518 <fmodf+0x30>
+20000512:	ecbd 8b02 	vpop	{d8}
+20000516:	bd08      	pop	{r3, pc}
+20000518:	f000 f89a 	bl	20000650 <__errno>
+2000051c:	ee88 0aa8 	vdiv.f32	s0, s17, s17
+20000520:	ecbd 8b02 	vpop	{d8}
+20000524:	2321      	movs	r3, #33	; 0x21
+20000526:	6003      	str	r3, [r0, #0]
+20000528:	bd08      	pop	{r3, pc}
+2000052a:	bf00      	nop
+2000052c:	00000000 	.word	0x00000000
+
+20000530 <__ieee754_fmodf>:
+20000530:	b530      	push	{r4, r5, lr}
+20000532:	b083      	sub	sp, #12
+20000534:	edcd 0a01 	vstr	s1, [sp, #4]
+20000538:	9d01      	ldr	r5, [sp, #4]
+2000053a:	f035 4000 	bics.w	r0, r5, #2147483648	; 0x80000000
+2000053e:	d041      	beq.n	200005c4 <__ieee754_fmodf+0x94>
+20000540:	ee10 ea10 	vmov	lr, s0
+20000544:	f02e 4300 	bic.w	r3, lr, #2147483648	; 0x80000000
+20000548:	f1b3 4fff 	cmp.w	r3, #2139095040	; 0x7f800000
+2000054c:	da3a      	bge.n	200005c4 <__ieee754_fmodf+0x94>
+2000054e:	f1b0 4fff 	cmp.w	r0, #2139095040	; 0x7f800000
+20000552:	dc37      	bgt.n	200005c4 <__ieee754_fmodf+0x94>
+20000554:	4283      	cmp	r3, r0
+20000556:	db3b      	blt.n	200005d0 <__ieee754_fmodf+0xa0>
+20000558:	f00e 4400 	and.w	r4, lr, #2147483648	; 0x80000000
+2000055c:	d03a      	beq.n	200005d4 <__ieee754_fmodf+0xa4>
+2000055e:	f01e 4fff 	tst.w	lr, #2139095040	; 0x7f800000
+20000562:	d156      	bne.n	20000612 <__ieee754_fmodf+0xe2>
+20000564:	0219      	lsls	r1, r3, #8
+20000566:	2900      	cmp	r1, #0
+20000568:	f06f 027d 	mvn.w	r2, #125	; 0x7d
+2000056c:	dd04      	ble.n	20000578 <__ieee754_fmodf+0x48>
+2000056e:	0049      	lsls	r1, r1, #1
+20000570:	2900      	cmp	r1, #0
+20000572:	f102 32ff 	add.w	r2, r2, #4294967295	; 0xffffffff
+20000576:	dcfa      	bgt.n	2000056e <__ieee754_fmodf+0x3e>
+20000578:	f015 4fff 	tst.w	r5, #2139095040	; 0x7f800000
+2000057c:	d157      	bne.n	2000062e <__ieee754_fmodf+0xfe>
+2000057e:	0201      	lsls	r1, r0, #8
+20000580:	f06f 0c7d 	mvn.w	ip, #125	; 0x7d
+20000584:	d403      	bmi.n	2000058e <__ieee754_fmodf+0x5e>
+20000586:	0049      	lsls	r1, r1, #1
+20000588:	f10c 3cff 	add.w	ip, ip, #4294967295	; 0xffffffff
+2000058c:	d5fb      	bpl.n	20000586 <__ieee754_fmodf+0x56>
+2000058e:	f112 0f7e 	cmn.w	r2, #126	; 0x7e
+20000592:	db47      	blt.n	20000624 <__ieee754_fmodf+0xf4>
+20000594:	f3ce 0316 	ubfx	r3, lr, #0, #23
+20000598:	f443 0300 	orr.w	r3, r3, #8388608	; 0x800000
+2000059c:	f11c 0f7e 	cmn.w	ip, #126	; 0x7e
+200005a0:	db3a      	blt.n	20000618 <__ieee754_fmodf+0xe8>
+200005a2:	f3c5 0016 	ubfx	r0, r5, #0, #23
+200005a6:	f440 0000 	orr.w	r0, r0, #8388608	; 0x800000
+200005aa:	ebb2 020c 	subs.w	r2, r2, ip
+200005ae:	d104      	bne.n	200005ba <__ieee754_fmodf+0x8a>
+200005b0:	e017      	b.n	200005e2 <__ieee754_fmodf+0xb2>
+200005b2:	d00f      	beq.n	200005d4 <__ieee754_fmodf+0xa4>
+200005b4:	004b      	lsls	r3, r1, #1
+200005b6:	3a01      	subs	r2, #1
+200005b8:	d013      	beq.n	200005e2 <__ieee754_fmodf+0xb2>
+200005ba:	1a19      	subs	r1, r3, r0
+200005bc:	2900      	cmp	r1, #0
+200005be:	daf8      	bge.n	200005b2 <__ieee754_fmodf+0x82>
+200005c0:	005b      	lsls	r3, r3, #1
+200005c2:	e7f8      	b.n	200005b6 <__ieee754_fmodf+0x86>
+200005c4:	eddd 7a01 	vldr	s15, [sp, #4]
+200005c8:	ee60 7a27 	vmul.f32	s15, s0, s15
+200005cc:	ee87 0aa7 	vdiv.f32	s0, s15, s15
+200005d0:	b003      	add	sp, #12
+200005d2:	bd30      	pop	{r4, r5, pc}
+200005d4:	4b1d      	ldr	r3, [pc, #116]	; (2000064c <__ieee754_fmodf+0x11c>)
+200005d6:	eb03 7354 	add.w	r3, r3, r4, lsr #29
+200005da:	ed93 0a00 	vldr	s0, [r3]
+200005de:	b003      	add	sp, #12
+200005e0:	bd30      	pop	{r4, r5, pc}
+200005e2:	1a18      	subs	r0, r3, r0
+200005e4:	bf58      	it	pl
+200005e6:	4603      	movpl	r3, r0
+200005e8:	b91b      	cbnz	r3, 200005f2 <__ieee754_fmodf+0xc2>
+200005ea:	e7f3      	b.n	200005d4 <__ieee754_fmodf+0xa4>
+200005ec:	005b      	lsls	r3, r3, #1
+200005ee:	f10c 3cff 	add.w	ip, ip, #4294967295	; 0xffffffff
+200005f2:	f5b3 0f00 	cmp.w	r3, #8388608	; 0x800000
+200005f6:	dbf9      	blt.n	200005ec <__ieee754_fmodf+0xbc>
+200005f8:	f11c 0f7e 	cmn.w	ip, #126	; 0x7e
+200005fc:	db1c      	blt.n	20000638 <__ieee754_fmodf+0x108>
+200005fe:	f5a3 0300 	sub.w	r3, r3, #8388608	; 0x800000
+20000602:	f10c 0c7f 	add.w	ip, ip, #127	; 0x7f
+20000606:	4323      	orrs	r3, r4
+20000608:	ea43 53cc 	orr.w	r3, r3, ip, lsl #23
+2000060c:	ee00 3a10 	vmov	s0, r3
+20000610:	e7de      	b.n	200005d0 <__ieee754_fmodf+0xa0>
+20000612:	15da      	asrs	r2, r3, #23
+20000614:	3a7f      	subs	r2, #127	; 0x7f
+20000616:	e7af      	b.n	20000578 <__ieee754_fmodf+0x48>
+20000618:	f06f 017d 	mvn.w	r1, #125	; 0x7d
+2000061c:	eba1 010c 	sub.w	r1, r1, ip
+20000620:	4088      	lsls	r0, r1
+20000622:	e7c2      	b.n	200005aa <__ieee754_fmodf+0x7a>
+20000624:	f06f 017d 	mvn.w	r1, #125	; 0x7d
+20000628:	1a89      	subs	r1, r1, r2
+2000062a:	408b      	lsls	r3, r1
+2000062c:	e7b6      	b.n	2000059c <__ieee754_fmodf+0x6c>
+2000062e:	ea4f 5ce0 	mov.w	ip, r0, asr #23
+20000632:	f1ac 0c7f 	sub.w	ip, ip, #127	; 0x7f
+20000636:	e7aa      	b.n	2000058e <__ieee754_fmodf+0x5e>
+20000638:	f06f 027d 	mvn.w	r2, #125	; 0x7d
+2000063c:	eba2 0c0c 	sub.w	ip, r2, ip
+20000640:	fa43 f30c 	asr.w	r3, r3, ip
+20000644:	4323      	orrs	r3, r4
+20000646:	ee00 3a10 	vmov	s0, r3
+2000064a:	e7c1      	b.n	200005d0 <__ieee754_fmodf+0xa0>
+2000064c:	20000700 	.word	0x20000700
+
+20000650 <__errno>:
+20000650:	4b01      	ldr	r3, [pc, #4]	; (20000658 <__errno+0x8>)
+20000652:	6818      	ldr	r0, [r3, #0]
+20000654:	4770      	bx	lr
+20000656:	bf00      	nop
+20000658:	20000710 	.word	0x20000710
+
+2000065c <memset>:
+2000065c:	0783      	lsls	r3, r0, #30
+2000065e:	b530      	push	{r4, r5, lr}
+20000660:	d048      	beq.n	200006f4 <memset+0x98>
+20000662:	1e54      	subs	r4, r2, #1
+20000664:	2a00      	cmp	r2, #0
+20000666:	d03f      	beq.n	200006e8 <memset+0x8c>
+20000668:	b2ca      	uxtb	r2, r1
+2000066a:	4603      	mov	r3, r0
+2000066c:	e001      	b.n	20000672 <memset+0x16>
+2000066e:	3c01      	subs	r4, #1
+20000670:	d33a      	bcc.n	200006e8 <memset+0x8c>
+20000672:	f803 2b01 	strb.w	r2, [r3], #1
+20000676:	079d      	lsls	r5, r3, #30
+20000678:	d1f9      	bne.n	2000066e <memset+0x12>
+2000067a:	2c03      	cmp	r4, #3
+2000067c:	d92d      	bls.n	200006da <memset+0x7e>
+2000067e:	b2cd      	uxtb	r5, r1
+20000680:	ea45 2505 	orr.w	r5, r5, r5, lsl #8
+20000684:	2c0f      	cmp	r4, #15
+20000686:	ea45 4505 	orr.w	r5, r5, r5, lsl #16
+2000068a:	d936      	bls.n	200006fa <memset+0x9e>
+2000068c:	f1a4 0210 	sub.w	r2, r4, #16
+20000690:	f022 0c0f 	bic.w	ip, r2, #15
+20000694:	f103 0e20 	add.w	lr, r3, #32
+20000698:	44e6      	add	lr, ip
+2000069a:	ea4f 1c12 	mov.w	ip, r2, lsr #4
+2000069e:	f103 0210 	add.w	r2, r3, #16
+200006a2:	e942 5504 	strd	r5, r5, [r2, #-16]
+200006a6:	e942 5502 	strd	r5, r5, [r2, #-8]
+200006aa:	3210      	adds	r2, #16
+200006ac:	4572      	cmp	r2, lr
+200006ae:	d1f8      	bne.n	200006a2 <memset+0x46>
+200006b0:	f10c 0201 	add.w	r2, ip, #1
+200006b4:	f014 0f0c 	tst.w	r4, #12
+200006b8:	eb03 1202 	add.w	r2, r3, r2, lsl #4
+200006bc:	f004 0c0f 	and.w	ip, r4, #15
+200006c0:	d013      	beq.n	200006ea <memset+0x8e>
+200006c2:	f1ac 0304 	sub.w	r3, ip, #4
+200006c6:	f023 0303 	bic.w	r3, r3, #3
+200006ca:	3304      	adds	r3, #4
+200006cc:	4413      	add	r3, r2
+200006ce:	f842 5b04 	str.w	r5, [r2], #4
+200006d2:	4293      	cmp	r3, r2
+200006d4:	d1fb      	bne.n	200006ce <memset+0x72>
+200006d6:	f00c 0403 	and.w	r4, ip, #3
+200006da:	b12c      	cbz	r4, 200006e8 <memset+0x8c>
+200006dc:	b2ca      	uxtb	r2, r1
+200006de:	441c      	add	r4, r3
+200006e0:	f803 2b01 	strb.w	r2, [r3], #1
+200006e4:	429c      	cmp	r4, r3
+200006e6:	d1fb      	bne.n	200006e0 <memset+0x84>
+200006e8:	bd30      	pop	{r4, r5, pc}
+200006ea:	4664      	mov	r4, ip
+200006ec:	4613      	mov	r3, r2
+200006ee:	2c00      	cmp	r4, #0
+200006f0:	d1f4      	bne.n	200006dc <memset+0x80>
+200006f2:	e7f9      	b.n	200006e8 <memset+0x8c>
+200006f4:	4603      	mov	r3, r0
+200006f6:	4614      	mov	r4, r2
+200006f8:	e7bf      	b.n	2000067a <memset+0x1e>
+200006fa:	461a      	mov	r2, r3
+200006fc:	46a4      	mov	ip, r4
+200006fe:	e7e0      	b.n	200006c2 <memset+0x66>

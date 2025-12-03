@@ -1,0 +1,306 @@
+Archive member included to satisfy reference by file (symbol)
+
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o (__aeabi_fmul)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o (__aeabi_fsub)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o (__aeabi_fdiv)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o (__aeabi_fcmplt)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixsfsi.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o (__aeabi_f2iz)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixunssfsi.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o (__aeabi_f2uiz)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+SRAM             0x0000000020017800 0x0000000000001800 xr
+SDRAM            0x00000000c0400000 0x0000000000020000 rw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+LOAD /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+
+.hooks          0x0000000020017800       0x40
+                0x0000000020017800                . = ALIGN (0x4)
+                0x0000000020017800                _hooks_start = .
+ *(.hooks)
+ .hooks         0x0000000020017800       0x40 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+                0x0000000020017840                . = ALIGN (0x4)
+                0x0000000020017840                _hooks_end = .
+
+.init_array     0x0000000020017840        0x0
+                0x0000000020017840                . = ALIGN (0x4)
+                0x0000000020017840                PROVIDE (__init_array_start = .)
+ *(SORT_BY_NAME(.init_array.*))
+ *(.init_array*)
+                0x0000000020017840                . = ALIGN (0x4)
+                0x0000000020017840                PROVIDE (__init_array_end = .)
+
+.text           0x0000000020017840      0xd14
+                0x0000000020017840                . = ALIGN (0x4)
+                0x0000000020017840                _text_start = .
+ *(.text)
+ .text          0x0000000020017840       0xd4 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+                0x0000000020017840                _entry
+                0x00000000200178e4                _hook_suspend
+                0x00000000200178f0                _hook_resume
+ .text          0x0000000020017914      0x4a4 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+                0x0000000020017914                Corrosion::Init(unsigned long, unsigned long)
+                0x0000000020017b50                Corrosion::Process(float const*, float*, float const*, float*, unsigned long)
+                0x0000000020017cd4                Corrosion::OnParam(unsigned char, long)
+                0x0000000020017d44                _hook_init
+                0x0000000020017d64                _hook_process
+                0x0000000020017d94                _hook_param
+ .text          0x0000000020017db8      0x168 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .text          0x0000000020017f20      0x21c /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                0x0000000020017f20                __aeabi_frsub
+                0x0000000020017f28                __aeabi_fsub
+                0x0000000020017f28                __subsf3
+                0x0000000020017f2c                __aeabi_fadd
+                0x0000000020017f2c                __addsf3
+                0x000000002001808c                __aeabi_ui2f
+                0x000000002001808c                __floatunsisf
+                0x0000000020018094                __floatsisf
+                0x0000000020018094                __aeabi_i2f
+                0x00000000200180b0                __aeabi_ul2f
+                0x00000000200180b0                __floatundisf
+                0x00000000200180c0                __aeabi_l2f
+                0x00000000200180c0                __floatdisf
+ .text          0x000000002001813c      0x2a0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+                0x000000002001813c                __mulsf3
+                0x000000002001813c                __aeabi_fmul
+                0x00000000200182a4                __divsf3
+                0x00000000200182a4                __aeabi_fdiv
+ .text          0x00000000200183dc       0xec /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                0x00000000200183dc                __gesf2
+                0x00000000200183dc                __gtsf2
+                0x00000000200183e4                __ltsf2
+                0x00000000200183e4                __lesf2
+                0x00000000200183ec                __nesf2
+                0x00000000200183ec                __eqsf2
+                0x00000000200183ec                __cmpsf2
+                0x000000002001844c                __aeabi_cfrcmple
+                0x0000000020018454                __aeabi_cfcmpeq
+                0x0000000020018454                __aeabi_cfcmple
+                0x0000000020018464                __aeabi_fcmpeq
+                0x0000000020018478                __aeabi_fcmplt
+                0x000000002001848c                __aeabi_fcmple
+                0x00000000200184a0                __aeabi_fcmpge
+                0x00000000200184b4                __aeabi_fcmpgt
+ .text          0x00000000200184c8       0x4c /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixsfsi.o)
+                0x00000000200184c8                __fixsfsi
+                0x00000000200184c8                __aeabi_f2iz
+ .text          0x0000000020018514       0x40 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixunssfsi.o)
+                0x0000000020018514                __aeabi_f2uiz
+                0x0000000020018514                __fixunssfsi
+ *(.text.*)
+ *(.glue_7)
+ .glue_7        0x0000000020018554        0x0 linker stubs
+ *(.glue_7t)
+ .glue_7t       0x0000000020018554        0x0 linker stubs
+ *(.gcc*)
+                0x0000000020018554                . = ALIGN (0x4)
+                0x0000000020018554                _text_end = .
+
+.vfp11_veneer   0x0000000020018554        0x0
+ .vfp11_veneer  0x0000000020018554        0x0 linker stubs
+
+.v4_bx          0x0000000020018554        0x0
+ .v4_bx         0x0000000020018554        0x0 linker stubs
+
+.iplt           0x0000000020018554        0x0
+ .iplt          0x0000000020018554        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+
+.rodata         0x0000000020018554        0x4
+                0x0000000020018554                . = ALIGN (0x4)
+                0x0000000020018554                _rodata_start = .
+ *(.rodata)
+ .rodata        0x0000000020018554        0x4 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+ *(.rodata.*)
+                0x0000000020018558                . = ALIGN (0x4)
+                0x0000000020018558                _rodata_end = .
+
+.data           0x0000000020018558        0x0
+                0x0000000020018558                . = ALIGN (0x8)
+                0x0000000020018558                _data_start = .
+ *(.data)
+ .data          0x0000000020018558        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+ .data          0x0000000020018558        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+ .data          0x0000000020018558        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .data          0x0000000020018558        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .data          0x0000000020018558        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+ .data          0x0000000020018558        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+ .data          0x0000000020018558        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixsfsi.o)
+ .data          0x0000000020018558        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixunssfsi.o)
+ *(.data.*)
+                0x0000000020018558                . = ALIGN (0x8)
+                0x0000000020018558                _data_end = .
+
+.igot.plt       0x0000000020018558        0x0
+ .igot.plt      0x0000000020018558        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+
+.bss            0x0000000020018558        0xc
+                0x0000000020018558                . = ALIGN (0x4)
+                0x0000000020018558                _bss_start = .
+ *(.bss)
+ .bss           0x0000000020018558        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+ .bss           0x0000000020018558        0xc /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+ .bss           0x0000000020018564        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .bss           0x0000000020018564        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .bss           0x0000000020018564        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+ .bss           0x0000000020018564        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+ .bss           0x0000000020018564        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixsfsi.o)
+ .bss           0x0000000020018564        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixunssfsi.o)
+ *(.bss.*)
+ *(COMMON)
+                0x0000000020018564                . = ALIGN (0x4)
+                0x0000000020018564                _bss_end = .
+
+.ARM.extab      0x0000000020018564        0x0
+                0x0000000020018564                . = ALIGN (0x4)
+                0x0000000020018564                __extab_start = .
+ *(.ARM.extab* .gnu.linkonce.armextab.*)
+ .ARM.extab     0x0000000020018564        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+                0x0000000020018564                . = ALIGN (0x4)
+                0x0000000020018564                __extab_end = .
+
+.ARM.exidx      0x0000000020018564        0x8
+                0x0000000020018564                __exidx_start = .
+ *(.ARM.exidx* .gnu.linkonce.armexidx.*)
+ .ARM.exidx     0x0000000020018564        0x8 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+                                         0x58 (size before relaxing)
+                0x000000002001856c                __exidx_end = .
+
+.rel.dyn        0x000000002001856c        0x0
+ .rel.iplt      0x000000002001856c        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+
+.eh_frame_hdr   0x000000002001856c        0x0
+                0x000000002001856c                . = ALIGN (0x4)
+                0x000000002001856c                _eh_frame_hdr_start = .
+ *(.eh_frame_hdr)
+                0x000000002001856c                . = ALIGN (0x4)
+                0x000000002001856c                _eh_frame_hdr_end = .
+
+.eh_frame       0x000000002001856c        0x0
+                0x000000002001856c                . = ALIGN (0x4)
+                0x000000002001856c                _eh_frame_start = .
+ *(.eh_frame)
+                0x000000002001856c                . = ALIGN (0x4)
+                0x000000002001856c                _eh_frame_end = .
+
+.sdram          0x00000000c0400000        0x0
+                0x00000000c0400000                . = ALIGN (0x4)
+                0x00000000c0400000                _usr_sdram_start = .
+ *(.sdram*)
+                0x00000000c0400000                . = ALIGN (0x4)
+                0x00000000c0400000                _usr_sdram_end = .
+START GROUP
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a
+END GROUP
+OUTPUT(/Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/corrosion.elf elf32-littlearm)
+LOAD linker stubs
+
+.comment        0x0000000000000000       0x49
+ .comment       0x0000000000000000       0x49 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+                                         0x4a (size before relaxing)
+ .comment       0x0000000000000049       0x4a /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+
+.ARM.attributes
+                0x0000000000000000       0x2e
+ .ARM.attributes
+                0x0000000000000000       0x2e /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+ .ARM.attributes
+                0x000000000000002e       0x2e /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+ .ARM.attributes
+                0x000000000000005c       0x1e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .ARM.attributes
+                0x000000000000007a       0x1e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .ARM.attributes
+                0x0000000000000098       0x1e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+ .ARM.attributes
+                0x00000000000000b6       0x1e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+ .ARM.attributes
+                0x00000000000000d4       0x1e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixsfsi.o)
+ .ARM.attributes
+                0x00000000000000f2       0x1e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixunssfsi.o)
+
+.debug_frame    0x0000000000000000      0x1b8
+ .debug_frame   0x0000000000000000       0x24 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .debug_frame   0x0000000000000024       0x4c /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .debug_frame   0x0000000000000070       0x38 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+ .debug_frame   0x00000000000000a8       0xc8 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+ .debug_frame   0x0000000000000170       0x24 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixsfsi.o)
+ .debug_frame   0x0000000000000194       0x24 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixunssfsi.o)
+
+Cross Reference Table
+
+Symbol                                            File
+Corrosion::Init(unsigned long, unsigned long)     /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+Corrosion::OnParam(unsigned char, long)           /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+Corrosion::Process(float const*, float*, float const*, float*, unsigned long) /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+__addsf3                                          /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__aeabi_cfcmpeq                                   /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_cfcmple                                   /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_cfrcmple                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_f2iz                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixsfsi.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+__aeabi_f2uiz                                     /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixunssfsi.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+__aeabi_fadd                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+__aeabi_fcmpeq                                    /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_fcmpge                                    /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_fcmpgt                                    /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+__aeabi_fcmple                                    /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_fcmplt                                    /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+__aeabi_fdiv                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+__aeabi_fmul                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+__aeabi_frsub                                     /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__aeabi_fsub                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+__aeabi_i2f                                       /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+__aeabi_l2f                                       /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__aeabi_ui2f                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__aeabi_ul2f                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__cmpsf2                                          /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__divsf3                                          /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+__eqsf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__fixsfsi                                         /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixsfsi.o)
+__fixunssfsi                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_fixunssfsi.o)
+__floatdisf                                       /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__floatsisf                                       /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__floatundisf                                     /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__floatunsisf                                     /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__gesf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__gtsf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__init_array_end                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+__init_array_start                                /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+__lesf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__ltsf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__mulsf3                                          /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_muldivsf3.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+__nesf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__subsf3                                          /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+_bss_end                                          /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+_bss_start                                        /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+_entry                                            /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+_hook_init                                        /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+_hook_param                                       /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+_hook_process                                     /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/corrosion.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+_hook_resume                                      /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o
+_hook_suspend                                     /Users/paul/Documents/GitHub/Oscilllators/my_modfx/corrosion/build/obj/_unit.o

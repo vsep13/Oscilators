@@ -1,0 +1,2143 @@
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 4
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"_unit.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.align	1
+  20              		.weak	_hook_cycle
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.type	_hook_cycle, %function
+  25              	_hook_cycle:
+  26              	.LVL0:
+  27              	.LFB241:
+  28              		.file 1 "/Users/paul/Documents/GitHub/Oscilllators/my_oscillators/rhodes/tpl/_unit.c"
+  29              		.loc 1 130 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  34              		.loc 1 131 3 view .LVU1
+  35              		.loc 1 132 3 view .LVU2
+  36              		.loc 1 133 3 view .LVU3
+  37              		.loc 1 134 1 is_stmt 0 view .LVU4
+  38 0000 7047     		bx	lr
+  39              		.cfi_endproc
+  40              	.LFE241:
+  41              		.size	_hook_cycle, .-_hook_cycle
+  42              		.align	1
+  43              		.weak	_hook_on
+  44              		.syntax unified
+  45              		.thumb
+  46              		.thumb_func
+  47              		.type	_hook_on, %function
+  48              	_hook_on:
+  49              	.LVL1:
+  50              	.LFB242:
+  51              		.loc 1 138 1 is_stmt 1 view -0
+  52              		.cfi_startproc
+  53              		@ args = 0, pretend = 0, frame = 0
+  54              		@ frame_needed = 0, uses_anonymous_args = 0
+  55              		@ link register save eliminated.
+  56              		.loc 1 139 3 view .LVU6
+  57              		.loc 1 140 1 is_stmt 0 view .LVU7
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 2
+
+
+  58 0002 7047     		bx	lr
+  59              		.cfi_endproc
+  60              	.LFE242:
+  61              		.size	_hook_on, .-_hook_on
+  62              		.align	1
+  63              		.weak	_hook_value
+  64              		.syntax unified
+  65              		.thumb
+  66              		.thumb_func
+  67              		.type	_hook_value, %function
+  68              	_hook_value:
+  69              	.LVL2:
+  70              	.LFB245:
+  71              		.loc 1 156 1 is_stmt 1 view -0
+  72              		.cfi_startproc
+  73              		@ args = 0, pretend = 0, frame = 0
+  74              		@ frame_needed = 0, uses_anonymous_args = 0
+  75              		@ link register save eliminated.
+  76              		.loc 1 157 3 view .LVU9
+  77              		.loc 1 158 1 is_stmt 0 view .LVU10
+  78 0004 7047     		bx	lr
+  79              		.cfi_endproc
+  80              	.LFE245:
+  81              		.size	_hook_value, .-_hook_value
+  82              		.align	1
+  83              		.weak	_hook_param
+  84              		.syntax unified
+  85              		.thumb
+  86              		.thumb_func
+  87              		.type	_hook_param, %function
+  88              	_hook_param:
+  89              	.LVL3:
+  90              	.LFB246:
+  91              		.loc 1 162 1 is_stmt 1 view -0
+  92              		.cfi_startproc
+  93              		@ args = 0, pretend = 0, frame = 0
+  94              		@ frame_needed = 0, uses_anonymous_args = 0
+  95              		@ link register save eliminated.
+  96              		.loc 1 163 3 view .LVU12
+  97              		.loc 1 164 3 view .LVU13
+  98              		.loc 1 165 1 is_stmt 0 view .LVU14
+  99 0006 7047     		bx	lr
+ 100              		.cfi_endproc
+ 101              	.LFE246:
+ 102              		.size	_hook_param, .-_hook_param
+ 103              		.align	1
+ 104              		.weak	_hook_mute
+ 105              		.syntax unified
+ 106              		.thumb
+ 107              		.thumb_func
+ 108              		.type	_hook_mute, %function
+ 109              	_hook_mute:
+ 110              	.LFB250:
+ 111              		.cfi_startproc
+ 112              		@ args = 0, pretend = 0, frame = 0
+ 113              		@ frame_needed = 0, uses_anonymous_args = 0
+ 114              		@ link register save eliminated.
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 3
+
+
+ 115 0008 7047     		bx	lr
+ 116              		.cfi_endproc
+ 117              	.LFE250:
+ 118              		.size	_hook_mute, .-_hook_mute
+ 119              		.align	1
+ 120              		.weak	_hook_off
+ 121              		.syntax unified
+ 122              		.thumb
+ 123              		.thumb_func
+ 124              		.type	_hook_off, %function
+ 125              	_hook_off:
+ 126              	.LFB248:
+ 127              		.cfi_startproc
+ 128              		@ args = 0, pretend = 0, frame = 0
+ 129              		@ frame_needed = 0, uses_anonymous_args = 0
+ 130              		@ link register save eliminated.
+ 131 000a 7047     		bx	lr
+ 132              		.cfi_endproc
+ 133              	.LFE248:
+ 134              		.size	_hook_off, .-_hook_off
+ 135              		.align	1
+ 136              		.weak	_hook_init
+ 137              		.syntax unified
+ 138              		.thumb
+ 139              		.thumb_func
+ 140              		.type	_hook_init, %function
+ 141              	_hook_init:
+ 142              	.LVL4:
+ 143              	.LFB240:
+ 144              		.loc 1 123 1 is_stmt 1 view -0
+ 145              		.cfi_startproc
+ 146              		@ args = 0, pretend = 0, frame = 0
+ 147              		@ frame_needed = 0, uses_anonymous_args = 0
+ 148              		@ link register save eliminated.
+ 149              		.loc 1 124 3 view .LVU16
+ 150              		.loc 1 125 3 view .LVU17
+ 151              		.loc 1 126 1 is_stmt 0 view .LVU18
+ 152 000c 7047     		bx	lr
+ 153              		.cfi_endproc
+ 154              	.LFE240:
+ 155              		.size	_hook_init, .-_hook_init
+ 156              		.align	1
+ 157              		.global	_entry
+ 158              		.syntax unified
+ 159              		.thumb
+ 160              		.thumb_func
+ 161              		.type	_entry, %function
+ 162              	_entry:
+ 163              	.LVL5:
+ 164              	.LFB239:
+ 165              		.loc 1 101 1 is_stmt 1 view -0
+ 166              		.cfi_startproc
+ 167              		@ args = 0, pretend = 0, frame = 0
+ 168              		@ frame_needed = 0, uses_anonymous_args = 0
+ 169              		.loc 1 103 3 view .LVU20
+ 170              		.loc 1 104 3 view .LVU21
+ 171              		.loc 1 106 3 view .LVU22
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 4
+
+
+ 172              		.loc 1 101 1 is_stmt 0 view .LVU23
+ 173 000e 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 174              		.cfi_def_cfa_offset 24
+ 175              		.cfi_offset 4, -24
+ 176              		.cfi_offset 5, -20
+ 177              		.cfi_offset 6, -16
+ 178              		.cfi_offset 7, -12
+ 179              		.cfi_offset 8, -8
+ 180              		.cfi_offset 14, -4
+ 181              		.loc 1 107 16 view .LVU24
+ 182 0012 0E4A     		ldr	r2, .L15
+ 183              		.loc 1 110 41 view .LVU25
+ 184 0014 0E4D     		ldr	r5, .L15+4
+ 185 0016 0F4C     		ldr	r4, .L15+8
+ 186              		.loc 1 101 1 view .LVU26
+ 187 0018 0646     		mov	r6, r0
+ 188              		.loc 1 107 16 view .LVU27
+ 189 001a 0F48     		ldr	r0, .L15+12
+ 190              	.LVL6:
+ 191              		.loc 1 101 1 view .LVU28
+ 192 001c 0F46     		mov	r7, r1
+ 193              		.loc 1 107 16 view .LVU29
+ 194 001e 121A     		subs	r2, r2, r0
+ 195 0020 0021     		movs	r1, #0
+ 196              	.LVL7:
+ 197              		.loc 1 107 16 view .LVU30
+ 198 0022 FFF7FEFF 		bl	memset
+ 199              	.LVL8:
+ 200              		.loc 1 110 3 is_stmt 1 view .LVU31
+ 201              		.loc 1 110 41 is_stmt 0 view .LVU32
+ 202 0026 641B     		subs	r4, r4, r5
+ 203 0028 A410     		asrs	r4, r4, #2
+ 204              	.LVL9:
+ 205              		.loc 1 111 3 is_stmt 1 view .LVU33
+ 206              	.LBB2:
+ 207              		.loc 1 111 8 view .LVU34
+ 208              		.loc 1 111 15 is_stmt 0 view .LVU35
+ 209 002a 4FF00008 		mov	r8, #0
+ 210              	.LVL10:
+ 211              	.L9:
+ 212              		.loc 1 111 22 is_stmt 1 discriminator 1 view .LVU36
+ 213              		.loc 1 111 3 is_stmt 0 discriminator 1 view .LVU37
+ 214 002e A045     		cmp	r8, r4
+ 215 0030 05D1     		bne	.L11
+ 216              	.LBE2:
+ 217              		.loc 1 118 3 is_stmt 1 view .LVU38
+ 218 0032 3946     		mov	r1, r7
+ 219 0034 3046     		mov	r0, r6
+ 220 0036 FFF7FEFF 		bl	_hook_init
+ 221              	.LVL11:
+ 222              		.loc 1 119 1 is_stmt 0 view .LVU39
+ 223 003a BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 224              	.LVL12:
+ 225              	.L11:
+ 226              	.LBB4:
+ 227              	.LBB3:
+ 228              		.loc 1 112 5 is_stmt 1 view .LVU40
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 5
+
+
+ 229              		.loc 1 112 17 is_stmt 0 view .LVU41
+ 230 003e 55F8043B 		ldr	r3, [r5], #4
+ 231              	.LVL13:
+ 232              		.loc 1 113 5 is_stmt 1 view .LVU42
+ 233              		.loc 1 113 8 is_stmt 0 view .LVU43
+ 234 0042 03B1     		cbz	r3, .L10
+ 235              		.loc 1 114 7 is_stmt 1 view .LVU44
+ 236 0044 9847     		blx	r3
+ 237              	.LVL14:
+ 238              	.L10:
+ 239              		.loc 1 114 7 is_stmt 0 view .LVU45
+ 240              	.LBE3:
+ 241              		.loc 1 111 31 is_stmt 1 discriminator 2 view .LVU46
+ 242 0046 08F10108 		add	r8, r8, #1
+ 243              	.LVL15:
+ 244              		.loc 1 111 31 is_stmt 0 discriminator 2 view .LVU47
+ 245 004a F0E7     		b	.L9
+ 246              	.L16:
+ 247              		.align	2
+ 248              	.L15:
+ 249 004c 00000000 		.word	_bss_end
+ 250 0050 00000000 		.word	__init_array_start
+ 251 0054 00000000 		.word	__init_array_end
+ 252 0058 00000000 		.word	_bss_start
+ 253              	.LBE4:
+ 254              		.cfi_endproc
+ 255              	.LFE239:
+ 256              		.size	_entry, .-_entry
+ 257              		.section	.hooks,"a"
+ 258              		.type	s_hook_table, %object
+ 259              		.size	s_hook_table, 64
+ 260              	s_hook_table:
+ 261 0000 554F5343 		.ascii	"UOSC"
+ 262 0004 00010100 		.4byte	65792
+ 263 0008 02       		.byte	2
+ 264 0009 0000     		.ascii	"\000\000"
+ 265 000b 00000000 		.space	5
+ 265      00
+ 266 0010 00000000 		.4byte	_entry
+ 267 0014 00000000 		.4byte	_hook_cycle
+ 268 0018 00000000 		.4byte	_hook_on
+ 269 001c 00000000 		.4byte	_hook_off
+ 270 0020 00000000 		.4byte	_hook_mute
+ 271 0024 00000000 		.4byte	_hook_value
+ 272 0028 00000000 		.4byte	_hook_param
+ 273 002c 00000000 		.4byte	0
+ 274 0030 00000000 		.space	16
+ 274      00000000 
+ 274      00000000 
+ 274      00000000 
+ 275              		.text
+ 276              	.Letext0:
+ 277              		.file 2 "/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/arm-none-eabi/include/machine/_default
+ 278              		.file 3 "/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/arm-none-eabi/include/sys/_stdint.h"
+ 279              		.file 4 "/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/lib/gcc/arm-none-eabi/10.3.1/include/s
+ 280              		.file 5 "/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/userosc.h"
+ 281              		.file 6 "<built-in>"
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 6
+
+
+ 282              		.section	.debug_info,"",%progbits
+ 283              	.Ldebug_info0:
+ 284 0000 B5050000 		.4byte	0x5b5
+ 285 0004 0400     		.2byte	0x4
+ 286 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 287 000a 04       		.byte	0x4
+ 288 000b 01       		.uleb128 0x1
+ 289 000c F0000000 		.4byte	.LASF69
+ 290 0010 0C       		.byte	0xc
+ 291 0011 3E020000 		.4byte	.LASF70
+ 292 0015 AA000000 		.4byte	.LASF71
+ 293 0019 00000000 		.4byte	.Ltext0
+ 294 001d 5C000000 		.4byte	.Letext0-.Ltext0
+ 295 0021 00000000 		.4byte	.Ldebug_line0
+ 296 0025 02       		.uleb128 0x2
+ 297 0026 01       		.byte	0x1
+ 298 0027 06       		.byte	0x6
+ 299 0028 09030000 		.4byte	.LASF0
+ 300 002c 03       		.uleb128 0x3
+ 301 002d 34020000 		.4byte	.LASF3
+ 302 0031 02       		.byte	0x2
+ 303 0032 2B       		.byte	0x2b
+ 304 0033 18       		.byte	0x18
+ 305 0034 38000000 		.4byte	0x38
+ 306 0038 02       		.uleb128 0x2
+ 307 0039 01       		.byte	0x1
+ 308 003a 08       		.byte	0x8
+ 309 003b 9C020000 		.4byte	.LASF1
+ 310 003f 02       		.uleb128 0x2
+ 311 0040 02       		.byte	0x2
+ 312 0041 05       		.byte	0x5
+ 313 0042 44000000 		.4byte	.LASF2
+ 314 0046 03       		.uleb128 0x3
+ 315 0047 7F000000 		.4byte	.LASF4
+ 316 004b 02       		.byte	0x2
+ 317 004c 39       		.byte	0x39
+ 318 004d 19       		.byte	0x19
+ 319 004e 52000000 		.4byte	0x52
+ 320 0052 02       		.uleb128 0x2
+ 321 0053 02       		.byte	0x2
+ 322 0054 07       		.byte	0x7
+ 323 0055 7A030000 		.4byte	.LASF5
+ 324 0059 03       		.uleb128 0x3
+ 325 005a 3F040000 		.4byte	.LASF6
+ 326 005e 02       		.byte	0x2
+ 327 005f 4D       		.byte	0x4d
+ 328 0060 18       		.byte	0x18
+ 329 0061 65000000 		.4byte	0x65
+ 330 0065 02       		.uleb128 0x2
+ 331 0066 04       		.byte	0x4
+ 332 0067 05       		.byte	0x5
+ 333 0068 17020000 		.4byte	.LASF7
+ 334 006c 03       		.uleb128 0x3
+ 335 006d 1D040000 		.4byte	.LASF8
+ 336 0071 02       		.byte	0x2
+ 337 0072 4F       		.byte	0x4f
+ 338 0073 19       		.byte	0x19
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 7
+
+
+ 339 0074 78000000 		.4byte	0x78
+ 340 0078 02       		.uleb128 0x2
+ 341 0079 04       		.byte	0x4
+ 342 007a 07       		.byte	0x7
+ 343 007b 04040000 		.4byte	.LASF9
+ 344 007f 02       		.uleb128 0x2
+ 345 0080 08       		.byte	0x8
+ 346 0081 05       		.byte	0x5
+ 347 0082 F2010000 		.4byte	.LASF10
+ 348 0086 02       		.uleb128 0x2
+ 349 0087 08       		.byte	0x8
+ 350 0088 07       		.byte	0x7
+ 351 0089 2B030000 		.4byte	.LASF11
+ 352 008d 04       		.uleb128 0x4
+ 353 008e 04       		.byte	0x4
+ 354 008f 05       		.byte	0x5
+ 355 0090 696E7400 		.ascii	"int\000"
+ 356 0094 02       		.uleb128 0x2
+ 357 0095 04       		.byte	0x4
+ 358 0096 07       		.byte	0x7
+ 359 0097 4B030000 		.4byte	.LASF12
+ 360 009b 03       		.uleb128 0x3
+ 361 009c 5A040000 		.4byte	.LASF13
+ 362 00a0 03       		.byte	0x3
+ 363 00a1 18       		.byte	0x18
+ 364 00a2 13       		.byte	0x13
+ 365 00a3 2C000000 		.4byte	0x2c
+ 366 00a7 05       		.uleb128 0x5
+ 367 00a8 9B000000 		.4byte	0x9b
+ 368 00ac 03       		.uleb128 0x3
+ 369 00ad 65030000 		.4byte	.LASF14
+ 370 00b1 03       		.byte	0x3
+ 371 00b2 24       		.byte	0x24
+ 372 00b3 14       		.byte	0x14
+ 373 00b4 46000000 		.4byte	0x46
+ 374 00b8 03       		.uleb128 0x3
+ 375 00b9 AD030000 		.4byte	.LASF15
+ 376 00bd 03       		.byte	0x3
+ 377 00be 2C       		.byte	0x2c
+ 378 00bf 13       		.byte	0x13
+ 379 00c0 59000000 		.4byte	0x59
+ 380 00c4 03       		.uleb128 0x3
+ 381 00c5 42030000 		.4byte	.LASF16
+ 382 00c9 03       		.byte	0x3
+ 383 00ca 30       		.byte	0x30
+ 384 00cb 14       		.byte	0x14
+ 385 00cc 6C000000 		.4byte	0x6c
+ 386 00d0 05       		.uleb128 0x5
+ 387 00d1 C4000000 		.4byte	0xc4
+ 388 00d5 03       		.uleb128 0x3
+ 389 00d6 4E000000 		.4byte	.LASF17
+ 390 00da 04       		.byte	0x4
+ 391 00db D1       		.byte	0xd1
+ 392 00dc 17       		.byte	0x17
+ 393 00dd 94000000 		.4byte	0x94
+ 394 00e1 05       		.uleb128 0x5
+ 395 00e2 D5000000 		.4byte	0xd5
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 8
+
+
+ 396 00e6 02       		.uleb128 0x2
+ 397 00e7 08       		.byte	0x8
+ 398 00e8 04       		.byte	0x4
+ 399 00e9 CB020000 		.4byte	.LASF18
+ 400 00ed 06       		.uleb128 0x6
+ 401 00ee 04       		.byte	0x4
+ 402 00ef F3000000 		.4byte	0xf3
+ 403 00f3 07       		.uleb128 0x7
+ 404 00f4 02       		.uleb128 0x2
+ 405 00f5 01       		.byte	0x1
+ 406 00f6 08       		.byte	0x8
+ 407 00f7 A8030000 		.4byte	.LASF19
+ 408 00fb 02       		.uleb128 0x2
+ 409 00fc 04       		.byte	0x4
+ 410 00fd 04       		.byte	0x4
+ 411 00fe E0010000 		.4byte	.LASF20
+ 412 0102 02       		.uleb128 0x2
+ 413 0103 08       		.byte	0x8
+ 414 0104 04       		.byte	0x4
+ 415 0105 16040000 		.4byte	.LASF21
+ 416 0109 06       		.uleb128 0x6
+ 417 010a 04       		.byte	0x4
+ 418 010b B8000000 		.4byte	0xb8
+ 419 010f 08       		.uleb128 0x8
+ 420 0110 95040000 		.4byte	.LASF36
+ 421 0114 10       		.byte	0x10
+ 422 0115 05       		.byte	0x5
+ 423 0116 3C       		.byte	0x3c
+ 424 0117 12       		.byte	0x12
+ 425 0118 5E010000 		.4byte	0x15e
+ 426 011c 09       		.uleb128 0x9
+ 427 011d 2A000000 		.4byte	.LASF22
+ 428 0121 05       		.byte	0x5
+ 429 0122 3E       		.byte	0x3e
+ 430 0123 0E       		.byte	0xe
+ 431 0124 B8000000 		.4byte	0xb8
+ 432 0128 00       		.byte	0
+ 433 0129 09       		.uleb128 0x9
+ 434 012a 8F040000 		.4byte	.LASF23
+ 435 012e 05       		.byte	0x5
+ 436 012f 40       		.byte	0x40
+ 437 0130 0E       		.byte	0xe
+ 438 0131 AC000000 		.4byte	0xac
+ 439 0135 04       		.byte	0x4
+ 440 0136 09       		.uleb128 0x9
+ 441 0137 11000000 		.4byte	.LASF24
+ 442 013b 05       		.byte	0x5
+ 443 013c 42       		.byte	0x42
+ 444 013d 0E       		.byte	0xe
+ 445 013e AC000000 		.4byte	0xac
+ 446 0142 06       		.byte	0x6
+ 447 0143 09       		.uleb128 0x9
+ 448 0144 2A020000 		.4byte	.LASF25
+ 449 0148 05       		.byte	0x5
+ 450 0149 44       		.byte	0x44
+ 451 014a 0E       		.byte	0xe
+ 452 014b AC000000 		.4byte	0xac
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 9
+
+
+ 453 014f 08       		.byte	0x8
+ 454 0150 09       		.uleb128 0x9
+ 455 0151 20020000 		.4byte	.LASF26
+ 456 0155 05       		.byte	0x5
+ 457 0156 45       		.byte	0x45
+ 458 0157 0E       		.byte	0xe
+ 459 0158 5E010000 		.4byte	0x15e
+ 460 015c 0A       		.byte	0xa
+ 461 015d 00       		.byte	0
+ 462 015e 0A       		.uleb128 0xa
+ 463 015f AC000000 		.4byte	0xac
+ 464 0163 6E010000 		.4byte	0x16e
+ 465 0167 0B       		.uleb128 0xb
+ 466 0168 94000000 		.4byte	0x94
+ 467 016c 02       		.byte	0x2
+ 468 016d 00       		.byte	0
+ 469 016e 03       		.uleb128 0x3
+ 470 016f 49040000 		.4byte	.LASF27
+ 471 0173 05       		.byte	0x5
+ 472 0174 46       		.byte	0x46
+ 473 0175 05       		.byte	0x5
+ 474 0176 0F010000 		.4byte	0x10f
+ 475 017a 05       		.uleb128 0x5
+ 476 017b 6E010000 		.4byte	0x16e
+ 477 017f 06       		.uleb128 0x6
+ 478 0180 04       		.byte	0x4
+ 479 0181 85010000 		.4byte	0x185
+ 480 0185 0C       		.uleb128 0xc
+ 481 0186 95010000 		.4byte	0x195
+ 482 018a 0D       		.uleb128 0xd
+ 483 018b C4000000 		.4byte	0xc4
+ 484 018f 0D       		.uleb128 0xd
+ 485 0190 C4000000 		.4byte	0xc4
+ 486 0194 00       		.byte	0
+ 487 0195 03       		.uleb128 0x3
+ 488 0196 00020000 		.4byte	.LASF28
+ 489 019a 05       		.byte	0x5
+ 490 019b 67       		.byte	0x67
+ 491 019c 12       		.byte	0x12
+ 492 019d 7F010000 		.4byte	0x17f
+ 493 01a1 03       		.uleb128 0x3
+ 494 01a2 00000000 		.4byte	.LASF29
+ 495 01a6 05       		.byte	0x5
+ 496 01a7 69       		.byte	0x69
+ 497 01a8 12       		.byte	0x12
+ 498 01a9 AD010000 		.4byte	0x1ad
+ 499 01ad 06       		.uleb128 0x6
+ 500 01ae 04       		.byte	0x4
+ 501 01af B3010000 		.4byte	0x1b3
+ 502 01b3 0C       		.uleb128 0xc
+ 503 01b4 C8010000 		.4byte	0x1c8
+ 504 01b8 0D       		.uleb128 0xd
+ 505 01b9 CE010000 		.4byte	0x1ce
+ 506 01bd 0D       		.uleb128 0xd
+ 507 01be 09010000 		.4byte	0x109
+ 508 01c2 0D       		.uleb128 0xd
+ 509 01c3 D0000000 		.4byte	0xd0
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 10
+
+
+ 510 01c7 00       		.byte	0
+ 511 01c8 06       		.uleb128 0x6
+ 512 01c9 04       		.byte	0x4
+ 513 01ca 7A010000 		.4byte	0x17a
+ 514 01ce 05       		.uleb128 0x5
+ 515 01cf C8010000 		.4byte	0x1c8
+ 516 01d3 03       		.uleb128 0x3
+ 517 01d4 D7020000 		.4byte	.LASF30
+ 518 01d8 05       		.byte	0x5
+ 519 01d9 6B       		.byte	0x6b
+ 520 01da 12       		.byte	0x12
+ 521 01db DF010000 		.4byte	0x1df
+ 522 01df 06       		.uleb128 0x6
+ 523 01e0 04       		.byte	0x4
+ 524 01e1 E5010000 		.4byte	0x1e5
+ 525 01e5 0C       		.uleb128 0xc
+ 526 01e6 F0010000 		.4byte	0x1f0
+ 527 01ea 0D       		.uleb128 0xd
+ 528 01eb CE010000 		.4byte	0x1ce
+ 529 01ef 00       		.byte	0
+ 530 01f0 03       		.uleb128 0x3
+ 531 01f1 8D030000 		.4byte	.LASF31
+ 532 01f5 05       		.byte	0x5
+ 533 01f6 6D       		.byte	0x6d
+ 534 01f7 12       		.byte	0x12
+ 535 01f8 DF010000 		.4byte	0x1df
+ 536 01fc 03       		.uleb128 0x3
+ 537 01fd AA020000 		.4byte	.LASF32
+ 538 0201 05       		.byte	0x5
+ 539 0202 6F       		.byte	0x6f
+ 540 0203 12       		.byte	0x12
+ 541 0204 DF010000 		.4byte	0x1df
+ 542 0208 03       		.uleb128 0x3
+ 543 0209 2E040000 		.4byte	.LASF33
+ 544 020d 05       		.byte	0x5
+ 545 020e 71       		.byte	0x71
+ 546 020f 12       		.byte	0x12
+ 547 0210 14020000 		.4byte	0x214
+ 548 0214 06       		.uleb128 0x6
+ 549 0215 04       		.byte	0x4
+ 550 0216 1A020000 		.4byte	0x21a
+ 551 021a 0C       		.uleb128 0xc
+ 552 021b 25020000 		.4byte	0x225
+ 553 021f 0D       		.uleb128 0xd
+ 554 0220 AC000000 		.4byte	0xac
+ 555 0224 00       		.byte	0
+ 556 0225 03       		.uleb128 0x3
+ 557 0226 E1030000 		.4byte	.LASF34
+ 558 022a 05       		.byte	0x5
+ 559 022b 73       		.byte	0x73
+ 560 022c 12       		.byte	0x12
+ 561 022d 31020000 		.4byte	0x231
+ 562 0231 06       		.uleb128 0x6
+ 563 0232 04       		.byte	0x4
+ 564 0233 37020000 		.4byte	0x237
+ 565 0237 0C       		.uleb128 0xc
+ 566 0238 47020000 		.4byte	0x247
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 11
+
+
+ 567 023c 0D       		.uleb128 0xd
+ 568 023d AC000000 		.4byte	0xac
+ 569 0241 0D       		.uleb128 0xd
+ 570 0242 AC000000 		.4byte	0xac
+ 571 0246 00       		.byte	0
+ 572 0247 03       		.uleb128 0x3
+ 573 0248 F8020000 		.4byte	.LASF35
+ 574 024c 05       		.byte	0x5
+ 575 024d 75       		.byte	0x75
+ 576 024e 12       		.byte	0x12
+ 577 024f ED000000 		.4byte	0xed
+ 578 0253 08       		.uleb128 0x8
+ 579 0254 60000000 		.4byte	.LASF37
+ 580 0258 40       		.byte	0x40
+ 581 0259 05       		.byte	0x5
+ 582 025a 79       		.byte	0x79
+ 583 025b 12       		.byte	0x12
+ 584 025c FD020000 		.4byte	0x2fd
+ 585 0260 09       		.uleb128 0x9
+ 586 0261 7E040000 		.4byte	.LASF38
+ 587 0265 05       		.byte	0x5
+ 588 0266 7A       		.byte	0x7a
+ 589 0267 16       		.byte	0x16
+ 590 0268 FD020000 		.4byte	0x2fd
+ 591 026c 00       		.byte	0
+ 592 026d 0E       		.uleb128 0xe
+ 593 026e 61706900 		.ascii	"api\000"
+ 594 0272 05       		.byte	0x5
+ 595 0273 7B       		.byte	0x7b
+ 596 0274 16       		.byte	0x16
+ 597 0275 C4000000 		.4byte	0xc4
+ 598 0279 04       		.byte	0x4
+ 599 027a 09       		.uleb128 0x9
+ 600 027b FB030000 		.4byte	.LASF39
+ 601 027f 05       		.byte	0x5
+ 602 0280 7C       		.byte	0x7c
+ 603 0281 16       		.byte	0x16
+ 604 0282 9B000000 		.4byte	0x9b
+ 605 0286 08       		.byte	0x8
+ 606 0287 09       		.uleb128 0x9
+ 607 0288 20020000 		.4byte	.LASF26
+ 608 028c 05       		.byte	0x5
+ 609 028d 7D       		.byte	0x7d
+ 610 028e 16       		.byte	0x16
+ 611 028f 0D030000 		.4byte	0x30d
+ 612 0293 09       		.byte	0x9
+ 613 0294 09       		.uleb128 0x9
+ 614 0295 D0030000 		.4byte	.LASF40
+ 615 0299 05       		.byte	0x5
+ 616 029a 7F       		.byte	0x7f
+ 617 029b 16       		.byte	0x16
+ 618 029c 95010000 		.4byte	0x195
+ 619 02a0 10       		.byte	0x10
+ 620 02a1 09       		.uleb128 0x9
+ 621 02a2 55000000 		.4byte	.LASF41
+ 622 02a6 05       		.byte	0x5
+ 623 02a7 80       		.byte	0x80
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 12
+
+
+ 624 02a8 16       		.byte	0x16
+ 625 02a9 A1010000 		.4byte	0x1a1
+ 626 02ad 14       		.byte	0x14
+ 627 02ae 09       		.uleb128 0x9
+ 628 02af 62040000 		.4byte	.LASF42
+ 629 02b3 05       		.byte	0x5
+ 630 02b4 81       		.byte	0x81
+ 631 02b5 16       		.byte	0x16
+ 632 02b6 D3010000 		.4byte	0x1d3
+ 633 02ba 18       		.byte	0x18
+ 634 02bb 09       		.uleb128 0x9
+ 635 02bc 34000000 		.4byte	.LASF43
+ 636 02c0 05       		.byte	0x5
+ 637 02c1 82       		.byte	0x82
+ 638 02c2 16       		.byte	0x16
+ 639 02c3 F0010000 		.4byte	0x1f0
+ 640 02c7 1C       		.byte	0x1c
+ 641 02c8 09       		.uleb128 0x9
+ 642 02c9 74040000 		.4byte	.LASF44
+ 643 02cd 05       		.byte	0x5
+ 644 02ce 83       		.byte	0x83
+ 645 02cf 16       		.byte	0x16
+ 646 02d0 FC010000 		.4byte	0x1fc
+ 647 02d4 20       		.byte	0x20
+ 648 02d5 09       		.uleb128 0x9
+ 649 02d6 8A020000 		.4byte	.LASF45
+ 650 02da 05       		.byte	0x5
+ 651 02db 84       		.byte	0x84
+ 652 02dc 16       		.byte	0x16
+ 653 02dd 08020000 		.4byte	0x208
+ 654 02e1 24       		.byte	0x24
+ 655 02e2 09       		.uleb128 0x9
+ 656 02e3 C5030000 		.4byte	.LASF46
+ 657 02e7 05       		.byte	0x5
+ 658 02e8 85       		.byte	0x85
+ 659 02e9 16       		.byte	0x16
+ 660 02ea 25020000 		.4byte	0x225
+ 661 02ee 28       		.byte	0x28
+ 662 02ef 09       		.uleb128 0x9
+ 663 02f0 6A040000 		.4byte	.LASF47
+ 664 02f4 05       		.byte	0x5
+ 665 02f5 86       		.byte	0x86
+ 666 02f6 16       		.byte	0x16
+ 667 02f7 1D030000 		.4byte	0x31d
+ 668 02fb 2C       		.byte	0x2c
+ 669 02fc 00       		.byte	0
+ 670 02fd 0A       		.uleb128 0xa
+ 671 02fe 9B000000 		.4byte	0x9b
+ 672 0302 0D030000 		.4byte	0x30d
+ 673 0306 0B       		.uleb128 0xb
+ 674 0307 94000000 		.4byte	0x94
+ 675 030b 03       		.byte	0x3
+ 676 030c 00       		.byte	0
+ 677 030d 0A       		.uleb128 0xa
+ 678 030e 9B000000 		.4byte	0x9b
+ 679 0312 1D030000 		.4byte	0x31d
+ 680 0316 0B       		.uleb128 0xb
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 13
+
+
+ 681 0317 94000000 		.4byte	0x94
+ 682 031b 06       		.byte	0x6
+ 683 031c 00       		.byte	0
+ 684 031d 0A       		.uleb128 0xa
+ 685 031e 47020000 		.4byte	0x247
+ 686 0322 2D030000 		.4byte	0x32d
+ 687 0326 0B       		.uleb128 0xb
+ 688 0327 94000000 		.4byte	0x94
+ 689 032b 04       		.byte	0x4
+ 690 032c 00       		.byte	0
+ 691 032d 03       		.uleb128 0x3
+ 692 032e 15030000 		.4byte	.LASF48
+ 693 0332 05       		.byte	0x5
+ 694 0333 87       		.byte	0x87
+ 695 0334 05       		.byte	0x5
+ 696 0335 53020000 		.4byte	0x253
+ 697 0339 05       		.uleb128 0x5
+ 698 033a 2D030000 		.4byte	0x32d
+ 699 033e 0F       		.uleb128 0xf
+ 700 033f 84040000 		.4byte	.LASF49
+ 701 0343 01       		.byte	0x1
+ 702 0344 35       		.byte	0x35
+ 703 0345 10       		.byte	0x10
+ 704 0346 9B000000 		.4byte	0x9b
+ 705 034a 0F       		.uleb128 0xf
+ 706 034b F2030000 		.4byte	.LASF50
+ 707 034f 01       		.byte	0x1
+ 708 0350 36       		.byte	0x36
+ 709 0351 10       		.byte	0x10
+ 710 0352 9B000000 		.4byte	0x9b
+ 711 0356 0A       		.uleb128 0xa
+ 712 0357 ED000000 		.4byte	0xed
+ 713 035b 61030000 		.4byte	0x361
+ 714 035f 10       		.uleb128 0x10
+ 715 0360 00       		.byte	0
+ 716 0361 0F       		.uleb128 0xf
+ 717 0362 E5020000 		.4byte	.LASF51
+ 718 0366 01       		.byte	0x1
+ 719 0367 38       		.byte	0x38
+ 720 0368 0F       		.byte	0xf
+ 721 0369 56030000 		.4byte	0x356
+ 722 036d 0F       		.uleb128 0xf
+ 723 036e BA020000 		.4byte	.LASF52
+ 724 0372 01       		.byte	0x1
+ 725 0373 39       		.byte	0x39
+ 726 0374 0F       		.byte	0xf
+ 727 0375 56030000 		.4byte	0x356
+ 728 0379 03       		.uleb128 0x3
+ 729 037a 6E030000 		.4byte	.LASF53
+ 730 037e 01       		.byte	0x1
+ 731 037f 3B       		.byte	0x3b
+ 732 0380 10       		.byte	0x10
+ 733 0381 ED000000 		.4byte	0xed
+ 734 0385 11       		.uleb128 0x11
+ 735 0386 58030000 		.4byte	.LASF72
+ 736 038a 01       		.byte	0x1
+ 737 038b 49       		.byte	0x49
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 14
+
+
+ 738 038c 24       		.byte	0x24
+ 739 038d 39030000 		.4byte	0x339
+ 740 0391 05       		.uleb128 0x5
+ 741 0392 03       		.byte	0x3
+ 742 0393 00000000 		.4byte	s_hook_table
+ 743 0397 12       		.uleb128 0x12
+ 744 0398 E6010000 		.4byte	.LASF56
+ 745 039c 01       		.byte	0x1
+ 746 039d A1       		.byte	0xa1
+ 747 039e 06       		.byte	0x6
+ 748 039f 06000000 		.4byte	.LFB246
+ 749 03a3 02000000 		.4byte	.LFE246-.LFB246
+ 750 03a7 01       		.uleb128 0x1
+ 751 03a8 9C       		.byte	0x9c
+ 752 03a9 CA030000 		.4byte	0x3ca
+ 753 03ad 13       		.uleb128 0x13
+ 754 03ae EA000000 		.4byte	.LASF54
+ 755 03b2 01       		.byte	0x1
+ 756 03b3 A1       		.byte	0xa1
+ 757 03b4 1B       		.byte	0x1b
+ 758 03b5 AC000000 		.4byte	0xac
+ 759 03b9 01       		.uleb128 0x1
+ 760 03ba 50       		.byte	0x50
+ 761 03bb 13       		.uleb128 0x13
+ 762 03bc 8A000000 		.4byte	.LASF55
+ 763 03c0 01       		.byte	0x1
+ 764 03c1 A1       		.byte	0xa1
+ 765 03c2 2B       		.byte	0x2b
+ 766 03c3 AC000000 		.4byte	0xac
+ 767 03c7 01       		.uleb128 0x1
+ 768 03c8 51       		.byte	0x51
+ 769 03c9 00       		.byte	0
+ 770 03ca 12       		.uleb128 0x12
+ 771 03cb A4040000 		.4byte	.LASF57
+ 772 03cf 01       		.byte	0x1
+ 773 03d0 9B       		.byte	0x9b
+ 774 03d1 06       		.byte	0x6
+ 775 03d2 04000000 		.4byte	.LFB245
+ 776 03d6 02000000 		.4byte	.LFE245-.LFB245
+ 777 03da 01       		.uleb128 0x1
+ 778 03db 9C       		.byte	0x9c
+ 779 03dc EF030000 		.4byte	0x3ef
+ 780 03e0 13       		.uleb128 0x13
+ 781 03e1 8A000000 		.4byte	.LASF55
+ 782 03e5 01       		.byte	0x1
+ 783 03e6 9B       		.byte	0x9b
+ 784 03e7 1B       		.byte	0x1b
+ 785 03e8 AC000000 		.4byte	0xac
+ 786 03ec 01       		.uleb128 0x1
+ 787 03ed 50       		.byte	0x50
+ 788 03ee 00       		.byte	0
+ 789 03ef 14       		.uleb128 0x14
+ 790 03f0 74000000 		.4byte	.LASF58
+ 791 03f4 01       		.byte	0x1
+ 792 03f5 95       		.byte	0x95
+ 793 03f6 06       		.byte	0x6
+ 794 03f7 08040000 		.4byte	0x408
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 15
+
+
+ 795 03fb 15       		.uleb128 0x15
+ 796 03fc 95020000 		.4byte	.LASF60
+ 797 0400 01       		.byte	0x1
+ 798 0401 95       		.byte	0x95
+ 799 0402 30       		.byte	0x30
+ 800 0403 CE010000 		.4byte	0x1ce
+ 801 0407 00       		.byte	0
+ 802 0408 14       		.uleb128 0x14
+ 803 0409 BB030000 		.4byte	.LASF59
+ 804 040d 01       		.byte	0x1
+ 805 040e 8F       		.byte	0x8f
+ 806 040f 06       		.byte	0x6
+ 807 0410 21040000 		.4byte	0x421
+ 808 0414 15       		.uleb128 0x15
+ 809 0415 95020000 		.4byte	.LASF60
+ 810 0419 01       		.byte	0x1
+ 811 041a 8F       		.byte	0x8f
+ 812 041b 2F       		.byte	0x2f
+ 813 041c CE010000 		.4byte	0x1ce
+ 814 0420 00       		.byte	0
+ 815 0421 16       		.uleb128 0x16
+ 816 0422 90000000 		.4byte	.LASF73
+ 817 0426 01       		.byte	0x1
+ 818 0427 89       		.byte	0x89
+ 819 0428 06       		.byte	0x6
+ 820 0429 01       		.byte	0x1
+ 821 042a 3B040000 		.4byte	0x43b
+ 822 042e 15       		.uleb128 0x15
+ 823 042f 95020000 		.4byte	.LASF60
+ 824 0433 01       		.byte	0x1
+ 825 0434 89       		.byte	0x89
+ 826 0435 2E       		.byte	0x2e
+ 827 0436 CE010000 		.4byte	0x1ce
+ 828 043a 00       		.byte	0
+ 829 043b 12       		.uleb128 0x12
+ 830 043c 9C030000 		.4byte	.LASF61
+ 831 0440 01       		.byte	0x1
+ 832 0441 81       		.byte	0x81
+ 833 0442 06       		.byte	0x6
+ 834 0443 00000000 		.4byte	.LFB241
+ 835 0447 02000000 		.4byte	.LFE241-.LFB241
+ 836 044b 01       		.uleb128 0x1
+ 837 044c 9C       		.byte	0x9c
+ 838 044d 7B040000 		.4byte	0x47b
+ 839 0451 13       		.uleb128 0x13
+ 840 0452 95020000 		.4byte	.LASF60
+ 841 0456 01       		.byte	0x1
+ 842 0457 81       		.byte	0x81
+ 843 0458 31       		.byte	0x31
+ 844 0459 CE010000 		.4byte	0x1ce
+ 845 045d 01       		.uleb128 0x1
+ 846 045e 50       		.byte	0x50
+ 847 045f 17       		.uleb128 0x17
+ 848 0460 796E00   		.ascii	"yn\000"
+ 849 0463 01       		.byte	0x1
+ 850 0464 81       		.byte	0x81
+ 851 0465 42       		.byte	0x42
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 16
+
+
+ 852 0466 09010000 		.4byte	0x109
+ 853 046a 01       		.uleb128 0x1
+ 854 046b 51       		.byte	0x51
+ 855 046c 13       		.uleb128 0x13
+ 856 046d 18000000 		.4byte	.LASF62
+ 857 0471 01       		.byte	0x1
+ 858 0472 81       		.byte	0x81
+ 859 0473 55       		.byte	0x55
+ 860 0474 D0000000 		.4byte	0xd0
+ 861 0478 01       		.uleb128 0x1
+ 862 0479 52       		.byte	0x52
+ 863 047a 00       		.byte	0
+ 864 047b 12       		.uleb128 0x12
+ 865 047c 1F000000 		.4byte	.LASF63
+ 866 0480 01       		.byte	0x1
+ 867 0481 7A       		.byte	0x7a
+ 868 0482 06       		.byte	0x6
+ 869 0483 0C000000 		.4byte	.LFB240
+ 870 0487 02000000 		.4byte	.LFE240-.LFB240
+ 871 048b 01       		.uleb128 0x1
+ 872 048c 9C       		.byte	0x9c
+ 873 048d AE040000 		.4byte	0x4ae
+ 874 0491 13       		.uleb128 0x13
+ 875 0492 FB030000 		.4byte	.LASF39
+ 876 0496 01       		.byte	0x1
+ 877 0497 7A       		.byte	0x7a
+ 878 0498 1A       		.byte	0x1a
+ 879 0499 C4000000 		.4byte	0xc4
+ 880 049d 01       		.uleb128 0x1
+ 881 049e 50       		.byte	0x50
+ 882 049f 17       		.uleb128 0x17
+ 883 04a0 61706900 		.ascii	"api\000"
+ 884 04a4 01       		.byte	0x1
+ 885 04a5 7A       		.byte	0x7a
+ 886 04a6 2D       		.byte	0x2d
+ 887 04a7 C4000000 		.4byte	0xc4
+ 888 04ab 01       		.uleb128 0x1
+ 889 04ac 51       		.byte	0x51
+ 890 04ad 00       		.byte	0
+ 891 04ae 18       		.uleb128 0x18
+ 892 04af 3D000000 		.4byte	.LASF64
+ 893 04b3 01       		.byte	0x1
+ 894 04b4 64       		.byte	0x64
+ 895 04b5 06       		.byte	0x6
+ 896 04b6 0E000000 		.4byte	.LFB239
+ 897 04ba 4E000000 		.4byte	.LFE239-.LFB239
+ 898 04be 01       		.uleb128 0x1
+ 899 04bf 9C       		.byte	0x9c
+ 900 04c0 7C050000 		.4byte	0x57c
+ 901 04c4 19       		.uleb128 0x19
+ 902 04c5 FB030000 		.4byte	.LASF39
+ 903 04c9 01       		.byte	0x1
+ 904 04ca 64       		.byte	0x64
+ 905 04cb 16       		.byte	0x16
+ 906 04cc C4000000 		.4byte	0xc4
+ 907 04d0 04000000 		.4byte	.LLST0
+ 908 04d4 00000000 		.4byte	.LVUS0
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 17
+
+
+ 909 04d8 1A       		.uleb128 0x1a
+ 910 04d9 61706900 		.ascii	"api\000"
+ 911 04dd 01       		.byte	0x1
+ 912 04de 64       		.byte	0x64
+ 913 04df 29       		.byte	0x29
+ 914 04e0 C4000000 		.4byte	0xc4
+ 915 04e4 26000000 		.4byte	.LLST1
+ 916 04e8 22000000 		.4byte	.LVUS1
+ 917 04ec 1B       		.uleb128 0x1b
+ 918 04ed DB030000 		.4byte	.LASF65
+ 919 04f1 01       		.byte	0x1
+ 920 04f2 67       		.byte	0x67
+ 921 04f3 18       		.byte	0x18
+ 922 04f4 82050000 		.4byte	0x582
+ 923 04f8 1B       		.uleb128 0x1b
+ 924 04f9 B5030000 		.4byte	.LASF66
+ 925 04fd 01       		.byte	0x1
+ 926 04fe 68       		.byte	0x68
+ 927 04ff 19       		.byte	0x19
+ 928 0500 8D050000 		.4byte	0x58d
+ 929 0504 1C       		.uleb128 0x1c
+ 930 0505 28040000 		.4byte	.LASF67
+ 931 0509 01       		.byte	0x1
+ 932 050a 6E       		.byte	0x6e
+ 933 050b 10       		.byte	0x10
+ 934 050c E1000000 		.4byte	0xe1
+ 935 0510 46000000 		.4byte	.LLST2
+ 936 0514 44000000 		.4byte	.LVUS2
+ 937 0518 1D       		.uleb128 0x1d
+ 938 0519 00000000 		.4byte	.Ldebug_ranges0+0
+ 939 051d 52050000 		.4byte	0x552
+ 940 0521 1E       		.uleb128 0x1e
+ 941 0522 6900     		.ascii	"i\000"
+ 942 0524 01       		.byte	0x1
+ 943 0525 6F       		.byte	0x6f
+ 944 0526 0F       		.byte	0xf
+ 945 0527 D5000000 		.4byte	0xd5
+ 946 052b 5D000000 		.4byte	.LLST3
+ 947 052f 59000000 		.4byte	.LVUS3
+ 948 0533 1F       		.uleb128 0x1f
+ 949 0534 3E000000 		.4byte	.LBB3
+ 950 0538 08000000 		.4byte	.LBE3-.LBB3
+ 951 053c 1C       		.uleb128 0x1c
+ 952 053d D9010000 		.4byte	.LASF68
+ 953 0541 01       		.byte	0x1
+ 954 0542 70       		.byte	0x70
+ 955 0543 11       		.byte	0x11
+ 956 0544 79030000 		.4byte	0x379
+ 957 0548 7E000000 		.4byte	.LLST4
+ 958 054c 7C000000 		.4byte	.LVUS4
+ 959 0550 00       		.byte	0
+ 960 0551 00       		.byte	0
+ 961 0552 20       		.uleb128 0x20
+ 962 0553 26000000 		.4byte	.LVL8
+ 963 0557 AD050000 		.4byte	0x5ad
+ 964 055b 65050000 		.4byte	0x565
+ 965 055f 21       		.uleb128 0x21
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 18
+
+
+ 966 0560 01       		.uleb128 0x1
+ 967 0561 51       		.byte	0x51
+ 968 0562 01       		.uleb128 0x1
+ 969 0563 30       		.byte	0x30
+ 970 0564 00       		.byte	0
+ 971 0565 22       		.uleb128 0x22
+ 972 0566 3A000000 		.4byte	.LVL11
+ 973 056a 7B040000 		.4byte	0x47b
+ 974 056e 21       		.uleb128 0x21
+ 975 056f 01       		.uleb128 0x1
+ 976 0570 50       		.byte	0x50
+ 977 0571 02       		.uleb128 0x2
+ 978 0572 76       		.byte	0x76
+ 979 0573 00       		.sleb128 0
+ 980 0574 21       		.uleb128 0x21
+ 981 0575 01       		.uleb128 0x1
+ 982 0576 51       		.byte	0x51
+ 983 0577 02       		.uleb128 0x2
+ 984 0578 77       		.byte	0x77
+ 985 0579 00       		.sleb128 0
+ 986 057a 00       		.byte	0
+ 987 057b 00       		.byte	0
+ 988 057c 06       		.uleb128 0x6
+ 989 057d 04       		.byte	0x4
+ 990 057e 9B000000 		.4byte	0x9b
+ 991 0582 23       		.uleb128 0x23
+ 992 0583 7C050000 		.4byte	0x57c
+ 993 0587 06       		.uleb128 0x6
+ 994 0588 04       		.byte	0x4
+ 995 0589 A7000000 		.4byte	0xa7
+ 996 058d 05       		.uleb128 0x5
+ 997 058e 87050000 		.4byte	0x587
+ 998 0592 24       		.uleb128 0x24
+ 999 0593 21040000 		.4byte	0x421
+ 1000 0597 02000000 		.4byte	.LFB242
+ 1001 059b 02000000 		.4byte	.LFE242-.LFB242
+ 1002 059f 01       		.uleb128 0x1
+ 1003 05a0 9C       		.byte	0x9c
+ 1004 05a1 AD050000 		.4byte	0x5ad
+ 1005 05a5 25       		.uleb128 0x25
+ 1006 05a6 2E040000 		.4byte	0x42e
+ 1007 05aa 01       		.uleb128 0x1
+ 1008 05ab 50       		.byte	0x50
+ 1009 05ac 00       		.byte	0
+ 1010 05ad 26       		.uleb128 0x26
+ 1011 05ae 10020000 		.4byte	.LASF74
+ 1012 05b2 99000000 		.4byte	.LASF75
+ 1013 05b6 06       		.byte	0x6
+ 1014 05b7 00       		.byte	0
+ 1015 05b8 00       		.byte	0
+ 1016              		.section	.debug_abbrev,"",%progbits
+ 1017              	.Ldebug_abbrev0:
+ 1018 0000 01       		.uleb128 0x1
+ 1019 0001 11       		.uleb128 0x11
+ 1020 0002 01       		.byte	0x1
+ 1021 0003 25       		.uleb128 0x25
+ 1022 0004 0E       		.uleb128 0xe
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 19
+
+
+ 1023 0005 13       		.uleb128 0x13
+ 1024 0006 0B       		.uleb128 0xb
+ 1025 0007 03       		.uleb128 0x3
+ 1026 0008 0E       		.uleb128 0xe
+ 1027 0009 1B       		.uleb128 0x1b
+ 1028 000a 0E       		.uleb128 0xe
+ 1029 000b 11       		.uleb128 0x11
+ 1030 000c 01       		.uleb128 0x1
+ 1031 000d 12       		.uleb128 0x12
+ 1032 000e 06       		.uleb128 0x6
+ 1033 000f 10       		.uleb128 0x10
+ 1034 0010 17       		.uleb128 0x17
+ 1035 0011 00       		.byte	0
+ 1036 0012 00       		.byte	0
+ 1037 0013 02       		.uleb128 0x2
+ 1038 0014 24       		.uleb128 0x24
+ 1039 0015 00       		.byte	0
+ 1040 0016 0B       		.uleb128 0xb
+ 1041 0017 0B       		.uleb128 0xb
+ 1042 0018 3E       		.uleb128 0x3e
+ 1043 0019 0B       		.uleb128 0xb
+ 1044 001a 03       		.uleb128 0x3
+ 1045 001b 0E       		.uleb128 0xe
+ 1046 001c 00       		.byte	0
+ 1047 001d 00       		.byte	0
+ 1048 001e 03       		.uleb128 0x3
+ 1049 001f 16       		.uleb128 0x16
+ 1050 0020 00       		.byte	0
+ 1051 0021 03       		.uleb128 0x3
+ 1052 0022 0E       		.uleb128 0xe
+ 1053 0023 3A       		.uleb128 0x3a
+ 1054 0024 0B       		.uleb128 0xb
+ 1055 0025 3B       		.uleb128 0x3b
+ 1056 0026 0B       		.uleb128 0xb
+ 1057 0027 39       		.uleb128 0x39
+ 1058 0028 0B       		.uleb128 0xb
+ 1059 0029 49       		.uleb128 0x49
+ 1060 002a 13       		.uleb128 0x13
+ 1061 002b 00       		.byte	0
+ 1062 002c 00       		.byte	0
+ 1063 002d 04       		.uleb128 0x4
+ 1064 002e 24       		.uleb128 0x24
+ 1065 002f 00       		.byte	0
+ 1066 0030 0B       		.uleb128 0xb
+ 1067 0031 0B       		.uleb128 0xb
+ 1068 0032 3E       		.uleb128 0x3e
+ 1069 0033 0B       		.uleb128 0xb
+ 1070 0034 03       		.uleb128 0x3
+ 1071 0035 08       		.uleb128 0x8
+ 1072 0036 00       		.byte	0
+ 1073 0037 00       		.byte	0
+ 1074 0038 05       		.uleb128 0x5
+ 1075 0039 26       		.uleb128 0x26
+ 1076 003a 00       		.byte	0
+ 1077 003b 49       		.uleb128 0x49
+ 1078 003c 13       		.uleb128 0x13
+ 1079 003d 00       		.byte	0
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 20
+
+
+ 1080 003e 00       		.byte	0
+ 1081 003f 06       		.uleb128 0x6
+ 1082 0040 0F       		.uleb128 0xf
+ 1083 0041 00       		.byte	0
+ 1084 0042 0B       		.uleb128 0xb
+ 1085 0043 0B       		.uleb128 0xb
+ 1086 0044 49       		.uleb128 0x49
+ 1087 0045 13       		.uleb128 0x13
+ 1088 0046 00       		.byte	0
+ 1089 0047 00       		.byte	0
+ 1090 0048 07       		.uleb128 0x7
+ 1091 0049 15       		.uleb128 0x15
+ 1092 004a 00       		.byte	0
+ 1093 004b 27       		.uleb128 0x27
+ 1094 004c 19       		.uleb128 0x19
+ 1095 004d 00       		.byte	0
+ 1096 004e 00       		.byte	0
+ 1097 004f 08       		.uleb128 0x8
+ 1098 0050 13       		.uleb128 0x13
+ 1099 0051 01       		.byte	0x1
+ 1100 0052 03       		.uleb128 0x3
+ 1101 0053 0E       		.uleb128 0xe
+ 1102 0054 0B       		.uleb128 0xb
+ 1103 0055 0B       		.uleb128 0xb
+ 1104 0056 3A       		.uleb128 0x3a
+ 1105 0057 0B       		.uleb128 0xb
+ 1106 0058 3B       		.uleb128 0x3b
+ 1107 0059 0B       		.uleb128 0xb
+ 1108 005a 39       		.uleb128 0x39
+ 1109 005b 0B       		.uleb128 0xb
+ 1110 005c 01       		.uleb128 0x1
+ 1111 005d 13       		.uleb128 0x13
+ 1112 005e 00       		.byte	0
+ 1113 005f 00       		.byte	0
+ 1114 0060 09       		.uleb128 0x9
+ 1115 0061 0D       		.uleb128 0xd
+ 1116 0062 00       		.byte	0
+ 1117 0063 03       		.uleb128 0x3
+ 1118 0064 0E       		.uleb128 0xe
+ 1119 0065 3A       		.uleb128 0x3a
+ 1120 0066 0B       		.uleb128 0xb
+ 1121 0067 3B       		.uleb128 0x3b
+ 1122 0068 0B       		.uleb128 0xb
+ 1123 0069 39       		.uleb128 0x39
+ 1124 006a 0B       		.uleb128 0xb
+ 1125 006b 49       		.uleb128 0x49
+ 1126 006c 13       		.uleb128 0x13
+ 1127 006d 38       		.uleb128 0x38
+ 1128 006e 0B       		.uleb128 0xb
+ 1129 006f 00       		.byte	0
+ 1130 0070 00       		.byte	0
+ 1131 0071 0A       		.uleb128 0xa
+ 1132 0072 01       		.uleb128 0x1
+ 1133 0073 01       		.byte	0x1
+ 1134 0074 49       		.uleb128 0x49
+ 1135 0075 13       		.uleb128 0x13
+ 1136 0076 01       		.uleb128 0x1
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 21
+
+
+ 1137 0077 13       		.uleb128 0x13
+ 1138 0078 00       		.byte	0
+ 1139 0079 00       		.byte	0
+ 1140 007a 0B       		.uleb128 0xb
+ 1141 007b 21       		.uleb128 0x21
+ 1142 007c 00       		.byte	0
+ 1143 007d 49       		.uleb128 0x49
+ 1144 007e 13       		.uleb128 0x13
+ 1145 007f 2F       		.uleb128 0x2f
+ 1146 0080 0B       		.uleb128 0xb
+ 1147 0081 00       		.byte	0
+ 1148 0082 00       		.byte	0
+ 1149 0083 0C       		.uleb128 0xc
+ 1150 0084 15       		.uleb128 0x15
+ 1151 0085 01       		.byte	0x1
+ 1152 0086 27       		.uleb128 0x27
+ 1153 0087 19       		.uleb128 0x19
+ 1154 0088 01       		.uleb128 0x1
+ 1155 0089 13       		.uleb128 0x13
+ 1156 008a 00       		.byte	0
+ 1157 008b 00       		.byte	0
+ 1158 008c 0D       		.uleb128 0xd
+ 1159 008d 05       		.uleb128 0x5
+ 1160 008e 00       		.byte	0
+ 1161 008f 49       		.uleb128 0x49
+ 1162 0090 13       		.uleb128 0x13
+ 1163 0091 00       		.byte	0
+ 1164 0092 00       		.byte	0
+ 1165 0093 0E       		.uleb128 0xe
+ 1166 0094 0D       		.uleb128 0xd
+ 1167 0095 00       		.byte	0
+ 1168 0096 03       		.uleb128 0x3
+ 1169 0097 08       		.uleb128 0x8
+ 1170 0098 3A       		.uleb128 0x3a
+ 1171 0099 0B       		.uleb128 0xb
+ 1172 009a 3B       		.uleb128 0x3b
+ 1173 009b 0B       		.uleb128 0xb
+ 1174 009c 39       		.uleb128 0x39
+ 1175 009d 0B       		.uleb128 0xb
+ 1176 009e 49       		.uleb128 0x49
+ 1177 009f 13       		.uleb128 0x13
+ 1178 00a0 38       		.uleb128 0x38
+ 1179 00a1 0B       		.uleb128 0xb
+ 1180 00a2 00       		.byte	0
+ 1181 00a3 00       		.byte	0
+ 1182 00a4 0F       		.uleb128 0xf
+ 1183 00a5 34       		.uleb128 0x34
+ 1184 00a6 00       		.byte	0
+ 1185 00a7 03       		.uleb128 0x3
+ 1186 00a8 0E       		.uleb128 0xe
+ 1187 00a9 3A       		.uleb128 0x3a
+ 1188 00aa 0B       		.uleb128 0xb
+ 1189 00ab 3B       		.uleb128 0x3b
+ 1190 00ac 0B       		.uleb128 0xb
+ 1191 00ad 39       		.uleb128 0x39
+ 1192 00ae 0B       		.uleb128 0xb
+ 1193 00af 49       		.uleb128 0x49
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 22
+
+
+ 1194 00b0 13       		.uleb128 0x13
+ 1195 00b1 3F       		.uleb128 0x3f
+ 1196 00b2 19       		.uleb128 0x19
+ 1197 00b3 3C       		.uleb128 0x3c
+ 1198 00b4 19       		.uleb128 0x19
+ 1199 00b5 00       		.byte	0
+ 1200 00b6 00       		.byte	0
+ 1201 00b7 10       		.uleb128 0x10
+ 1202 00b8 21       		.uleb128 0x21
+ 1203 00b9 00       		.byte	0
+ 1204 00ba 00       		.byte	0
+ 1205 00bb 00       		.byte	0
+ 1206 00bc 11       		.uleb128 0x11
+ 1207 00bd 34       		.uleb128 0x34
+ 1208 00be 00       		.byte	0
+ 1209 00bf 03       		.uleb128 0x3
+ 1210 00c0 0E       		.uleb128 0xe
+ 1211 00c1 3A       		.uleb128 0x3a
+ 1212 00c2 0B       		.uleb128 0xb
+ 1213 00c3 3B       		.uleb128 0x3b
+ 1214 00c4 0B       		.uleb128 0xb
+ 1215 00c5 39       		.uleb128 0x39
+ 1216 00c6 0B       		.uleb128 0xb
+ 1217 00c7 49       		.uleb128 0x49
+ 1218 00c8 13       		.uleb128 0x13
+ 1219 00c9 02       		.uleb128 0x2
+ 1220 00ca 18       		.uleb128 0x18
+ 1221 00cb 00       		.byte	0
+ 1222 00cc 00       		.byte	0
+ 1223 00cd 12       		.uleb128 0x12
+ 1224 00ce 2E       		.uleb128 0x2e
+ 1225 00cf 01       		.byte	0x1
+ 1226 00d0 3F       		.uleb128 0x3f
+ 1227 00d1 19       		.uleb128 0x19
+ 1228 00d2 03       		.uleb128 0x3
+ 1229 00d3 0E       		.uleb128 0xe
+ 1230 00d4 3A       		.uleb128 0x3a
+ 1231 00d5 0B       		.uleb128 0xb
+ 1232 00d6 3B       		.uleb128 0x3b
+ 1233 00d7 0B       		.uleb128 0xb
+ 1234 00d8 39       		.uleb128 0x39
+ 1235 00d9 0B       		.uleb128 0xb
+ 1236 00da 27       		.uleb128 0x27
+ 1237 00db 19       		.uleb128 0x19
+ 1238 00dc 11       		.uleb128 0x11
+ 1239 00dd 01       		.uleb128 0x1
+ 1240 00de 12       		.uleb128 0x12
+ 1241 00df 06       		.uleb128 0x6
+ 1242 00e0 40       		.uleb128 0x40
+ 1243 00e1 18       		.uleb128 0x18
+ 1244 00e2 9742     		.uleb128 0x2117
+ 1245 00e4 19       		.uleb128 0x19
+ 1246 00e5 01       		.uleb128 0x1
+ 1247 00e6 13       		.uleb128 0x13
+ 1248 00e7 00       		.byte	0
+ 1249 00e8 00       		.byte	0
+ 1250 00e9 13       		.uleb128 0x13
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 23
+
+
+ 1251 00ea 05       		.uleb128 0x5
+ 1252 00eb 00       		.byte	0
+ 1253 00ec 03       		.uleb128 0x3
+ 1254 00ed 0E       		.uleb128 0xe
+ 1255 00ee 3A       		.uleb128 0x3a
+ 1256 00ef 0B       		.uleb128 0xb
+ 1257 00f0 3B       		.uleb128 0x3b
+ 1258 00f1 0B       		.uleb128 0xb
+ 1259 00f2 39       		.uleb128 0x39
+ 1260 00f3 0B       		.uleb128 0xb
+ 1261 00f4 49       		.uleb128 0x49
+ 1262 00f5 13       		.uleb128 0x13
+ 1263 00f6 02       		.uleb128 0x2
+ 1264 00f7 18       		.uleb128 0x18
+ 1265 00f8 00       		.byte	0
+ 1266 00f9 00       		.byte	0
+ 1267 00fa 14       		.uleb128 0x14
+ 1268 00fb 2E       		.uleb128 0x2e
+ 1269 00fc 01       		.byte	0x1
+ 1270 00fd 3F       		.uleb128 0x3f
+ 1271 00fe 19       		.uleb128 0x19
+ 1272 00ff 03       		.uleb128 0x3
+ 1273 0100 0E       		.uleb128 0xe
+ 1274 0101 3A       		.uleb128 0x3a
+ 1275 0102 0B       		.uleb128 0xb
+ 1276 0103 3B       		.uleb128 0x3b
+ 1277 0104 0B       		.uleb128 0xb
+ 1278 0105 39       		.uleb128 0x39
+ 1279 0106 0B       		.uleb128 0xb
+ 1280 0107 27       		.uleb128 0x27
+ 1281 0108 19       		.uleb128 0x19
+ 1282 0109 01       		.uleb128 0x1
+ 1283 010a 13       		.uleb128 0x13
+ 1284 010b 00       		.byte	0
+ 1285 010c 00       		.byte	0
+ 1286 010d 15       		.uleb128 0x15
+ 1287 010e 05       		.uleb128 0x5
+ 1288 010f 00       		.byte	0
+ 1289 0110 03       		.uleb128 0x3
+ 1290 0111 0E       		.uleb128 0xe
+ 1291 0112 3A       		.uleb128 0x3a
+ 1292 0113 0B       		.uleb128 0xb
+ 1293 0114 3B       		.uleb128 0x3b
+ 1294 0115 0B       		.uleb128 0xb
+ 1295 0116 39       		.uleb128 0x39
+ 1296 0117 0B       		.uleb128 0xb
+ 1297 0118 49       		.uleb128 0x49
+ 1298 0119 13       		.uleb128 0x13
+ 1299 011a 00       		.byte	0
+ 1300 011b 00       		.byte	0
+ 1301 011c 16       		.uleb128 0x16
+ 1302 011d 2E       		.uleb128 0x2e
+ 1303 011e 01       		.byte	0x1
+ 1304 011f 3F       		.uleb128 0x3f
+ 1305 0120 19       		.uleb128 0x19
+ 1306 0121 03       		.uleb128 0x3
+ 1307 0122 0E       		.uleb128 0xe
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 24
+
+
+ 1308 0123 3A       		.uleb128 0x3a
+ 1309 0124 0B       		.uleb128 0xb
+ 1310 0125 3B       		.uleb128 0x3b
+ 1311 0126 0B       		.uleb128 0xb
+ 1312 0127 39       		.uleb128 0x39
+ 1313 0128 0B       		.uleb128 0xb
+ 1314 0129 27       		.uleb128 0x27
+ 1315 012a 19       		.uleb128 0x19
+ 1316 012b 20       		.uleb128 0x20
+ 1317 012c 0B       		.uleb128 0xb
+ 1318 012d 01       		.uleb128 0x1
+ 1319 012e 13       		.uleb128 0x13
+ 1320 012f 00       		.byte	0
+ 1321 0130 00       		.byte	0
+ 1322 0131 17       		.uleb128 0x17
+ 1323 0132 05       		.uleb128 0x5
+ 1324 0133 00       		.byte	0
+ 1325 0134 03       		.uleb128 0x3
+ 1326 0135 08       		.uleb128 0x8
+ 1327 0136 3A       		.uleb128 0x3a
+ 1328 0137 0B       		.uleb128 0xb
+ 1329 0138 3B       		.uleb128 0x3b
+ 1330 0139 0B       		.uleb128 0xb
+ 1331 013a 39       		.uleb128 0x39
+ 1332 013b 0B       		.uleb128 0xb
+ 1333 013c 49       		.uleb128 0x49
+ 1334 013d 13       		.uleb128 0x13
+ 1335 013e 02       		.uleb128 0x2
+ 1336 013f 18       		.uleb128 0x18
+ 1337 0140 00       		.byte	0
+ 1338 0141 00       		.byte	0
+ 1339 0142 18       		.uleb128 0x18
+ 1340 0143 2E       		.uleb128 0x2e
+ 1341 0144 01       		.byte	0x1
+ 1342 0145 3F       		.uleb128 0x3f
+ 1343 0146 19       		.uleb128 0x19
+ 1344 0147 03       		.uleb128 0x3
+ 1345 0148 0E       		.uleb128 0xe
+ 1346 0149 3A       		.uleb128 0x3a
+ 1347 014a 0B       		.uleb128 0xb
+ 1348 014b 3B       		.uleb128 0x3b
+ 1349 014c 0B       		.uleb128 0xb
+ 1350 014d 39       		.uleb128 0x39
+ 1351 014e 0B       		.uleb128 0xb
+ 1352 014f 27       		.uleb128 0x27
+ 1353 0150 19       		.uleb128 0x19
+ 1354 0151 11       		.uleb128 0x11
+ 1355 0152 01       		.uleb128 0x1
+ 1356 0153 12       		.uleb128 0x12
+ 1357 0154 06       		.uleb128 0x6
+ 1358 0155 40       		.uleb128 0x40
+ 1359 0156 18       		.uleb128 0x18
+ 1360 0157 9642     		.uleb128 0x2116
+ 1361 0159 19       		.uleb128 0x19
+ 1362 015a 01       		.uleb128 0x1
+ 1363 015b 13       		.uleb128 0x13
+ 1364 015c 00       		.byte	0
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 25
+
+
+ 1365 015d 00       		.byte	0
+ 1366 015e 19       		.uleb128 0x19
+ 1367 015f 05       		.uleb128 0x5
+ 1368 0160 00       		.byte	0
+ 1369 0161 03       		.uleb128 0x3
+ 1370 0162 0E       		.uleb128 0xe
+ 1371 0163 3A       		.uleb128 0x3a
+ 1372 0164 0B       		.uleb128 0xb
+ 1373 0165 3B       		.uleb128 0x3b
+ 1374 0166 0B       		.uleb128 0xb
+ 1375 0167 39       		.uleb128 0x39
+ 1376 0168 0B       		.uleb128 0xb
+ 1377 0169 49       		.uleb128 0x49
+ 1378 016a 13       		.uleb128 0x13
+ 1379 016b 02       		.uleb128 0x2
+ 1380 016c 17       		.uleb128 0x17
+ 1381 016d B742     		.uleb128 0x2137
+ 1382 016f 17       		.uleb128 0x17
+ 1383 0170 00       		.byte	0
+ 1384 0171 00       		.byte	0
+ 1385 0172 1A       		.uleb128 0x1a
+ 1386 0173 05       		.uleb128 0x5
+ 1387 0174 00       		.byte	0
+ 1388 0175 03       		.uleb128 0x3
+ 1389 0176 08       		.uleb128 0x8
+ 1390 0177 3A       		.uleb128 0x3a
+ 1391 0178 0B       		.uleb128 0xb
+ 1392 0179 3B       		.uleb128 0x3b
+ 1393 017a 0B       		.uleb128 0xb
+ 1394 017b 39       		.uleb128 0x39
+ 1395 017c 0B       		.uleb128 0xb
+ 1396 017d 49       		.uleb128 0x49
+ 1397 017e 13       		.uleb128 0x13
+ 1398 017f 02       		.uleb128 0x2
+ 1399 0180 17       		.uleb128 0x17
+ 1400 0181 B742     		.uleb128 0x2137
+ 1401 0183 17       		.uleb128 0x17
+ 1402 0184 00       		.byte	0
+ 1403 0185 00       		.byte	0
+ 1404 0186 1B       		.uleb128 0x1b
+ 1405 0187 34       		.uleb128 0x34
+ 1406 0188 00       		.byte	0
+ 1407 0189 03       		.uleb128 0x3
+ 1408 018a 0E       		.uleb128 0xe
+ 1409 018b 3A       		.uleb128 0x3a
+ 1410 018c 0B       		.uleb128 0xb
+ 1411 018d 3B       		.uleb128 0x3b
+ 1412 018e 0B       		.uleb128 0xb
+ 1413 018f 39       		.uleb128 0x39
+ 1414 0190 0B       		.uleb128 0xb
+ 1415 0191 49       		.uleb128 0x49
+ 1416 0192 13       		.uleb128 0x13
+ 1417 0193 00       		.byte	0
+ 1418 0194 00       		.byte	0
+ 1419 0195 1C       		.uleb128 0x1c
+ 1420 0196 34       		.uleb128 0x34
+ 1421 0197 00       		.byte	0
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 26
+
+
+ 1422 0198 03       		.uleb128 0x3
+ 1423 0199 0E       		.uleb128 0xe
+ 1424 019a 3A       		.uleb128 0x3a
+ 1425 019b 0B       		.uleb128 0xb
+ 1426 019c 3B       		.uleb128 0x3b
+ 1427 019d 0B       		.uleb128 0xb
+ 1428 019e 39       		.uleb128 0x39
+ 1429 019f 0B       		.uleb128 0xb
+ 1430 01a0 49       		.uleb128 0x49
+ 1431 01a1 13       		.uleb128 0x13
+ 1432 01a2 02       		.uleb128 0x2
+ 1433 01a3 17       		.uleb128 0x17
+ 1434 01a4 B742     		.uleb128 0x2137
+ 1435 01a6 17       		.uleb128 0x17
+ 1436 01a7 00       		.byte	0
+ 1437 01a8 00       		.byte	0
+ 1438 01a9 1D       		.uleb128 0x1d
+ 1439 01aa 0B       		.uleb128 0xb
+ 1440 01ab 01       		.byte	0x1
+ 1441 01ac 55       		.uleb128 0x55
+ 1442 01ad 17       		.uleb128 0x17
+ 1443 01ae 01       		.uleb128 0x1
+ 1444 01af 13       		.uleb128 0x13
+ 1445 01b0 00       		.byte	0
+ 1446 01b1 00       		.byte	0
+ 1447 01b2 1E       		.uleb128 0x1e
+ 1448 01b3 34       		.uleb128 0x34
+ 1449 01b4 00       		.byte	0
+ 1450 01b5 03       		.uleb128 0x3
+ 1451 01b6 08       		.uleb128 0x8
+ 1452 01b7 3A       		.uleb128 0x3a
+ 1453 01b8 0B       		.uleb128 0xb
+ 1454 01b9 3B       		.uleb128 0x3b
+ 1455 01ba 0B       		.uleb128 0xb
+ 1456 01bb 39       		.uleb128 0x39
+ 1457 01bc 0B       		.uleb128 0xb
+ 1458 01bd 49       		.uleb128 0x49
+ 1459 01be 13       		.uleb128 0x13
+ 1460 01bf 02       		.uleb128 0x2
+ 1461 01c0 17       		.uleb128 0x17
+ 1462 01c1 B742     		.uleb128 0x2137
+ 1463 01c3 17       		.uleb128 0x17
+ 1464 01c4 00       		.byte	0
+ 1465 01c5 00       		.byte	0
+ 1466 01c6 1F       		.uleb128 0x1f
+ 1467 01c7 0B       		.uleb128 0xb
+ 1468 01c8 01       		.byte	0x1
+ 1469 01c9 11       		.uleb128 0x11
+ 1470 01ca 01       		.uleb128 0x1
+ 1471 01cb 12       		.uleb128 0x12
+ 1472 01cc 06       		.uleb128 0x6
+ 1473 01cd 00       		.byte	0
+ 1474 01ce 00       		.byte	0
+ 1475 01cf 20       		.uleb128 0x20
+ 1476 01d0 898201   		.uleb128 0x4109
+ 1477 01d3 01       		.byte	0x1
+ 1478 01d4 11       		.uleb128 0x11
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 27
+
+
+ 1479 01d5 01       		.uleb128 0x1
+ 1480 01d6 31       		.uleb128 0x31
+ 1481 01d7 13       		.uleb128 0x13
+ 1482 01d8 01       		.uleb128 0x1
+ 1483 01d9 13       		.uleb128 0x13
+ 1484 01da 00       		.byte	0
+ 1485 01db 00       		.byte	0
+ 1486 01dc 21       		.uleb128 0x21
+ 1487 01dd 8A8201   		.uleb128 0x410a
+ 1488 01e0 00       		.byte	0
+ 1489 01e1 02       		.uleb128 0x2
+ 1490 01e2 18       		.uleb128 0x18
+ 1491 01e3 9142     		.uleb128 0x2111
+ 1492 01e5 18       		.uleb128 0x18
+ 1493 01e6 00       		.byte	0
+ 1494 01e7 00       		.byte	0
+ 1495 01e8 22       		.uleb128 0x22
+ 1496 01e9 898201   		.uleb128 0x4109
+ 1497 01ec 01       		.byte	0x1
+ 1498 01ed 11       		.uleb128 0x11
+ 1499 01ee 01       		.uleb128 0x1
+ 1500 01ef 31       		.uleb128 0x31
+ 1501 01f0 13       		.uleb128 0x13
+ 1502 01f1 00       		.byte	0
+ 1503 01f2 00       		.byte	0
+ 1504 01f3 23       		.uleb128 0x23
+ 1505 01f4 37       		.uleb128 0x37
+ 1506 01f5 00       		.byte	0
+ 1507 01f6 49       		.uleb128 0x49
+ 1508 01f7 13       		.uleb128 0x13
+ 1509 01f8 00       		.byte	0
+ 1510 01f9 00       		.byte	0
+ 1511 01fa 24       		.uleb128 0x24
+ 1512 01fb 2E       		.uleb128 0x2e
+ 1513 01fc 01       		.byte	0x1
+ 1514 01fd 31       		.uleb128 0x31
+ 1515 01fe 13       		.uleb128 0x13
+ 1516 01ff 11       		.uleb128 0x11
+ 1517 0200 01       		.uleb128 0x1
+ 1518 0201 12       		.uleb128 0x12
+ 1519 0202 06       		.uleb128 0x6
+ 1520 0203 40       		.uleb128 0x40
+ 1521 0204 18       		.uleb128 0x18
+ 1522 0205 9742     		.uleb128 0x2117
+ 1523 0207 19       		.uleb128 0x19
+ 1524 0208 01       		.uleb128 0x1
+ 1525 0209 13       		.uleb128 0x13
+ 1526 020a 00       		.byte	0
+ 1527 020b 00       		.byte	0
+ 1528 020c 25       		.uleb128 0x25
+ 1529 020d 05       		.uleb128 0x5
+ 1530 020e 00       		.byte	0
+ 1531 020f 31       		.uleb128 0x31
+ 1532 0210 13       		.uleb128 0x13
+ 1533 0211 02       		.uleb128 0x2
+ 1534 0212 18       		.uleb128 0x18
+ 1535 0213 00       		.byte	0
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 28
+
+
+ 1536 0214 00       		.byte	0
+ 1537 0215 26       		.uleb128 0x26
+ 1538 0216 2E       		.uleb128 0x2e
+ 1539 0217 00       		.byte	0
+ 1540 0218 3F       		.uleb128 0x3f
+ 1541 0219 19       		.uleb128 0x19
+ 1542 021a 3C       		.uleb128 0x3c
+ 1543 021b 19       		.uleb128 0x19
+ 1544 021c 6E       		.uleb128 0x6e
+ 1545 021d 0E       		.uleb128 0xe
+ 1546 021e 03       		.uleb128 0x3
+ 1547 021f 0E       		.uleb128 0xe
+ 1548 0220 3A       		.uleb128 0x3a
+ 1549 0221 0B       		.uleb128 0xb
+ 1550 0222 3B       		.uleb128 0x3b
+ 1551 0223 0B       		.uleb128 0xb
+ 1552 0224 00       		.byte	0
+ 1553 0225 00       		.byte	0
+ 1554 0226 00       		.byte	0
+ 1555              		.section	.debug_loc,"",%progbits
+ 1556              	.Ldebug_loc0:
+ 1557              	.LVUS0:
+ 1558 0000 00       		.uleb128 0
+ 1559 0001 00       		.uleb128 .LVU28
+ 1560 0002 00       		.uleb128 .LVU28
+ 1561 0003 00       		.uleb128 0
+ 1562              	.LLST0:
+ 1563 0004 0E000000 		.4byte	.LVL5-.Ltext0
+ 1564 0008 1C000000 		.4byte	.LVL6-.Ltext0
+ 1565 000c 0100     		.2byte	0x1
+ 1566 000e 50       		.byte	0x50
+ 1567 000f 1C000000 		.4byte	.LVL6-.Ltext0
+ 1568 0013 5C000000 		.4byte	.LFE239-.Ltext0
+ 1569 0017 0100     		.2byte	0x1
+ 1570 0019 56       		.byte	0x56
+ 1571 001a 00000000 		.4byte	0
+ 1572 001e 00000000 		.4byte	0
+ 1573              	.LVUS1:
+ 1574 0022 00       		.uleb128 0
+ 1575 0023 00       		.uleb128 .LVU30
+ 1576 0024 00       		.uleb128 .LVU30
+ 1577 0025 00       		.uleb128 0
+ 1578              	.LLST1:
+ 1579 0026 0E000000 		.4byte	.LVL5-.Ltext0
+ 1580 002a 22000000 		.4byte	.LVL7-.Ltext0
+ 1581 002e 0100     		.2byte	0x1
+ 1582 0030 51       		.byte	0x51
+ 1583 0031 22000000 		.4byte	.LVL7-.Ltext0
+ 1584 0035 5C000000 		.4byte	.LFE239-.Ltext0
+ 1585 0039 0100     		.2byte	0x1
+ 1586 003b 57       		.byte	0x57
+ 1587 003c 00000000 		.4byte	0
+ 1588 0040 00000000 		.4byte	0
+ 1589              	.LVUS2:
+ 1590 0044 00       		.uleb128 .LVU33
+ 1591 0045 00       		.uleb128 0
+ 1592              	.LLST2:
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 29
+
+
+ 1593 0046 2A000000 		.4byte	.LVL9-.Ltext0
+ 1594 004a 5C000000 		.4byte	.LFE239-.Ltext0
+ 1595 004e 0100     		.2byte	0x1
+ 1596 0050 54       		.byte	0x54
+ 1597 0051 00000000 		.4byte	0
+ 1598 0055 00000000 		.4byte	0
+ 1599              	.LVUS3:
+ 1600 0059 02       		.uleb128 .LVU35
+ 1601 005a 00       		.uleb128 .LVU36
+ 1602 005b 00       		.uleb128 .LVU36
+ 1603 005c 00       		.uleb128 0
+ 1604              	.LLST3:
+ 1605 005d 2A000000 		.4byte	.LVL9-.Ltext0
+ 1606 0061 2E000000 		.4byte	.LVL10-.Ltext0
+ 1607 0065 0200     		.2byte	0x2
+ 1608 0067 30       		.byte	0x30
+ 1609 0068 9F       		.byte	0x9f
+ 1610 0069 2E000000 		.4byte	.LVL10-.Ltext0
+ 1611 006d 5C000000 		.4byte	.LFE239-.Ltext0
+ 1612 0071 0100     		.2byte	0x1
+ 1613 0073 58       		.byte	0x58
+ 1614 0074 00000000 		.4byte	0
+ 1615 0078 00000000 		.4byte	0
+ 1616              	.LVUS4:
+ 1617 007c 00       		.uleb128 .LVU42
+ 1618 007d 00       		.uleb128 .LVU45
+ 1619              	.LLST4:
+ 1620 007e 42000000 		.4byte	.LVL13-.Ltext0
+ 1621 0082 45000000 		.4byte	.LVL14-1-.Ltext0
+ 1622 0086 0100     		.2byte	0x1
+ 1623 0088 53       		.byte	0x53
+ 1624 0089 00000000 		.4byte	0
+ 1625 008d 00000000 		.4byte	0
+ 1626              		.section	.debug_aranges,"",%progbits
+ 1627 0000 1C000000 		.4byte	0x1c
+ 1628 0004 0200     		.2byte	0x2
+ 1629 0006 00000000 		.4byte	.Ldebug_info0
+ 1630 000a 04       		.byte	0x4
+ 1631 000b 00       		.byte	0
+ 1632 000c 0000     		.2byte	0
+ 1633 000e 0000     		.2byte	0
+ 1634 0010 00000000 		.4byte	.Ltext0
+ 1635 0014 5C000000 		.4byte	.Letext0-.Ltext0
+ 1636 0018 00000000 		.4byte	0
+ 1637 001c 00000000 		.4byte	0
+ 1638              		.section	.debug_ranges,"",%progbits
+ 1639              	.Ldebug_ranges0:
+ 1640 0000 2A000000 		.4byte	.LBB2-.Ltext0
+ 1641 0004 32000000 		.4byte	.LBE2-.Ltext0
+ 1642 0008 3E000000 		.4byte	.LBB4-.Ltext0
+ 1643 000c 5C000000 		.4byte	.LBE4-.Ltext0
+ 1644 0010 00000000 		.4byte	0
+ 1645 0014 00000000 		.4byte	0
+ 1646              		.section	.debug_line,"",%progbits
+ 1647              	.Ldebug_line0:
+ 1648 0000 CF020000 		.section	.debug_str,"MS",%progbits,1
+ 1648      0300EE01 
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 30
+
+
+ 1648      00000201 
+ 1648      FB0E0D00 
+ 1648      01010101 
+ 1649              	.LASF29:
+ 1650 0000 55736572 		.ascii	"UserOscFuncCycle\000"
+ 1650      4F736346 
+ 1650      756E6343 
+ 1650      79636C65 
+ 1650      00
+ 1651              	.LASF24:
+ 1652 0011 6375746F 		.ascii	"cutoff\000"
+ 1652      666600
+ 1653              	.LASF62:
+ 1654 0018 6672616D 		.ascii	"frames\000"
+ 1654      657300
+ 1655              	.LASF63:
+ 1656 001f 5F686F6F 		.ascii	"_hook_init\000"
+ 1656      6B5F696E 
+ 1656      697400
+ 1657              	.LASF22:
+ 1658 002a 73686170 		.ascii	"shape_lfo\000"
+ 1658      655F6C66 
+ 1658      6F00
+ 1659              	.LASF43:
+ 1660 0034 66756E63 		.ascii	"func_off\000"
+ 1660      5F6F6666 
+ 1660      00
+ 1661              	.LASF64:
+ 1662 003d 5F656E74 		.ascii	"_entry\000"
+ 1662      727900
+ 1663              	.LASF2:
+ 1664 0044 73686F72 		.ascii	"short int\000"
+ 1664      7420696E 
+ 1664      7400
+ 1665              	.LASF17:
+ 1666 004e 73697A65 		.ascii	"size_t\000"
+ 1666      5F7400
+ 1667              	.LASF41:
+ 1668 0055 66756E63 		.ascii	"func_cycle\000"
+ 1668      5F637963 
+ 1668      6C6500
+ 1669              	.LASF37:
+ 1670 0060 75736572 		.ascii	"user_osc_hook_table\000"
+ 1670      5F6F7363 
+ 1670      5F686F6F 
+ 1670      6B5F7461 
+ 1670      626C6500 
+ 1671              	.LASF58:
+ 1672 0074 5F686F6F 		.ascii	"_hook_mute\000"
+ 1672      6B5F6D75 
+ 1672      746500
+ 1673              	.LASF4:
+ 1674 007f 5F5F7569 		.ascii	"__uint16_t\000"
+ 1674      6E743136 
+ 1674      5F7400
+ 1675              	.LASF55:
+ 1676 008a 76616C75 		.ascii	"value\000"
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 31
+
+
+ 1676      6500
+ 1677              	.LASF73:
+ 1678 0090 5F686F6F 		.ascii	"_hook_on\000"
+ 1678      6B5F6F6E 
+ 1678      00
+ 1679              	.LASF75:
+ 1680 0099 5F5F6275 		.ascii	"__builtin_memset\000"
+ 1680      696C7469 
+ 1680      6E5F6D65 
+ 1680      6D736574 
+ 1680      00
+ 1681              	.LASF71:
+ 1682 00aa 2F557365 		.ascii	"/Users/paul/Documents/GitHub/Oscilllators/my_oscill"
+ 1682      72732F70 
+ 1682      61756C2F 
+ 1682      446F6375 
+ 1682      6D656E74 
+ 1683 00dd 61746F72 		.ascii	"ators/rhodes\000"
+ 1683      732F7268 
+ 1683      6F646573 
+ 1683      00
+ 1684              	.LASF54:
+ 1685 00ea 696E6465 		.ascii	"index\000"
+ 1685      7800
+ 1686              	.LASF69:
+ 1687 00f0 474E5520 		.ascii	"GNU C11 10.3.1 20210824 (release) -mcpu=cortex-m4 -"
+ 1687      43313120 
+ 1687      31302E33 
+ 1687      2E312032 
+ 1687      30323130 
+ 1688 0123 6D746875 		.ascii	"mthumb -mno-thumb-interwork -mlittle-endian -mfloat"
+ 1688      6D62202D 
+ 1688      6D6E6F2D 
+ 1688      7468756D 
+ 1688      622D696E 
+ 1689 0156 2D616269 		.ascii	"-abi=hard -mfpu=fpv4-sp-d16 -mstructure-size-bounda"
+ 1689      3D686172 
+ 1689      64202D6D 
+ 1689      6670753D 
+ 1689      66707634 
+ 1690 0189 72793D38 		.ascii	"ry=8 -march=armv7e-m+fp -g -Os -std=c11 -fsingle-pr"
+ 1690      202D6D61 
+ 1690      7263683D 
+ 1690      61726D76 
+ 1690      37652D6D 
+ 1691 01bc 65636973 		.ascii	"ecision-constant -fcheck-new\000"
+ 1691      696F6E2D 
+ 1691      636F6E73 
+ 1691      74616E74 
+ 1691      202D6663 
+ 1692              	.LASF68:
+ 1693 01d9 696E6974 		.ascii	"init_p\000"
+ 1693      5F7000
+ 1694              	.LASF20:
+ 1695 01e0 666C6F61 		.ascii	"float\000"
+ 1695      7400
+ 1696              	.LASF56:
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 32
+
+
+ 1697 01e6 5F686F6F 		.ascii	"_hook_param\000"
+ 1697      6B5F7061 
+ 1697      72616D00 
+ 1698              	.LASF10:
+ 1699 01f2 6C6F6E67 		.ascii	"long long int\000"
+ 1699      206C6F6E 
+ 1699      6720696E 
+ 1699      7400
+ 1700              	.LASF28:
+ 1701 0200 55736572 		.ascii	"UserOscFuncInit\000"
+ 1701      4F736346 
+ 1701      756E6349 
+ 1701      6E697400 
+ 1702              	.LASF74:
+ 1703 0210 6D656D73 		.ascii	"memset\000"
+ 1703      657400
+ 1704              	.LASF7:
+ 1705 0217 6C6F6E67 		.ascii	"long int\000"
+ 1705      20696E74 
+ 1705      00
+ 1706              	.LASF26:
+ 1707 0220 72657365 		.ascii	"reserved0\000"
+ 1707      72766564 
+ 1707      3000
+ 1708              	.LASF25:
+ 1709 022a 7265736F 		.ascii	"resonance\000"
+ 1709      6E616E63 
+ 1709      6500
+ 1710              	.LASF3:
+ 1711 0234 5F5F7569 		.ascii	"__uint8_t\000"
+ 1711      6E74385F 
+ 1711      7400
+ 1712              	.LASF70:
+ 1713 023e 2F557365 		.ascii	"/Users/paul/Documents/GitHub/Oscilllators/my_oscill"
+ 1713      72732F70 
+ 1713      61756C2F 
+ 1713      446F6375 
+ 1713      6D656E74 
+ 1714 0271 61746F72 		.ascii	"ators/rhodes/tpl/_unit.c\000"
+ 1714      732F7268 
+ 1714      6F646573 
+ 1714      2F74706C 
+ 1714      2F5F756E 
+ 1715              	.LASF45:
+ 1716 028a 66756E63 		.ascii	"func_value\000"
+ 1716      5F76616C 
+ 1716      756500
+ 1717              	.LASF60:
+ 1718 0295 70617261 		.ascii	"params\000"
+ 1718      6D7300
+ 1719              	.LASF1:
+ 1720 029c 756E7369 		.ascii	"unsigned char\000"
+ 1720      676E6564 
+ 1720      20636861 
+ 1720      7200
+ 1721              	.LASF32:
+ 1722 02aa 55736572 		.ascii	"UserOscFuncMute\000"
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 33
+
+
+ 1722      4F736346 
+ 1722      756E634D 
+ 1722      75746500 
+ 1723              	.LASF52:
+ 1724 02ba 5F5F696E 		.ascii	"__init_array_end\000"
+ 1724      69745F61 
+ 1724      72726179 
+ 1724      5F656E64 
+ 1724      00
+ 1725              	.LASF18:
+ 1726 02cb 6C6F6E67 		.ascii	"long double\000"
+ 1726      20646F75 
+ 1726      626C6500 
+ 1727              	.LASF30:
+ 1728 02d7 55736572 		.ascii	"UserOscFuncOn\000"
+ 1728      4F736346 
+ 1728      756E634F 
+ 1728      6E00
+ 1729              	.LASF51:
+ 1730 02e5 5F5F696E 		.ascii	"__init_array_start\000"
+ 1730      69745F61 
+ 1730      72726179 
+ 1730      5F737461 
+ 1730      727400
+ 1731              	.LASF35:
+ 1732 02f8 55736572 		.ascii	"UserOscFuncDummy\000"
+ 1732      4F736346 
+ 1732      756E6344 
+ 1732      756D6D79 
+ 1732      00
+ 1733              	.LASF0:
+ 1734 0309 7369676E 		.ascii	"signed char\000"
+ 1734      65642063 
+ 1734      68617200 
+ 1735              	.LASF48:
+ 1736 0315 75736572 		.ascii	"user_osc_hook_table_t\000"
+ 1736      5F6F7363 
+ 1736      5F686F6F 
+ 1736      6B5F7461 
+ 1736      626C655F 
+ 1737              	.LASF11:
+ 1738 032b 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 1738      206C6F6E 
+ 1738      6720756E 
+ 1738      7369676E 
+ 1738      65642069 
+ 1739              	.LASF16:
+ 1740 0342 75696E74 		.ascii	"uint32_t\000"
+ 1740      33325F74 
+ 1740      00
+ 1741              	.LASF12:
+ 1742 034b 756E7369 		.ascii	"unsigned int\000"
+ 1742      676E6564 
+ 1742      20696E74 
+ 1742      00
+ 1743              	.LASF72:
+ 1744 0358 735F686F 		.ascii	"s_hook_table\000"
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 34
+
+
+ 1744      6F6B5F74 
+ 1744      61626C65 
+ 1744      00
+ 1745              	.LASF14:
+ 1746 0365 75696E74 		.ascii	"uint16_t\000"
+ 1746      31365F74 
+ 1746      00
+ 1747              	.LASF53:
+ 1748 036e 5F5F696E 		.ascii	"__init_fptr\000"
+ 1748      69745F66 
+ 1748      70747200 
+ 1749              	.LASF5:
+ 1750 037a 73686F72 		.ascii	"short unsigned int\000"
+ 1750      7420756E 
+ 1750      7369676E 
+ 1750      65642069 
+ 1750      6E7400
+ 1751              	.LASF31:
+ 1752 038d 55736572 		.ascii	"UserOscFuncOff\000"
+ 1752      4F736346 
+ 1752      756E634F 
+ 1752      666600
+ 1753              	.LASF61:
+ 1754 039c 5F686F6F 		.ascii	"_hook_cycle\000"
+ 1754      6B5F6379 
+ 1754      636C6500 
+ 1755              	.LASF19:
+ 1756 03a8 63686172 		.ascii	"char\000"
+ 1756      00
+ 1757              	.LASF15:
+ 1758 03ad 696E7433 		.ascii	"int32_t\000"
+ 1758      325F7400 
+ 1759              	.LASF66:
+ 1760 03b5 6273735F 		.ascii	"bss_e\000"
+ 1760      6500
+ 1761              	.LASF59:
+ 1762 03bb 5F686F6F 		.ascii	"_hook_off\000"
+ 1762      6B5F6F66 
+ 1762      6600
+ 1763              	.LASF46:
+ 1764 03c5 66756E63 		.ascii	"func_param\000"
+ 1764      5F706172 
+ 1764      616D00
+ 1765              	.LASF40:
+ 1766 03d0 66756E63 		.ascii	"func_entry\000"
+ 1766      5F656E74 
+ 1766      727900
+ 1767              	.LASF65:
+ 1768 03db 6273735F 		.ascii	"bss_p\000"
+ 1768      7000
+ 1769              	.LASF34:
+ 1770 03e1 55736572 		.ascii	"UserOscFuncParam\000"
+ 1770      4F736346 
+ 1770      756E6350 
+ 1770      6172616D 
+ 1770      00
+ 1771              	.LASF50:
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 35
+
+
+ 1772 03f2 5F627373 		.ascii	"_bss_end\000"
+ 1772      5F656E64 
+ 1772      00
+ 1773              	.LASF39:
+ 1774 03fb 706C6174 		.ascii	"platform\000"
+ 1774      666F726D 
+ 1774      00
+ 1775              	.LASF9:
+ 1776 0404 6C6F6E67 		.ascii	"long unsigned int\000"
+ 1776      20756E73 
+ 1776      69676E65 
+ 1776      6420696E 
+ 1776      7400
+ 1777              	.LASF21:
+ 1778 0416 646F7562 		.ascii	"double\000"
+ 1778      6C6500
+ 1779              	.LASF8:
+ 1780 041d 5F5F7569 		.ascii	"__uint32_t\000"
+ 1780      6E743332 
+ 1780      5F7400
+ 1781              	.LASF67:
+ 1782 0428 636F756E 		.ascii	"count\000"
+ 1782      7400
+ 1783              	.LASF33:
+ 1784 042e 55736572 		.ascii	"UserOscFuncValue\000"
+ 1784      4F736346 
+ 1784      756E6356 
+ 1784      616C7565 
+ 1784      00
+ 1785              	.LASF6:
+ 1786 043f 5F5F696E 		.ascii	"__int32_t\000"
+ 1786      7433325F 
+ 1786      7400
+ 1787              	.LASF27:
+ 1788 0449 75736572 		.ascii	"user_osc_param_t\000"
+ 1788      5F6F7363 
+ 1788      5F706172 
+ 1788      616D5F74 
+ 1788      00
+ 1789              	.LASF13:
+ 1790 045a 75696E74 		.ascii	"uint8_t\000"
+ 1790      385F7400 
+ 1791              	.LASF42:
+ 1792 0462 66756E63 		.ascii	"func_on\000"
+ 1792      5F6F6E00 
+ 1793              	.LASF47:
+ 1794 046a 72657365 		.ascii	"reserved1\000"
+ 1794      72766564 
+ 1794      3100
+ 1795              	.LASF44:
+ 1796 0474 66756E63 		.ascii	"func_mute\000"
+ 1796      5F6D7574 
+ 1796      6500
+ 1797              	.LASF38:
+ 1798 047e 6D616769 		.ascii	"magic\000"
+ 1798      6300
+ 1799              	.LASF49:
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 36
+
+
+ 1800 0484 5F627373 		.ascii	"_bss_start\000"
+ 1800      5F737461 
+ 1800      727400
+ 1801              	.LASF23:
+ 1802 048f 70697463 		.ascii	"pitch\000"
+ 1802      6800
+ 1803              	.LASF36:
+ 1804 0495 75736572 		.ascii	"user_osc_param\000"
+ 1804      5F6F7363 
+ 1804      5F706172 
+ 1804      616D00
+ 1805              	.LASF57:
+ 1806 04a4 5F686F6F 		.ascii	"_hook_value\000"
+ 1806      6B5F7661 
+ 1806      6C756500 
+ 1807              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  /var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s 			page 37
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 _unit.c
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s:19     .text:0000000000000000 $t
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s:25     .text:0000000000000000 _hook_cycle
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s:48     .text:0000000000000002 _hook_on
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s:68     .text:0000000000000004 _hook_value
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s:88     .text:0000000000000006 _hook_param
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s:109    .text:0000000000000008 _hook_mute
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s:125    .text:000000000000000a _hook_off
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s:141    .text:000000000000000c _hook_init
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s:162    .text:000000000000000e _entry
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s:249    .text:000000000000004c $d
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s:260    .hooks:0000000000000000 s_hook_table
+/var/folders/sj/7fkmn_pj73n4z2gd_khht0_40000gn/T//cc1TyzPz.s:265    .hooks:000000000000000b $d
+
+UNDEFINED SYMBOLS
+memset
+_bss_end
+__init_array_start
+__init_array_end
+_bss_start

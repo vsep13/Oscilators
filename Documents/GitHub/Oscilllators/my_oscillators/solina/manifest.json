@@ -1,0 +1,44 @@
+{
+    "header": {
+        "platform": "minilogue-xd",
+        "module": "osc",
+        "api": "1.1-0",
+        "dev_id": 0,
+        "prg_id": 0,
+        "version": "1.2-0",
+        "name": "Solina",
+        "num_param": 5,
+        "params": [
+            [
+                "Vib Depth",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Chorus Rate",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Chorus Depth",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Phaser Mix",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Phaser Spd",
+                0,
+                100,
+                "%"
+            ]
+        ]
+    }
+}

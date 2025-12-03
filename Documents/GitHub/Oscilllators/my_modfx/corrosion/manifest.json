@@ -1,0 +1,28 @@
+{
+    "header": {
+        "platform": "minilogue-xd",
+        "module": "mod",
+        "api": "1.1-0",
+        "dev_id": 0,
+        "prg_id": 0,
+        "version": "1.0-0",
+        "name": "Corrosion",
+        "num_param": 2,
+        "params": [
+            [
+                "Drive",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Algorithm",
+                0,
+                100,
+                "%"
+            ]
+        ],
+        "author": "Antigravity",
+        "copyright": "Copyright (c) 2023 Antigravity"
+    }
+}

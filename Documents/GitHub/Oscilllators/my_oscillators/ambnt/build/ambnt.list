@@ -1,0 +1,932 @@
+
+/Users/paul/Documents/GitHub/Oscilllators/my_oscillators/ambnt/build/ambnt.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+20000040 <_text_start>:
+void _hook_cycle(const user_osc_param_t * const params, int32_t *yn, const uint32_t frames)
+{
+  (void)params;
+  (void)yn;
+  (void)frames;
+}
+20000040:	4770      	bx	lr
+
+__attribute__((weak))
+void _hook_on(const user_osc_param_t * const params)
+{
+  (void)params;
+}
+20000042:	4770      	bx	lr
+
+20000044 <_hook_value>:
+
+__attribute__((weak))
+void _hook_value(uint16_t value)
+{
+  (void)value;
+}
+20000044:	4770      	bx	lr
+__attribute__((weak))
+void _hook_param(uint16_t index, uint16_t value)
+{
+  (void)index;
+  (void)value;
+}
+20000046:	4770      	bx	lr
+
+20000048 <_hook_mute>:
+20000048:	4770      	bx	lr
+2000004a:	4770      	bx	lr
+}
+2000004c:	4770      	bx	lr
+
+2000004e <_entry>:
+{
+2000004e:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+    *(bss_p++) = 0;
+20000052:	4a0e      	ldr	r2, [pc, #56]	; (2000008c <_entry+0x3e>)
+  const size_t count = __init_array_end - __init_array_start;
+20000054:	4d0e      	ldr	r5, [pc, #56]	; (20000090 <_entry+0x42>)
+20000056:	4c0f      	ldr	r4, [pc, #60]	; (20000094 <_entry+0x46>)
+{
+20000058:	4606      	mov	r6, r0
+    *(bss_p++) = 0;
+2000005a:	480f      	ldr	r0, [pc, #60]	; (20000098 <_entry+0x4a>)
+{
+2000005c:	460f      	mov	r7, r1
+    *(bss_p++) = 0;
+2000005e:	1a12      	subs	r2, r2, r0
+20000060:	2100      	movs	r1, #0
+20000062:	f000 fb0d 	bl	20000680 <memset>
+  const size_t count = __init_array_end - __init_array_start;
+20000066:	1b64      	subs	r4, r4, r5
+20000068:	10a4      	asrs	r4, r4, #2
+  for (size_t i = 0; i<count; ++i) {
+2000006a:	f04f 0800 	mov.w	r8, #0
+2000006e:	45a0      	cmp	r8, r4
+20000070:	d105      	bne.n	2000007e <_entry+0x30>
+  _hook_init(platform, api);
+20000072:	4639      	mov	r1, r7
+20000074:	4630      	mov	r0, r6
+20000076:	f000 fa84 	bl	20000582 <_hook_init>
+}
+2000007a:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+    __init_fptr init_p = (__init_fptr)__init_array_start[i];
+2000007e:	f855 3b04 	ldr.w	r3, [r5], #4
+    if (init_p != NULL)
+20000082:	b103      	cbz	r3, 20000086 <_entry+0x38>
+      init_p();
+20000084:	4798      	blx	r3
+  for (size_t i = 0; i<count; ++i) {
+20000086:	f108 0801 	add.w	r8, r8, #1
+2000008a:	e7f0      	b.n	2000006e <_entry+0x20>
+2000008c:	20000760 	.word	0x20000760
+20000090:	20000040 	.word	0x20000040
+20000094:	20000040 	.word	0x20000040
+20000098:	20000730 	.word	0x20000730
+
+2000009c <_ZN5Ambnt5CycleEPK14user_osc_paramPlm>:
+#include "utils/float_math.h"
+
+static Ambnt s_ambnt;
+
+void Ambnt::Cycle(const user_osc_param_t *const params, int32_t *yn,
+                  const uint32_t frames) {
+2000009c:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+200000a0:	4617      	mov	r7, r2
+
+  // Pitch
+  float w0 = osc_w0f_for_note((params->pitch) >> 8, params->pitch & 0xFF);
+200000a2:	888a      	ldrh	r2, [r1, #4]
+   */
+  __fast_inline float osc_w0f_for_note(uint8_t note, uint8_t mod) {    
+    const float f0 = osc_notehzf(note);
+    const float f1 = osc_notehzf(note+1);
+    
+    const float f = clipmaxf(linintf(mod * k_note_mod_fscale, f0, f1), k_note_max_hz);
+200000a4:	ed9f 7ae1 	vldr	s14, [pc, #900]	; 2000042c <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x390>
+    const uint32_t x0p = (uint32_t)x0f;
+
+    const uint32_t x0 = x0p & k_wt_sine_mask;
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+    
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+200000a8:	4ee1      	ldr	r6, [pc, #900]	; (20000430 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x394>)
+200000aa:	0a11      	lsrs	r1, r2, #8
+    const float f = clipmaxf(linintf(mod * k_note_mod_fscale, f0, f1), k_note_max_hz);
+200000ac:	b2d2      	uxtb	r2, r2
+200000ae:	ee07 2a90 	vmov	s15, r2
+    const float f1 = osc_notehzf(note+1);
+200000b2:	1c4a      	adds	r2, r1, #1
+    return midi_to_hz_lut_f[clipmaxu32(note,k_midi_to_hz_size-1)];
+200000b4:	2997      	cmp	r1, #151	; 0x97
+200000b6:	b2d2      	uxtb	r2, r2
+                  const uint32_t frames) {
+200000b8:	4604      	mov	r4, r0
+200000ba:	460d      	mov	r5, r1
+200000bc:	48dd      	ldr	r0, [pc, #884]	; (20000434 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x398>)
+
+  // Drift LFO (Slow, random-ish)
+  // Rate: ~0.1Hz to 0.5Hz
+  float drift_rate = 0.00001f + (space_val * 0.00005f);
+200000be:	ed94 6a0a 	vldr	s12, [r4, #40]	; 0x28
+  float ratio = 1.0f + shape_val * 0.4142f;
+  float w0_2 = w0 * ratio;
+
+  // Detune
+  // +/- 2% frequency max
+  float detune_factor = 1.0f + (detune_val * 0.02f);
+200000c2:	edd4 5a08 	vldr	s11, [r4, #32]
+200000c6:	bf28      	it	cs
+200000c8:	2597      	movcs	r5, #151	; 0x97
+200000ca:	2a97      	cmp	r2, #151	; 0x97
+200000cc:	bf28      	it	cs
+200000ce:	2297      	movcs	r2, #151	; 0x97
+    const float f = clipmaxf(linintf(mod * k_note_mod_fscale, f0, f1), k_note_max_hz);
+200000d0:	eef8 7ae7 	vcvt.f32.s32	s15, s15
+    return midi_to_hz_lut_f[clipmaxu32(note,k_midi_to_hz_size-1)];
+200000d4:	eb00 0282 	add.w	r2, r0, r2, lsl #2
+200000d8:	eb00 0585 	add.w	r5, r0, r5, lsl #2
+                  const uint32_t frames) {
+200000dc:	ed2d 8b0c 	vpush	{d8-d13}
+    const float f = clipmaxf(linintf(mod * k_note_mod_fscale, f0, f1), k_note_max_hz);
+200000e0:	ee67 7a87 	vmul.f32	s15, s15, s14
+    return midi_to_hz_lut_f[clipmaxu32(note,k_midi_to_hz_size-1)];
+200000e4:	edd5 ba00 	vldr	s23, [r5]
+
+/** Linear interpolation
+ */
+static inline __attribute__((optimize("Ofast"), always_inline))
+float linintf(const float fr, const float x0, const float x1) {
+  return x0 + fr * (x1 - x0);
+200000e8:	ed92 7a00 	vldr	s14, [r2]
+  float drift_rate = 0.00001f + (space_val * 0.00005f);
+200000ec:	ed9f 9ad2 	vldr	s18, [pc, #840]	; 20000438 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x39c>
+    const float x0f = 2.f * p * k_wt_sine_size;
+200000f0:	ed9f cad2 	vldr	s24, [pc, #840]	; 2000043c <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3a0>
+  w0_2 *= detune_factor;
+
+  // FM Index (Controlled by Shape + Shift Shape)
+  // More horror = more FM
+  // Shift Shape adds texture/noise via FM
+  float fm_index = shape_val * 2.0f + shift_shape_val * 5.0f;
+200000f4:	edd4 8a07 	vldr	s17, [r4, #28]
+200000f8:	ee37 7a6b 	vsub.f32	s14, s14, s23
+  float drift_mod = 1.0f + (drift_val * drift_depth);
+200000fc:	eeb7 ba00 	vmov.f32	s22, #112	; 0x3f800000  1.0
+20000100:	eee7 ba87 	vfma.f32	s23, s15, s14
+    return f * k_samplerate_recipf;
+20000104:	eddf 7ace 	vldr	s15, [pc, #824]	; 20000440 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3a4>
+20000108:	eef4 bae7 	vcmpe.f32	s23, s15
+2000010c:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000110:	bf88      	it	hi
+20000112:	eef0 ba67 	vmovhi.f32	s23, s15
+20000116:	eddf 7acb 	vldr	s15, [pc, #812]	; 20000444 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3a8>
+2000011a:	ee6b baa7 	vmul.f32	s23, s23, s15
+  float drift_rate = 0.00001f + (space_val * 0.00005f);
+2000011e:	eddf 7aca 	vldr	s15, [pc, #808]	; 20000448 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3ac>
+20000122:	eea6 9a27 	vfma.f32	s18, s12, s15
+  float drift_val = osc_sinf(drift_phase);
+20000126:	edd4 7a03 	vldr	s15, [r4, #12]
+    const float p = x - (uint32_t)x;
+2000012a:	eebc 7ae7 	vcvt.u32.f32	s14, s15
+  float ratio = 1.0f + shape_val * 0.4142f;
+2000012e:	eeb0 8a4b 	vmov.f32	s16, s22
+20000132:	eeb8 7a47 	vcvt.f32.u32	s14, s14
+  float fm_index = shape_val * 2.0f + shift_shape_val * 5.0f;
+20000136:	eef0 9a00 	vmov.f32	s19, #0	; 0x40000000  2.0
+2000013a:	ee77 7ac7 	vsub.f32	s15, s15, s14
+    const float x0f = 2.f * p * k_wt_sine_size;
+2000013e:	ee67 7a8c 	vmul.f32	s15, s15, s24
+    const uint32_t x0p = (uint32_t)x0f;
+20000142:	eebc 7ae7 	vcvt.u32.f32	s14, s15
+20000146:	ee17 1a10 	vmov	r1, s14
+    const uint32_t x0 = x0p & k_wt_sine_mask;
+2000014a:	f001 027f 	and.w	r2, r1, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+2000014e:	ee06 1a90 	vmov	s13, r1
+20000152:	eb06 0082 	add.w	r0, r6, r2, lsl #2
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+20000156:	3201      	adds	r2, #1
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+20000158:	eef8 6a66 	vcvt.f32.u32	s13, s13
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+2000015c:	f002 027f 	and.w	r2, r2, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+20000160:	eb06 0282 	add.w	r2, r6, r2, lsl #2
+20000164:	ee77 7ae6 	vsub.f32	s15, s15, s13
+20000168:	ed90 7a00 	vldr	s14, [r0]
+2000016c:	edd2 6a00 	vldr	s13, [r2]
+  // Envelope for Space (Release)
+  // Release time: 0.1s to 5s
+  float release_time = 0.1f + space_val * 4.9f;
+  float release_coeff = 1.0f - (1.0f / (48000.0f * release_time));
+
+  if (note_on) {
+20000170:	7d22      	ldrb	r2, [r4, #20]
+20000172:	ee76 6ac7 	vsub.f32	s13, s13, s14
+    return (x0p < k_wt_sine_size)?y0:-y0;
+20000176:	297f      	cmp	r1, #127	; 0x7f
+20000178:	eea7 7aa6 	vfma.f32	s14, s15, s13
+  float drift_mod = 1.0f + (drift_val * drift_depth);
+2000017c:	eddf 6ab3 	vldr	s13, [pc, #716]	; 2000044c <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3b0>
+20000180:	bf88      	it	hi
+20000182:	eeb1 7a47 	vneghi.f32	s14, s14
+20000186:	eef0 7a4b 	vmov.f32	s15, s22
+2000018a:	eee7 7a26 	vfma.f32	s15, s14, s13
+  float ratio = 1.0f + shape_val * 0.4142f;
+2000018e:	ed9f 7ab0 	vldr	s14, [pc, #704]	; 20000450 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3b4>
+  float detune_factor = 1.0f + (detune_val * 0.02f);
+20000192:	eddf 6ab0 	vldr	s13, [pc, #704]	; 20000454 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3b8>
+  w0 *= drift_mod;
+20000196:	ee67 baab 	vmul.f32	s23, s15, s23
+  float ratio = 1.0f + shape_val * 0.4142f;
+2000019a:	edd4 7a06 	vldr	s15, [r4, #24]
+2000019e:	eea7 8a87 	vfma.f32	s16, s15, s14
+  float detune_factor = 1.0f + (detune_val * 0.02f);
+200001a2:	eeb0 7a4b 	vmov.f32	s14, s22
+200001a6:	eea5 7aa6 	vfma.f32	s14, s11, s13
+  float w0_2 = w0 * ratio;
+200001aa:	ee2b 8a88 	vmul.f32	s16, s23, s16
+  w0_2 *= detune_factor;
+200001ae:	ee28 8a07 	vmul.f32	s16, s16, s14
+  float fm_index = shape_val * 2.0f + shift_shape_val * 5.0f;
+200001b2:	eeb1 7a04 	vmov.f32	s14, #20	; 0x40a00000  5.0
+200001b6:	ee68 8a87 	vmul.f32	s17, s17, s14
+200001ba:	eee7 8aa9 	vfma.f32	s17, s15, s19
+  if (note_on) {
+200001be:	2a00      	cmp	r2, #0
+200001c0:	f040 8191 	bne.w	200004e6 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x44a>
+  float release_time = 0.1f + space_val * 4.9f;
+200001c4:	eddf 7aa4 	vldr	s15, [pc, #656]	; 20000458 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3bc>
+200001c8:	ed9f 7aa4 	vldr	s14, [pc, #656]	; 2000045c <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3c0>
+200001cc:	eea6 7a27 	vfma.f32	s14, s12, s15
+  float release_coeff = 1.0f - (1.0f / (48000.0f * release_time));
+200001d0:	eddf 7aa3 	vldr	s15, [pc, #652]	; 20000460 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3c4>
+200001d4:	ee27 7a27 	vmul.f32	s14, s14, s15
+200001d8:	eecb 7a07 	vdiv.f32	s15, s22, s14
+    env_val = 1.0f;
+  } else {
+    env_val *= release_coeff;
+200001dc:	ed94 7a04 	vldr	s14, [r4, #16]
+  float release_coeff = 1.0f - (1.0f / (48000.0f * release_time));
+200001e0:	ee7b 7a67 	vsub.f32	s15, s22, s15
+    env_val *= release_coeff;
+200001e4:	ee67 7a87 	vmul.f32	s15, s15, s14
+      x0 = k_wt_saw_size - (x0p & k_wt_saw_mask);
+      x1 = x0 - 1;
+      sign = -1.f;
+    }
+    
+    const float y0 = linintf(x0f - x0p, wt_saw_lut_f[x0], wt_saw_lut_f[x1]);
+200001e8:	f8df 828c 	ldr.w	r8, [pc, #652]	; 20000478 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3dc>
+    float sig_saw = osc_sawf(carrier_phase);
+
+    float sig = sig_sine * (1.0f - morph) + sig_saw * morph;
+
+    // Noise Texture (Shift Shape)
+    if (shift_shape_val > 0.01f) {
+200001ec:	ed9f aa9d 	vldr	s20, [pc, #628]	; 20000464 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3c8>
+200001f0:	edc4 7a04 	vstr	s15, [r4, #16]
+  const q31_t *y_e = y + frames;
+200001f4:	eb07 0583 	add.w	r5, r7, r3, lsl #2
+  for (; y != y_e;) {
+200001f8:	42af      	cmp	r7, r5
+200001fa:	f000 817f 	beq.w	200004fc <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x460>
+    float mod_sine = osc_sinf(phase2);
+200001fe:	edd4 7a01 	vldr	s15, [r4, #4]
+    const float p = x - (uint32_t)x;
+20000202:	eebc 7ae7 	vcvt.u32.f32	s14, s15
+20000206:	eeb8 7a47 	vcvt.f32.u32	s14, s14
+2000020a:	ee77 7ac7 	vsub.f32	s15, s15, s14
+    const float x0f = 2.f * p * k_wt_sine_size;
+2000020e:	ee67 7a8c 	vmul.f32	s15, s15, s24
+    const uint32_t x0p = (uint32_t)x0f;
+20000212:	eebc 7ae7 	vcvt.u32.f32	s14, s15
+20000216:	ee17 3a10 	vmov	r3, s14
+    const uint32_t x0 = x0p & k_wt_sine_mask;
+2000021a:	f003 017f 	and.w	r1, r3, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+2000021e:	eb06 0281 	add.w	r2, r6, r1, lsl #2
+20000222:	edd2 6a00 	vldr	s13, [r2]
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+20000226:	1c4a      	adds	r2, r1, #1
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+20000228:	eeb8 7a47 	vcvt.f32.u32	s14, s14
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+2000022c:	f002 027f 	and.w	r2, r2, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+20000230:	eb06 0282 	add.w	r2, r6, r2, lsl #2
+20000234:	ee77 7ac7 	vsub.f32	s15, s15, s14
+20000238:	ed92 7a00 	vldr	s14, [r2]
+2000023c:	ee37 7a66 	vsub.f32	s14, s14, s13
+    return (x0p < k_wt_sine_size)?y0:-y0;
+20000240:	2b7f      	cmp	r3, #127	; 0x7f
+20000242:	eee7 6a87 	vfma.f32	s13, s15, s14
+20000246:	f240 8155 	bls.w	200004f4 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x458>
+2000024a:	43db      	mvns	r3, r3
+2000024c:	f003 027f 	and.w	r2, r3, #127	; 0x7f
+20000250:	eef1 6a66 	vneg.f32	s13, s13
+      x0 = k_wt_saw_size - (x0p & k_wt_saw_mask);
+20000254:	f1c1 0380 	rsb	r3, r1, #128	; 0x80
+      sign = -1.f;
+20000258:	eeff 5a00 	vmov.f32	s11, #240	; 0xbf800000 -1.0
+    const float y0 = linintf(x0f - x0p, wt_saw_lut_f[x0], wt_saw_lut_f[x1]);
+2000025c:	eb08 0383 	add.w	r3, r8, r3, lsl #2
+20000260:	ed93 7a00 	vldr	s14, [r3]
+20000264:	eb08 0382 	add.w	r3, r8, r2, lsl #2
+20000268:	ed93 6a00 	vldr	s12, [r3]
+2000026c:	ee36 6a47 	vsub.f32	s12, s12, s14
+20000270:	eea6 7a27 	vfma.f32	s14, s12, s15
+    float morph = shape_val;
+20000274:	ed94 6a06 	vldr	s12, [r4, #24]
+    float carrier_phase = phase + mod * fm_index;
+20000278:	edd4 7a00 	vldr	s15, [r4]
+    return sign*y0;
+2000027c:	ee27 7a25 	vmul.f32	s14, s14, s11
+    float mod = mod_sine * (1.0f - morph) + mod_saw * morph;
+20000280:	ee3b 5a46 	vsub.f32	s10, s22, s12
+20000284:	ee27 7a06 	vmul.f32	s14, s14, s12
+20000288:	eea5 7a26 	vfma.f32	s14, s10, s13
+    float carrier_phase = phase + mod * fm_index;
+2000028c:	eee8 7a87 	vfma.f32	s15, s17, s14
+    carrier_phase -= (int)carrier_phase;
+20000290:	eebd 7ae7 	vcvt.s32.f32	s14, s15
+20000294:	eeb8 7ac7 	vcvt.f32.s32	s14, s14
+20000298:	ee77 7ac7 	vsub.f32	s15, s15, s14
+    const float p = x - (uint32_t)x;
+2000029c:	eebc 7ae7 	vcvt.u32.f32	s14, s15
+200002a0:	eeb8 7a47 	vcvt.f32.u32	s14, s14
+200002a4:	ee77 7ac7 	vsub.f32	s15, s15, s14
+    const float x0f = 2.f * p * k_wt_sine_size;
+200002a8:	ee67 7a8c 	vmul.f32	s15, s15, s24
+    const uint32_t x0p = (uint32_t)x0f;
+200002ac:	eebc 7ae7 	vcvt.u32.f32	s14, s15
+200002b0:	ee17 3a10 	vmov	r3, s14
+    const uint32_t x0 = x0p & k_wt_sine_mask;
+200002b4:	f003 017f 	and.w	r1, r3, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+200002b8:	eb06 0281 	add.w	r2, r6, r1, lsl #2
+200002bc:	edd2 6a00 	vldr	s13, [r2]
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+200002c0:	1c4a      	adds	r2, r1, #1
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+200002c2:	eeb8 7a47 	vcvt.f32.u32	s14, s14
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+200002c6:	f002 027f 	and.w	r2, r2, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+200002ca:	eb06 0282 	add.w	r2, r6, r2, lsl #2
+200002ce:	ee77 7ac7 	vsub.f32	s15, s15, s14
+200002d2:	ed92 7a00 	vldr	s14, [r2]
+200002d6:	ee37 7a66 	vsub.f32	s14, s14, s13
+    return (x0p < k_wt_sine_size)?y0:-y0;
+200002da:	2b7f      	cmp	r3, #127	; 0x7f
+200002dc:	eee7 6a87 	vfma.f32	s13, s15, s14
+200002e0:	f240 8104 	bls.w	200004ec <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x450>
+200002e4:	43db      	mvns	r3, r3
+200002e6:	f003 027f 	and.w	r2, r3, #127	; 0x7f
+200002ea:	eef1 6a66 	vneg.f32	s13, s13
+      x0 = k_wt_saw_size - (x0p & k_wt_saw_mask);
+200002ee:	f1c1 0380 	rsb	r3, r1, #128	; 0x80
+      sign = -1.f;
+200002f2:	eeff aa00 	vmov.f32	s21, #240	; 0xbf800000 -1.0
+    const float y0 = linintf(x0f - x0p, wt_saw_lut_f[x0], wt_saw_lut_f[x1]);
+200002f6:	eb08 0383 	add.w	r3, r8, r3, lsl #2
+200002fa:	ed93 7a00 	vldr	s14, [r3]
+200002fe:	eb08 0382 	add.w	r3, r8, r2, lsl #2
+20000302:	edd3 5a00 	vldr	s11, [r3]
+20000306:	ee75 5ac7 	vsub.f32	s11, s11, s14
+2000030a:	eea5 7aa7 	vfma.f32	s14, s11, s15
+    if (shift_shape_val > 0.01f) {
+2000030e:	edd4 7a07 	vldr	s15, [r4, #28]
+    return sign*y0;
+20000312:	ee67 aa2a 	vmul.f32	s21, s14, s21
+20000316:	eef4 7aca 	vcmpe.f32	s15, s20
+    float sig = sig_sine * (1.0f - morph) + sig_saw * morph;
+2000031a:	ee6a aa86 	vmul.f32	s21, s21, s12
+    if (shift_shape_val > 0.01f) {
+2000031e:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+    float sig = sig_sine * (1.0f - morph) + sig_saw * morph;
+20000322:	eee5 aa26 	vfma.f32	s21, s10, s13
+    if (shift_shape_val > 0.01f) {
+20000326:	dd09      	ble.n	2000033c <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x2a0>
+   * @return     Value in [-1.0, 1.0].
+   */
+  float _osc_white(void);
+
+  __fast_inline float osc_white(void) {
+    return _osc_white();
+20000328:	f000 f9fc 	bl	20000724 <___osc_white_veneer>
+      float noise =
+          (float)osc_white() * shift_shape_val * 0.2f; // Max 20% noise
+2000032c:	edd4 7a07 	vldr	s15, [r4, #28]
+20000330:	ee20 0a27 	vmul.f32	s0, s0, s15
+      sig += noise;
+20000334:	eddf 7a4c 	vldr	s15, [pc, #304]	; 20000468 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3cc>
+20000338:	eee0 aa27 	vfma.f32	s21, s0, s15
+    }
+
+    // Sub / Drone
+    float sig_sub = osc_sinf(sub_phase);
+2000033c:	edd4 ca02 	vldr	s25, [r4, #8]
+
+    // Mix
+    sig = sig * 0.6f + sig_sub * sub_mix * 0.4f;
+20000340:	ed94 0a09 	vldr	s0, [r4, #36]	; 0x24
+    const float p = x - (uint32_t)x;
+20000344:	eebc 7aec 	vcvt.u32.f32	s14, s25
+20000348:	eeb6 da00 	vmov.f32	s26, #96	; 0x3f000000  0.5
+2000034c:	eeb8 7a47 	vcvt.f32.u32	s14, s14
+20000350:	ee3c 7ac7 	vsub.f32	s14, s25, s14
+    const float x0f = 2.f * p * k_wt_sine_size;
+20000354:	ee27 7a0c 	vmul.f32	s14, s14, s24
+    const uint32_t x0p = (uint32_t)x0f;
+20000358:	eefc 7ac7 	vcvt.u32.f32	s15, s14
+2000035c:	ee17 2a90 	vmov	r2, s15
+    const uint32_t x0 = x0p & k_wt_sine_mask;
+20000360:	f002 037f 	and.w	r3, r2, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+20000364:	ee06 2a90 	vmov	s13, r2
+20000368:	eb06 0183 	add.w	r1, r6, r3, lsl #2
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+2000036c:	3301      	adds	r3, #1
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+2000036e:	eef8 6a66 	vcvt.f32.u32	s13, s13
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+20000372:	f003 037f 	and.w	r3, r3, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+20000376:	eb06 0383 	add.w	r3, r6, r3, lsl #2
+2000037a:	edd1 7a00 	vldr	s15, [r1]
+2000037e:	ee37 7a66 	vsub.f32	s14, s14, s13
+20000382:	edd3 6a00 	vldr	s13, [r3]
+20000386:	ee76 6ae7 	vsub.f32	s13, s13, s15
+    return (x0p < k_wt_sine_size)?y0:-y0;
+2000038a:	2a7f      	cmp	r2, #127	; 0x7f
+2000038c:	eee7 7a26 	vfma.f32	s15, s14, s13
+20000390:	bf88      	it	hi
+20000392:	eef1 7a67 	vneghi.f32	s15, s15
+20000396:	ee27 0a80 	vmul.f32	s0, s15, s0
+2000039a:	eddf 7a34 	vldr	s15, [pc, #208]	; 2000046c <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3d0>
+2000039e:	ee20 0a27 	vmul.f32	s0, s0, s15
+200003a2:	eddf 7a33 	vldr	s15, [pc, #204]	; 20000470 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3d4>
+200003a6:	eeaa 0aa7 	vfma.f32	s0, s21, s15
+
+    // Apply Envelope (Space)
+    sig *= env_val;
+
+    // Grit (Bitcrush / Drive)
+    if (grit_val > 0.0f) {
+200003aa:	edd4 aa0b 	vldr	s21, [r4, #44]	; 0x2c
+    sig *= env_val;
+200003ae:	edd4 7a04 	vldr	s15, [r4, #16]
+    if (grit_val > 0.0f) {
+200003b2:	eef5 aac0 	vcmpe.f32	s21, #0.0
+200003b6:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+    sig *= env_val;
+200003ba:	ee60 7a27 	vmul.f32	s15, s0, s15
+    if (grit_val > 0.0f) {
+200003be:	dd5d      	ble.n	2000047c <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3e0>
+      // Simple bitcrush: quantize amplitude
+      float steps = 2.0f + (1.0f - grit_val) * 62.0f;
+200003c0:	ee7b 6a6a 	vsub.f32	s13, s22, s21
+200003c4:	ed9f 7a2b 	vldr	s14, [pc, #172]	; 20000474 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3d8>
+200003c8:	eef0 da69 	vmov.f32	s27, s19
+200003cc:	eee6 da87 	vfma.f32	s27, s13, s14
+      sig = floorf(sig * steps) / steps;
+200003d0:	ee27 0aad 	vmul.f32	s0, s15, s27
+200003d4:	f000 f90e 	bl	200005f4 <floorf>
+
+      // Add some drive/clipping if grit is high
+      if (grit_val > 0.5f) {
+200003d8:	eef4 aacd 	vcmpe.f32	s21, s26
+200003dc:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+      sig = floorf(sig * steps) / steps;
+200003e0:	eec0 7a2d 	vdiv.f32	s15, s0, s27
+      if (grit_val > 0.5f) {
+200003e4:	dd4a      	ble.n	2000047c <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3e0>
+        float drive = 1.0f + (grit_val - 0.5f) * 4.0f;
+200003e6:	ee7a aacd 	vsub.f32	s21, s21, s26
+200003ea:	eeb1 7a00 	vmov.f32	s14, #16	; 0x40800000  4.0
+200003ee:	eeb0 0a4b 	vmov.f32	s0, s22
+200003f2:	eeaa 0a87 	vfma.f32	s0, s21, s14
+        sig = osc_softclipf(0.5f, sig * drive);
+200003f6:	ee27 0a80 	vmul.f32	s0, s15, s0
+200003fa:	eeff 7a00 	vmov.f32	s15, #240	; 0xbf800000 -1.0
+200003fe:	eeb4 0ae7 	vcmpe.f32	s0, s15
+20000402:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000406:	bfb8      	it	lt
+20000408:	eeb0 0a67 	vmovlt.f32	s0, s15
+2000040c:	eeb4 0acb 	vcmpe.f32	s0, s22
+20000410:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000414:	bf88      	it	hi
+20000416:	eeb0 0a4b 	vmovhi.f32	s0, s22
+    return x - c * (x*x*x);
+2000041a:	ee20 7a00 	vmul.f32	s14, s0, s0
+2000041e:	eef0 7a40 	vmov.f32	s15, s0
+20000422:	ee20 7a47 	vnmul.f32	s14, s0, s14
+20000426:	eee7 7a0d 	vfma.f32	s15, s14, s26
+2000042a:	e027      	b.n	2000047c <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x3e0>
+2000042c:	3b808081 	.word	0x3b808081
+20000430:	08012bdc 	.word	0x08012bdc
+20000434:	0800f100 	.word	0x0800f100
+20000438:	3727c5ac 	.word	0x3727c5ac
+2000043c:	43800000 	.word	0x43800000
+20000440:	46b8ff49 	.word	0x46b8ff49
+20000444:	37aec33e 	.word	0x37aec33e
+20000448:	3851b717 	.word	0x3851b717
+2000044c:	3ba3d70a 	.word	0x3ba3d70a
+20000450:	3ed41206 	.word	0x3ed41206
+20000454:	3ca3d70a 	.word	0x3ca3d70a
+20000458:	409ccccd 	.word	0x409ccccd
+2000045c:	3dcccccd 	.word	0x3dcccccd
+20000460:	473b8000 	.word	0x473b8000
+20000464:	3c23d70a 	.word	0x3c23d70a
+20000468:	3e4ccccd 	.word	0x3e4ccccd
+2000046c:	3ecccccd 	.word	0x3ecccccd
+20000470:	3f19999a 	.word	0x3f19999a
+20000474:	42780000 	.word	0x42780000
+20000478:	08011db8 	.word	0x08011db8
+      }
+    }
+
+    // Output
+    *(y++) = f32_to_q31(sig);
+2000047c:	eefe 7ae0 	vcvt.s32.f32	s15, s15, #31
+20000480:	ece7 7a01 	vstmia	r7!, {s15}
+
+    // Update Phases
+    phase += w0;
+20000484:	edd4 7a00 	vldr	s15, [r4]
+20000488:	ee7b 7aa7 	vadd.f32	s15, s23, s15
+    phase -= (uint32_t)phase;
+2000048c:	eebc 7ae7 	vcvt.u32.f32	s14, s15
+20000490:	eeb8 7a47 	vcvt.f32.u32	s14, s14
+20000494:	ee77 7ac7 	vsub.f32	s15, s15, s14
+20000498:	edc4 7a00 	vstr	s15, [r4]
+
+    phase2 += w0_2;
+2000049c:	edd4 7a01 	vldr	s15, [r4, #4]
+200004a0:	ee78 7a27 	vadd.f32	s15, s16, s15
+    phase2 -= (uint32_t)phase2;
+200004a4:	eebc 7ae7 	vcvt.u32.f32	s14, s15
+200004a8:	eeb8 7a47 	vcvt.f32.u32	s14, s14
+200004ac:	ee77 7ac7 	vsub.f32	s15, s15, s14
+200004b0:	edc4 7a01 	vstr	s15, [r4, #4]
+
+    sub_phase += w0 * 0.5f;
+200004b4:	eef0 7a6c 	vmov.f32	s15, s25
+200004b8:	eeeb 7a8d 	vfma.f32	s15, s23, s26
+    sub_phase -= (uint32_t)sub_phase;
+200004bc:	eebc 7ae7 	vcvt.u32.f32	s14, s15
+200004c0:	eeb8 7a47 	vcvt.f32.u32	s14, s14
+200004c4:	ee77 7ac7 	vsub.f32	s15, s15, s14
+200004c8:	edc4 7a02 	vstr	s15, [r4, #8]
+
+    drift_phase += drift_rate;
+200004cc:	edd4 7a03 	vldr	s15, [r4, #12]
+200004d0:	ee79 7a27 	vadd.f32	s15, s18, s15
+    drift_phase -= (uint32_t)drift_phase;
+200004d4:	eebc 7ae7 	vcvt.u32.f32	s14, s15
+200004d8:	eeb8 7a47 	vcvt.f32.u32	s14, s14
+200004dc:	ee77 7ac7 	vsub.f32	s15, s15, s14
+200004e0:	edc4 7a03 	vstr	s15, [r4, #12]
+  for (; y != y_e;) {
+200004e4:	e688      	b.n	200001f8 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x15c>
+    env_val = 1.0f;
+200004e6:	eef0 7a4b 	vmov.f32	s15, s22
+200004ea:	e67d      	b.n	200001e8 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x14c>
+    uint32_t x0 = x0p, x1 = x0p+1;
+200004ec:	1c5a      	adds	r2, r3, #1
+    float sign = 1.f;
+200004ee:	eef7 aa00 	vmov.f32	s21, #112	; 0x3f800000  1.0
+200004f2:	e700      	b.n	200002f6 <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x25a>
+    uint32_t x0 = x0p, x1 = x0p+1;
+200004f4:	1c5a      	adds	r2, r3, #1
+    float sign = 1.f;
+200004f6:	eef7 5a00 	vmov.f32	s11, #112	; 0x3f800000  1.0
+200004fa:	e6af      	b.n	2000025c <_ZN5Ambnt5CycleEPK14user_osc_paramPlm+0x1c0>
+  }
+}
+200004fc:	ecbd 8b0c 	vpop	{d8-d13}
+20000500:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+
+20000504 <_ZN5Ambnt7OnParamEtt>:
+
+void Ambnt::OnParam(uint16_t index, uint16_t value) {
+20000504:	ee07 2a90 	vmov	s15, r2
+  float val_f = (float)value * 0.01f; // 0-100 -> 0.0-1.0
+20000508:	eddf 6a15 	vldr	s13, [pc, #84]	; 20000560 <_ZN5Ambnt7OnParamEtt+0x5c>
+2000050c:	eeb8 7a67 	vcvt.f32.u32	s14, s15
+20000510:	ee27 7a26 	vmul.f32	s14, s14, s13
+
+  switch (index) {
+20000514:	2907      	cmp	r1, #7
+20000516:	d822      	bhi.n	2000055e <_ZN5Ambnt7OnParamEtt+0x5a>
+20000518:	e8df f001 	tbb	[pc, r1]
+2000051c:	0d0a0704 	.word	0x0d0a0704
+20000520:	19102121 	.word	0x19102121
+  case k_user_osc_param_id1: // Detune
+    detune_val = val_f;
+20000524:	ed80 7a08 	vstr	s14, [r0, #32]
+    break;
+20000528:	4770      	bx	lr
+  case k_user_osc_param_id2: // Sub Mix
+    sub_mix = val_f;
+2000052a:	ed80 7a09 	vstr	s14, [r0, #36]	; 0x24
+    break;
+2000052e:	4770      	bx	lr
+  case k_user_osc_param_id3: // Space
+    space_val = val_f;
+20000530:	ed80 7a0a 	vstr	s14, [r0, #40]	; 0x28
+    break;
+20000534:	4770      	bx	lr
+  case k_user_osc_param_id4: // Grit
+    grit_val = val_f;
+20000536:	ed80 7a0b 	vstr	s14, [r0, #44]	; 0x2c
+    break;
+2000053a:	4770      	bx	lr
+  case k_user_osc_param_shape:
+    shape_val = param_val_to_f32(value);
+2000053c:	eef8 7ae7 	vcvt.f32.s32	s15, s15
+20000540:	ed9f 7a08 	vldr	s14, [pc, #32]	; 20000564 <_ZN5Ambnt7OnParamEtt+0x60>
+20000544:	ee67 7a87 	vmul.f32	s15, s15, s14
+20000548:	edc0 7a06 	vstr	s15, [r0, #24]
+    break;
+2000054c:	4770      	bx	lr
+  case k_user_osc_param_shiftshape:
+    shift_shape_val = param_val_to_f32(value);
+2000054e:	eef8 7ae7 	vcvt.f32.s32	s15, s15
+20000552:	ed9f 7a04 	vldr	s14, [pc, #16]	; 20000564 <_ZN5Ambnt7OnParamEtt+0x60>
+20000556:	ee67 7a87 	vmul.f32	s15, s15, s14
+2000055a:	edc0 7a07 	vstr	s15, [r0, #28]
+    break;
+  default:
+    break;
+  }
+}
+2000055e:	4770      	bx	lr
+20000560:	3c23d70a 	.word	0x3c23d70a
+20000564:	3a802008 	.word	0x3a802008
+
+20000568 <_ZN5Ambnt8OnNoteOnEPK14user_osc_param>:
+
+void Ambnt::OnNoteOn(const user_osc_param_t *const params) {
+  (void)params;
+  note_on = true;
+20000568:	2301      	movs	r3, #1
+2000056a:	7503      	strb	r3, [r0, #20]
+  env_val = 1.0f;
+2000056c:	f04f 537e 	mov.w	r3, #1065353216	; 0x3f800000
+20000570:	6103      	str	r3, [r0, #16]
+
+  // Reset phases
+  phase = 0.f;
+20000572:	2300      	movs	r3, #0
+20000574:	6003      	str	r3, [r0, #0]
+  phase2 = 0.f;
+20000576:	6043      	str	r3, [r0, #4]
+  sub_phase = 0.f;
+20000578:	6083      	str	r3, [r0, #8]
+  // Don't reset drift_phase to keep it free-running/organic
+}
+2000057a:	4770      	bx	lr
+
+2000057c <_ZN5Ambnt9OnNoteOffEPK14user_osc_param>:
+
+void Ambnt::OnNoteOff(const user_osc_param_t *const params) {
+  (void)params;
+  note_on = false;
+2000057c:	2300      	movs	r3, #0
+2000057e:	7503      	strb	r3, [r0, #20]
+}
+20000580:	4770      	bx	lr
+
+20000582 <_hook_init>:
+  float sub_mix;
+  float space_val; // Release time
+  float grit_val;  // Bitcrush/Drive
+
+  void Init() {
+    phase = 0.f;
+20000582:	4b09      	ldr	r3, [pc, #36]	; (200005a8 <_hook_init+0x26>)
+    phase2 = 0.f;
+    sub_phase = 0.f;
+    drift_phase = 0.f;
+
+    env_val = 0.f;
+    note_on = false;
+20000584:	2100      	movs	r1, #0
+    phase = 0.f;
+20000586:	2200      	movs	r2, #0
+    note_on = false;
+20000588:	7519      	strb	r1, [r3, #20]
+    shape_val = 0.f;
+    shift_shape_val = 0.f;
+
+    detune_val = 0.f;
+    sub_mix = 0.f;
+    space_val = 0.5f;
+2000058a:	f04f 517c 	mov.w	r1, #1056964608	; 0x3f000000
+    phase = 0.f;
+2000058e:	601a      	str	r2, [r3, #0]
+    phase2 = 0.f;
+20000590:	605a      	str	r2, [r3, #4]
+    sub_phase = 0.f;
+20000592:	609a      	str	r2, [r3, #8]
+    drift_phase = 0.f;
+20000594:	60da      	str	r2, [r3, #12]
+    env_val = 0.f;
+20000596:	611a      	str	r2, [r3, #16]
+    shape_val = 0.f;
+20000598:	619a      	str	r2, [r3, #24]
+    shift_shape_val = 0.f;
+2000059a:	61da      	str	r2, [r3, #28]
+    detune_val = 0.f;
+2000059c:	621a      	str	r2, [r3, #32]
+    sub_mix = 0.f;
+2000059e:	625a      	str	r2, [r3, #36]	; 0x24
+    space_val = 0.5f;
+200005a0:	6299      	str	r1, [r3, #40]	; 0x28
+    grit_val = 0.f;
+200005a2:	62da      	str	r2, [r3, #44]	; 0x2c
+
+extern "C" {
+void OSC_INIT(uint32_t platform, uint32_t api) { s_ambnt.Init(); }
+200005a4:	4770      	bx	lr
+200005a6:	bf00      	nop
+200005a8:	20000730 	.word	0x20000730
+
+200005ac <_hook_cycle>:
+void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn,
+               const uint32_t frames) {
+200005ac:	4613      	mov	r3, r2
+  s_ambnt.Cycle(params, yn, frames);
+200005ae:	460a      	mov	r2, r1
+200005b0:	4601      	mov	r1, r0
+200005b2:	4801      	ldr	r0, [pc, #4]	; (200005b8 <_hook_cycle+0xc>)
+200005b4:	f7ff bd72 	b.w	2000009c <_ZN5Ambnt5CycleEPK14user_osc_paramPlm>
+200005b8:	20000730 	.word	0x20000730
+
+200005bc <_hook_on>:
+  note_on = true;
+200005bc:	4b05      	ldr	r3, [pc, #20]	; (200005d4 <_hook_on+0x18>)
+200005be:	2201      	movs	r2, #1
+200005c0:	751a      	strb	r2, [r3, #20]
+  env_val = 1.0f;
+200005c2:	f04f 527e 	mov.w	r2, #1065353216	; 0x3f800000
+200005c6:	611a      	str	r2, [r3, #16]
+  phase = 0.f;
+200005c8:	2200      	movs	r2, #0
+200005ca:	601a      	str	r2, [r3, #0]
+  phase2 = 0.f;
+200005cc:	605a      	str	r2, [r3, #4]
+  sub_phase = 0.f;
+200005ce:	609a      	str	r2, [r3, #8]
+}
+void OSC_NOTEON(const user_osc_param_t *const params) {
+  s_ambnt.OnNoteOn(params);
+}
+200005d0:	4770      	bx	lr
+200005d2:	bf00      	nop
+200005d4:	20000730 	.word	0x20000730
+
+200005d8 <_hook_off>:
+  note_on = false;
+200005d8:	4b01      	ldr	r3, [pc, #4]	; (200005e0 <_hook_off+0x8>)
+200005da:	2200      	movs	r2, #0
+200005dc:	751a      	strb	r2, [r3, #20]
+void OSC_NOTEOFF(const user_osc_param_t *const params) {
+  s_ambnt.OnNoteOff(params);
+}
+200005de:	4770      	bx	lr
+200005e0:	20000730 	.word	0x20000730
+
+200005e4 <_hook_param>:
+void OSC_PARAM(uint16_t index, uint16_t value) {
+200005e4:	460a      	mov	r2, r1
+  s_ambnt.OnParam(index, value);
+200005e6:	4601      	mov	r1, r0
+200005e8:	4801      	ldr	r0, [pc, #4]	; (200005f0 <_hook_param+0xc>)
+200005ea:	f7ff bf8b 	b.w	20000504 <_ZN5Ambnt7OnParamEtt>
+200005ee:	bf00      	nop
+200005f0:	20000730 	.word	0x20000730
+
+200005f4 <floorf>:
+200005f4:	ee10 2a10 	vmov	r2, s0
+200005f8:	f3c2 53c7 	ubfx	r3, r2, #23, #8
+200005fc:	3b7f      	subs	r3, #127	; 0x7f
+200005fe:	2b16      	cmp	r3, #22
+20000600:	f022 4100 	bic.w	r1, r2, #2147483648	; 0x80000000
+20000604:	dc28      	bgt.n	20000658 <floorf+0x64>
+20000606:	2b00      	cmp	r3, #0
+20000608:	db18      	blt.n	2000063c <floorf+0x48>
+2000060a:	491a      	ldr	r1, [pc, #104]	; (20000674 <floorf+0x80>)
+2000060c:	4119      	asrs	r1, r3
+2000060e:	420a      	tst	r2, r1
+20000610:	d021      	beq.n	20000656 <floorf+0x62>
+20000612:	eddf 7a19 	vldr	s15, [pc, #100]	; 20000678 <floorf+0x84>
+20000616:	ee70 7a27 	vadd.f32	s15, s0, s15
+2000061a:	eef5 7ac0 	vcmpe.f32	s15, #0.0
+2000061e:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000622:	dd18      	ble.n	20000656 <floorf+0x62>
+20000624:	2a00      	cmp	r2, #0
+20000626:	da04      	bge.n	20000632 <floorf+0x3e>
+20000628:	f44f 0000 	mov.w	r0, #8388608	; 0x800000
+2000062c:	fa40 f303 	asr.w	r3, r0, r3
+20000630:	441a      	add	r2, r3
+20000632:	ea22 0301 	bic.w	r3, r2, r1
+20000636:	ee00 3a10 	vmov	s0, r3
+2000063a:	4770      	bx	lr
+2000063c:	eddf 7a0e 	vldr	s15, [pc, #56]	; 20000678 <floorf+0x84>
+20000640:	ee70 7a27 	vadd.f32	s15, s0, s15
+20000644:	eef5 7ac0 	vcmpe.f32	s15, #0.0
+20000648:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+2000064c:	dd03      	ble.n	20000656 <floorf+0x62>
+2000064e:	2a00      	cmp	r2, #0
+20000650:	db08      	blt.n	20000664 <floorf+0x70>
+20000652:	ed9f 0a0a 	vldr	s0, [pc, #40]	; 2000067c <floorf+0x88>
+20000656:	4770      	bx	lr
+20000658:	f1b1 4fff 	cmp.w	r1, #2139095040	; 0x7f800000
+2000065c:	d3fb      	bcc.n	20000656 <floorf+0x62>
+2000065e:	ee30 0a00 	vadd.f32	s0, s0, s0
+20000662:	4770      	bx	lr
+20000664:	eeff 7a00 	vmov.f32	s15, #240	; 0xbf800000 -1.0
+20000668:	2900      	cmp	r1, #0
+2000066a:	bf18      	it	ne
+2000066c:	eeb0 0a67 	vmovne.f32	s0, s15
+20000670:	4770      	bx	lr
+20000672:	bf00      	nop
+20000674:	007fffff 	.word	0x007fffff
+20000678:	7149f2ca 	.word	0x7149f2ca
+2000067c:	00000000 	.word	0x00000000
+
+20000680 <memset>:
+20000680:	0783      	lsls	r3, r0, #30
+20000682:	b530      	push	{r4, r5, lr}
+20000684:	d048      	beq.n	20000718 <memset+0x98>
+20000686:	1e54      	subs	r4, r2, #1
+20000688:	2a00      	cmp	r2, #0
+2000068a:	d03f      	beq.n	2000070c <memset+0x8c>
+2000068c:	b2ca      	uxtb	r2, r1
+2000068e:	4603      	mov	r3, r0
+20000690:	e001      	b.n	20000696 <memset+0x16>
+20000692:	3c01      	subs	r4, #1
+20000694:	d33a      	bcc.n	2000070c <memset+0x8c>
+20000696:	f803 2b01 	strb.w	r2, [r3], #1
+2000069a:	079d      	lsls	r5, r3, #30
+2000069c:	d1f9      	bne.n	20000692 <memset+0x12>
+2000069e:	2c03      	cmp	r4, #3
+200006a0:	d92d      	bls.n	200006fe <memset+0x7e>
+200006a2:	b2cd      	uxtb	r5, r1
+200006a4:	ea45 2505 	orr.w	r5, r5, r5, lsl #8
+200006a8:	2c0f      	cmp	r4, #15
+200006aa:	ea45 4505 	orr.w	r5, r5, r5, lsl #16
+200006ae:	d936      	bls.n	2000071e <memset+0x9e>
+200006b0:	f1a4 0210 	sub.w	r2, r4, #16
+200006b4:	f022 0c0f 	bic.w	ip, r2, #15
+200006b8:	f103 0e20 	add.w	lr, r3, #32
+200006bc:	44e6      	add	lr, ip
+200006be:	ea4f 1c12 	mov.w	ip, r2, lsr #4
+200006c2:	f103 0210 	add.w	r2, r3, #16
+200006c6:	e942 5504 	strd	r5, r5, [r2, #-16]
+200006ca:	e942 5502 	strd	r5, r5, [r2, #-8]
+200006ce:	3210      	adds	r2, #16
+200006d0:	4572      	cmp	r2, lr
+200006d2:	d1f8      	bne.n	200006c6 <memset+0x46>
+200006d4:	f10c 0201 	add.w	r2, ip, #1
+200006d8:	f014 0f0c 	tst.w	r4, #12
+200006dc:	eb03 1202 	add.w	r2, r3, r2, lsl #4
+200006e0:	f004 0c0f 	and.w	ip, r4, #15
+200006e4:	d013      	beq.n	2000070e <memset+0x8e>
+200006e6:	f1ac 0304 	sub.w	r3, ip, #4
+200006ea:	f023 0303 	bic.w	r3, r3, #3
+200006ee:	3304      	adds	r3, #4
+200006f0:	4413      	add	r3, r2
+200006f2:	f842 5b04 	str.w	r5, [r2], #4
+200006f6:	4293      	cmp	r3, r2
+200006f8:	d1fb      	bne.n	200006f2 <memset+0x72>
+200006fa:	f00c 0403 	and.w	r4, ip, #3
+200006fe:	b12c      	cbz	r4, 2000070c <memset+0x8c>
+20000700:	b2ca      	uxtb	r2, r1
+20000702:	441c      	add	r4, r3
+20000704:	f803 2b01 	strb.w	r2, [r3], #1
+20000708:	429c      	cmp	r4, r3
+2000070a:	d1fb      	bne.n	20000704 <memset+0x84>
+2000070c:	bd30      	pop	{r4, r5, pc}
+2000070e:	4664      	mov	r4, ip
+20000710:	4613      	mov	r3, r2
+20000712:	2c00      	cmp	r4, #0
+20000714:	d1f4      	bne.n	20000700 <memset+0x80>
+20000716:	e7f9      	b.n	2000070c <memset+0x8c>
+20000718:	4603      	mov	r3, r0
+2000071a:	4614      	mov	r4, r2
+2000071c:	e7bf      	b.n	2000069e <memset+0x1e>
+2000071e:	461a      	mov	r2, r3
+20000720:	46a4      	mov	ip, r4
+20000722:	e7e0      	b.n	200006e6 <memset+0x66>
+
+20000724 <___osc_white_veneer>:
+20000724:	f85f f000 	ldr.w	pc, [pc]	; 20000728 <___osc_white_veneer+0x4>
+20000728:	0801edb9 	.word	0x0801edb9

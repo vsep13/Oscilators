@@ -1,0 +1,488 @@
+
+/Users/paul/Documents/GitHub/Oscilllators/my_revfx/hollow/build/hollow.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+20019040 <_text_start>:
+__attribute__((weak))
+void _hook_process(float *xn, uint32_t frames)
+{
+  (void)xn;
+  (void)frames;
+}
+20019040:	4770      	bx	lr
+
+20019042 <_hook_suspend>:
+
+__attribute__((weak))
+void _hook_suspend(void)
+{
+
+}
+20019042:	4770      	bx	lr
+__attribute__((weak))
+void _hook_param(uint8_t index, int32_t value)
+{
+  (void)index;
+  (void)value;
+}
+20019044:	4770      	bx	lr
+
+20019046 <_hook_resume>:
+20019046:	4770      	bx	lr
+}
+20019048:	4770      	bx	lr
+
+2001904a <_entry>:
+{
+2001904a:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+    *(bss_p++) = 0;
+2001904e:	4a0e      	ldr	r2, [pc, #56]	; (20019088 <_entry+0x3e>)
+  const size_t count = __init_array_end - __init_array_start;
+20019050:	4d0e      	ldr	r5, [pc, #56]	; (2001908c <_entry+0x42>)
+20019052:	4c0f      	ldr	r4, [pc, #60]	; (20019090 <_entry+0x46>)
+{
+20019054:	4606      	mov	r6, r0
+    *(bss_p++) = 0;
+20019056:	480f      	ldr	r0, [pc, #60]	; (20019094 <_entry+0x4a>)
+{
+20019058:	460f      	mov	r7, r1
+    *(bss_p++) = 0;
+2001905a:	1a12      	subs	r2, r2, r0
+2001905c:	2100      	movs	r1, #0
+2001905e:	f000 f925 	bl	200192ac <memset>
+  const size_t count = __init_array_end - __init_array_start;
+20019062:	1b64      	subs	r4, r4, r5
+20019064:	10a4      	asrs	r4, r4, #2
+  for (size_t i = 0; i<count; ++i) {
+20019066:	f04f 0800 	mov.w	r8, #0
+2001906a:	45a0      	cmp	r8, r4
+2001906c:	d105      	bne.n	2001907a <_entry+0x30>
+  _hook_init(platform, api);
+2001906e:	4639      	mov	r1, r7
+20019070:	4630      	mov	r0, r6
+20019072:	f000 f903 	bl	2001927c <_hook_init>
+}
+20019076:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+    __init_fptr init_p = (__init_fptr)__init_array_start[i];
+2001907a:	f855 3b04 	ldr.w	r3, [r5], #4
+    if (init_p != NULL)
+2001907e:	b103      	cbz	r3, 20019082 <_entry+0x38>
+      init_p();
+20019080:	4798      	blx	r3
+  for (size_t i = 0; i<count; ++i) {
+20019082:	f108 0801 	add.w	r8, r8, #1
+20019086:	e7f0      	b.n	2001906a <_entry+0x20>
+20019088:	2001937c 	.word	0x2001937c
+2001908c:	20019040 	.word	0x20019040
+20019090:	20019040 	.word	0x20019040
+20019094:	20019350 	.word	0x20019350
+
+20019098 <_ZN6Hollow4InitEmm>:
+// Allocate buffer in SDRAM
+static __attribute__((section(".sdram"))) float s_delay_ram[MAX_DELAY_RAM];
+
+static Hollow s_hollow;
+
+void Hollow::Init(uint32_t platform, uint32_t api) {
+20019098:	b410      	push	{r4}
+  (void)platform;
+  (void)api;
+  delay_ram = s_delay_ram;
+2001909a:	4c0a      	ldr	r4, [pc, #40]	; (200190c4 <_ZN6Hollow4InitEmm+0x2c>)
+2001909c:	60c4      	str	r4, [r0, #12]
+  write_pos = 0;
+2001909e:	2100      	movs	r1, #0
+
+  time_param = 0.5f;
+200190a0:	f04f 537c 	mov.w	r3, #1056964608	; 0x3f000000
+  depth_param = 0.5f;
+  mix_param = 0.5f;
+
+  comb1_pos = 0;
+  comb2_pos = 0;
+200190a4:	e9c0 1105 	strd	r1, r1, [r0, #20]
+  comb3_pos = 0;
+  comb4_pos = 0;
+200190a8:	e9c0 1107 	strd	r1, r1, [r0, #28]
+  ap1_pos = 0;
+  ap2_pos = 0;
+200190ac:	e9c0 1109 	strd	r1, r1, [r0, #36]	; 0x24
+  write_pos = 0;
+200190b0:	6101      	str	r1, [r0, #16]
+  time_param = 0.5f;
+200190b2:	6003      	str	r3, [r0, #0]
+  depth_param = 0.5f;
+200190b4:	6043      	str	r3, [r0, #4]
+  mix_param = 0.5f;
+200190b6:	6083      	str	r3, [r0, #8]
+
+  // Clear buffer
+  for (int i = 0; i < MAX_DELAY_RAM; i++)
+    delay_ram[i] = 0.0f;
+200190b8:	4a03      	ldr	r2, [pc, #12]	; (200190c8 <_ZN6Hollow4InitEmm+0x30>)
+200190ba:	4620      	mov	r0, r4
+}
+200190bc:	f85d 4b04 	ldr.w	r4, [sp], #4
+    delay_ram[i] = 0.0f;
+200190c0:	f000 b8f4 	b.w	200192ac <memset>
+200190c4:	c0420000 	.word	0xc0420000
+200190c8:	0005dc00 	.word	0x0005dc00
+
+200190cc <_ZN6Hollow7ProcessEPfm>:
+
+void Hollow::Process(float *xn, uint32_t frames) {
+200190cc:	e92d 4ff7 	stmdb	sp!, {r0, r1, r2, r4, r5, r6, r7, r8, r9, sl, fp, lr}
+  float *__restrict x = xn;
+  const float *x_e = x + 2 * frames;
+
+  float feedback = time_param * 0.95f;
+200190d0:	ed90 6a00 	vldr	s12, [r0]
+200190d4:	eddf 7a5b 	vldr	s15, [pc, #364]	; 20019244 <_ZN6Hollow7ProcessEPfm+0x178>
+  float ap_gain = 0.5f;
+
+  // Offsets in buffer
+  float *comb1_buf = delay_ram;
+200190d8:	68c7      	ldr	r7, [r0, #12]
+
+    ap2_pos++;
+    if (ap2_pos >= kAP2Len)
+      ap2_pos = 0;
+
+    float wet = ap2_val * 0.2f; // Scale down
+200190da:	ed9f 3a5b 	vldr	s6, [pc, #364]	; 20019248 <_ZN6Hollow7ProcessEPfm+0x17c>
+  const float *x_e = x + 2 * frames;
+200190de:	eb01 02c2 	add.w	r2, r1, r2, lsl #3
+200190e2:	f102 0308 	add.w	r3, r2, #8
+  float feedback = time_param * 0.95f;
+200190e6:	ee26 6a27 	vmul.f32	s12, s12, s15
+  float *ap2_buf =
+200190ea:	f101 0508 	add.w	r5, r1, #8
+200190ee:	9301      	str	r3, [sp, #4]
+    comb1_buf[comb1_pos] = in_mono + c1 * feedback;
+200190f0:	eef6 6a00 	vmov.f32	s13, #96	; 0x3f000000  0.5
+    if (comb1_pos >= kComb1Len)
+200190f4:	f240 6a96 	movw	sl, #1686	; 0x696
+      comb1_pos = 0;
+200190f8:	2600      	movs	r6, #0
+    if (comb3_pos >= kComb3Len)
+200190fa:	f640 0904 	movw	r9, #2052	; 0x804
+  for (; x != x_e;) {
+200190fe:	9b01      	ldr	r3, [sp, #4]
+20019100:	42ab      	cmp	r3, r5
+20019102:	f000 809c 	beq.w	2001923e <_ZN6Hollow7ProcessEPfm+0x172>
+    float c1 = comb1_buf[comb1_pos];
+20019106:	6944      	ldr	r4, [r0, #20]
+    float in_L = *x;
+20019108:	ed15 4a02 	vldr	s8, [r5, #-8]
+    float in_R = *(x + 1);
+2001910c:	ed55 4a01 	vldr	s9, [r5, #-4]
+    float c2 = comb2_buf[comb2_pos];
+20019110:	6981      	ldr	r1, [r0, #24]
+    float c3 = comb3_buf[comb3_pos];
+20019112:	69c2      	ldr	r2, [r0, #28]
+    float c1 = comb1_buf[comb1_pos];
+20019114:	eb07 0b84 	add.w	fp, r7, r4, lsl #2
+20019118:	ed9b 7a00 	vldr	s14, [fp]
+    float in_mono = (in_L + in_R) * 0.5f;
+2001911c:	ee74 5a24 	vadd.f32	s11, s8, s9
+    comb1_buf[comb1_pos] = in_mono + c1 * feedback;
+20019120:	ee26 5a07 	vmul.f32	s10, s12, s14
+    float c2 = comb2_buf[comb2_pos];
+20019124:	f641 235c 	movw	r3, #6748	; 0x1a5c
+20019128:	eb03 0881 	add.w	r8, r3, r1, lsl #2
+    float c3 = comb3_buf[comb3_pos];
+2001912c:	f243 3360 	movw	r3, #13152	; 0x3360
+    comb1_buf[comb1_pos] = in_mono + c1 * feedback;
+20019130:	eea5 5aa6 	vfma.f32	s10, s11, s13
+    float c3 = comb3_buf[comb3_pos];
+20019134:	eb03 0e82 	add.w	lr, r3, r2, lsl #2
+    float c4 = comb4_buf[comb4_pos];
+20019138:	6a03      	ldr	r3, [r0, #32]
+    float c2 = comb2_buf[comb2_pos];
+2001913a:	44b8      	add	r8, r7
+    float c4 = comb4_buf[comb4_pos];
+2001913c:	f245 3c74 	movw	ip, #21364	; 0x5374
+    float c2 = comb2_buf[comb2_pos];
+20019140:	edd8 7a00 	vldr	s15, [r8]
+    float c4 = comb4_buf[comb4_pos];
+20019144:	eb0c 0c83 	add.w	ip, ip, r3, lsl #2
+    float c3 = comb3_buf[comb3_pos];
+20019148:	44be      	add	lr, r7
+    float c4 = comb4_buf[comb4_pos];
+2001914a:	44bc      	add	ip, r7
+    float c3 = comb3_buf[comb3_pos];
+2001914c:	edde 2a00 	vldr	s5, [lr]
+    float c4 = comb4_buf[comb4_pos];
+20019150:	eddc 3a00 	vldr	s7, [ip]
+    comb1_buf[comb1_pos] = in_mono + c1 * feedback;
+20019154:	ed8b 5a00 	vstr	s10, [fp]
+    comb2_buf[comb2_pos] = in_mono + c2 * feedback;
+20019158:	ee26 5a27 	vmul.f32	s10, s12, s15
+    comb1_pos++;
+2001915c:	3401      	adds	r4, #1
+    comb2_buf[comb2_pos] = in_mono + c2 * feedback;
+2001915e:	eea5 5aa6 	vfma.f32	s10, s11, s13
+    comb2_pos++;
+20019162:	3101      	adds	r1, #1
+    if (comb1_pos >= kComb1Len)
+20019164:	4554      	cmp	r4, sl
+    comb3_pos++;
+20019166:	f102 0201 	add.w	r2, r2, #1
+    comb2_buf[comb2_pos] = in_mono + c2 * feedback;
+2001916a:	ed88 5a00 	vstr	s10, [r8]
+    comb3_buf[comb3_pos] = in_mono + c3 * feedback;
+2001916e:	ee26 5a22 	vmul.f32	s10, s12, s5
+    comb1_pos++;
+20019172:	bfc8      	it	gt
+20019174:	4634      	movgt	r4, r6
+    comb3_buf[comb3_pos] = in_mono + c3 * feedback;
+20019176:	eea5 5aa6 	vfma.f32	s10, s11, s13
+    if (comb2_pos >= kComb2Len)
+2001917a:	f5b1 6fc8 	cmp.w	r1, #1600	; 0x640
+    comb2_pos++;
+2001917e:	bfc8      	it	gt
+20019180:	4631      	movgt	r1, r6
+    if (comb3_pos >= kComb3Len)
+20019182:	454a      	cmp	r2, r9
+    comb3_buf[comb3_pos] = in_mono + c3 * feedback;
+20019184:	ed8e 5a00 	vstr	s10, [lr]
+    comb4_buf[comb4_pos] = in_mono + c4 * feedback;
+20019188:	ee26 5a23 	vmul.f32	s10, s12, s7
+    comb3_pos++;
+2001918c:	bfc8      	it	gt
+2001918e:	4632      	movgt	r2, r6
+    comb4_buf[comb4_pos] = in_mono + c4 * feedback;
+20019190:	eea5 5aa6 	vfma.f32	s10, s11, s13
+    comb4_pos++;
+20019194:	3301      	adds	r3, #1
+20019196:	3508      	adds	r5, #8
+    float sum = c1 + c2 + c3 + c4;
+20019198:	ee77 7a27 	vadd.f32	s15, s14, s15
+    comb4_buf[comb4_pos] = in_mono + c4 * feedback;
+2001919c:	ed8c 5a00 	vstr	s10, [ip]
+    comb3_pos++;
+200191a0:	61c2      	str	r2, [r0, #28]
+    if (comb4_pos >= kComb4Len)
+200191a2:	f640 02ca 	movw	r2, #2250	; 0x8ca
+200191a6:	4293      	cmp	r3, r2
+    comb4_pos++;
+200191a8:	bfc8      	it	gt
+200191aa:	4633      	movgt	r3, r6
+200191ac:	6203      	str	r3, [r0, #32]
+    float ap1_delayed = ap1_buf[ap1_pos];
+200191ae:	6a43      	ldr	r3, [r0, #36]	; 0x24
+    comb1_pos++;
+200191b0:	6144      	str	r4, [r0, #20]
+    float sum = c1 + c2 + c3 + c4;
+200191b2:	ee77 7aa2 	vadd.f32	s15, s15, s5
+    float ap1_delayed = ap1_buf[ap1_pos];
+200191b6:	eb07 0283 	add.w	r2, r7, r3, lsl #2
+    float sum = c1 + c2 + c3 + c4;
+200191ba:	ee77 7aa3 	vadd.f32	s15, s15, s7
+    float ap1_delayed = ap1_buf[ap1_pos];
+200191be:	f502 42ed 	add.w	r2, r2, #30336	; 0x7680
+200191c2:	ed92 7a08 	vldr	s14, [r2, #32]
+    comb2_pos++;
+200191c6:	6181      	str	r1, [r0, #24]
+    float ap1_buf_in = ap1_in + ap1_delayed * ap_gain;
+200191c8:	eef0 5a67 	vmov.f32	s11, s15
+200191cc:	eee7 5a26 	vfma.f32	s11, s14, s13
+    ap1_pos++;
+200191d0:	3301      	adds	r3, #1
+    if (ap1_pos >= kAP1Len)
+200191d2:	2be0      	cmp	r3, #224	; 0xe0
+    ap1_pos++;
+200191d4:	bfc8      	it	gt
+200191d6:	4633      	movgt	r3, r6
+    ap1_buf[ap1_pos] = ap1_buf_in;
+200191d8:	edc2 5a08 	vstr	s11, [r2, #32]
+    ap1_pos++;
+200191dc:	6243      	str	r3, [r0, #36]	; 0x24
+    float ap2_delayed = ap2_buf[ap2_pos];
+200191de:	6a83      	ldr	r3, [r0, #40]	; 0x28
+    float ap1_val = ap1_delayed - ap1_in * ap_gain;
+200191e0:	eea7 7ae6 	vfms.f32	s14, s15, s13
+    float ap2_delayed = ap2_buf[ap2_pos];
+200191e4:	eb07 0283 	add.w	r2, r7, r3, lsl #2
+200191e8:	f502 42f4 	add.w	r2, r2, #31232	; 0x7a00
+200191ec:	edd2 7a09 	vldr	s15, [r2, #36]	; 0x24
+    float ap2_buf_in = ap2_in + ap2_delayed * ap_gain;
+200191f0:	eef0 5a47 	vmov.f32	s11, s14
+200191f4:	eee7 5aa6 	vfma.f32	s11, s15, s13
+    ap2_pos++;
+200191f8:	3301      	adds	r3, #1
+    if (ap2_pos >= kAP2Len)
+200191fa:	f5b3 7faa 	cmp.w	r3, #340	; 0x154
+    float ap2_val = ap2_delayed - ap2_in * ap_gain;
+200191fe:	eee7 7a66 	vfms.f32	s15, s14, s13
+    ap2_pos++;
+20019202:	bfc8      	it	gt
+20019204:	4633      	movgt	r3, r6
+    ap2_buf[ap2_pos] = ap2_buf_in;
+20019206:	edc2 5a09 	vstr	s11, [r2, #36]	; 0x24
+
+    *x = in_L * (1.0f - mix_param) + wet * mix_param;
+2001920a:	ed90 7a02 	vldr	s14, [r0, #8]
+    ap2_pos++;
+2001920e:	6283      	str	r3, [r0, #40]	; 0x28
+    float wet = ap2_val * 0.2f; // Scale down
+20019210:	ee67 7a83 	vmul.f32	s15, s15, s6
+    *x = in_L * (1.0f - mix_param) + wet * mix_param;
+20019214:	eef7 5a00 	vmov.f32	s11, #112	; 0x3f800000  1.0
+20019218:	ee35 5ac7 	vsub.f32	s10, s11, s14
+2001921c:	ee27 7a27 	vmul.f32	s14, s14, s15
+20019220:	eea5 7a04 	vfma.f32	s14, s10, s8
+20019224:	ed05 7a04 	vstr	s14, [r5, #-16]
+    *(x + 1) = in_R * (1.0f - mix_param) + wet * mix_param;
+20019228:	ed90 7a02 	vldr	s14, [r0, #8]
+2001922c:	ee75 5ac7 	vsub.f32	s11, s11, s14
+20019230:	ee27 7a27 	vmul.f32	s14, s14, s15
+20019234:	eea5 7aa4 	vfma.f32	s14, s11, s9
+20019238:	ed05 7a03 	vstr	s14, [r5, #-12]
+  for (; x != x_e;) {
+2001923c:	e75f      	b.n	200190fe <_ZN6Hollow7ProcessEPfm+0x32>
+
+    x += 2;
+  }
+}
+2001923e:	b003      	add	sp, #12
+20019240:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+20019244:	3f733333 	.word	0x3f733333
+20019248:	3e4ccccd 	.word	0x3e4ccccd
+
+2001924c <_ZN6Hollow7OnParamEhl>:
+
+void Hollow::OnParam(uint8_t index, int32_t value) {
+  float val_f = (float)value * 0.0009775171f; // 1/1023
+2001924c:	ee07 2a90 	vmov	s15, r2
+20019250:	ed9f 7a09 	vldr	s14, [pc, #36]	; 20019278 <_ZN6Hollow7OnParamEhl+0x2c>
+20019254:	eef8 7ae7 	vcvt.f32.s32	s15, s15
+
+  switch (index) {
+20019258:	2901      	cmp	r1, #1
+  float val_f = (float)value * 0.0009775171f; // 1/1023
+2001925a:	ee67 7a87 	vmul.f32	s15, s15, s14
+  switch (index) {
+2001925e:	d005      	beq.n	2001926c <_ZN6Hollow7OnParamEhl+0x20>
+20019260:	2903      	cmp	r1, #3
+20019262:	d006      	beq.n	20019272 <_ZN6Hollow7OnParamEhl+0x26>
+20019264:	b939      	cbnz	r1, 20019276 <_ZN6Hollow7OnParamEhl+0x2a>
+  case k_user_revfx_param_time: // Time
+    time_param = val_f;
+20019266:	edc0 7a00 	vstr	s15, [r0]
+    break;
+2001926a:	4770      	bx	lr
+  case k_user_revfx_param_depth: // Depth
+    depth_param = val_f;
+2001926c:	edc0 7a01 	vstr	s15, [r0, #4]
+    break;
+20019270:	4770      	bx	lr
+  case k_user_revfx_param_shift_depth: // Mix
+    mix_param = val_f;
+20019272:	edc0 7a02 	vstr	s15, [r0, #8]
+    break;
+  default:
+    break;
+  }
+}
+20019276:	4770      	bx	lr
+20019278:	3a802008 	.word	0x3a802008
+
+2001927c <_hook_init>:
+
+extern "C" {
+void REVFX_INIT(uint32_t platform, uint32_t api) {
+2001927c:	460a      	mov	r2, r1
+  s_hollow.Init(platform, api);
+2001927e:	4601      	mov	r1, r0
+20019280:	4801      	ldr	r0, [pc, #4]	; (20019288 <_hook_init+0xc>)
+20019282:	f7ff bf09 	b.w	20019098 <_ZN6Hollow4InitEmm>
+20019286:	bf00      	nop
+20019288:	20019350 	.word	0x20019350
+
+2001928c <_hook_process>:
+}
+void REVFX_PROCESS(float *xn, uint32_t frames) { s_hollow.Process(xn, frames); }
+2001928c:	460a      	mov	r2, r1
+2001928e:	4601      	mov	r1, r0
+20019290:	4801      	ldr	r0, [pc, #4]	; (20019298 <_hook_process+0xc>)
+20019292:	f7ff bf1b 	b.w	200190cc <_ZN6Hollow7ProcessEPfm>
+20019296:	bf00      	nop
+20019298:	20019350 	.word	0x20019350
+
+2001929c <_hook_param>:
+void REVFX_PARAM(uint8_t index, int32_t value) {
+2001929c:	460a      	mov	r2, r1
+  s_hollow.OnParam(index, value);
+2001929e:	4601      	mov	r1, r0
+200192a0:	4801      	ldr	r0, [pc, #4]	; (200192a8 <_hook_param+0xc>)
+200192a2:	f7ff bfd3 	b.w	2001924c <_ZN6Hollow7OnParamEhl>
+200192a6:	bf00      	nop
+200192a8:	20019350 	.word	0x20019350
+
+200192ac <memset>:
+200192ac:	0783      	lsls	r3, r0, #30
+200192ae:	b530      	push	{r4, r5, lr}
+200192b0:	d048      	beq.n	20019344 <memset+0x98>
+200192b2:	1e54      	subs	r4, r2, #1
+200192b4:	2a00      	cmp	r2, #0
+200192b6:	d03f      	beq.n	20019338 <memset+0x8c>
+200192b8:	b2ca      	uxtb	r2, r1
+200192ba:	4603      	mov	r3, r0
+200192bc:	e001      	b.n	200192c2 <memset+0x16>
+200192be:	3c01      	subs	r4, #1
+200192c0:	d33a      	bcc.n	20019338 <memset+0x8c>
+200192c2:	f803 2b01 	strb.w	r2, [r3], #1
+200192c6:	079d      	lsls	r5, r3, #30
+200192c8:	d1f9      	bne.n	200192be <memset+0x12>
+200192ca:	2c03      	cmp	r4, #3
+200192cc:	d92d      	bls.n	2001932a <memset+0x7e>
+200192ce:	b2cd      	uxtb	r5, r1
+200192d0:	ea45 2505 	orr.w	r5, r5, r5, lsl #8
+200192d4:	2c0f      	cmp	r4, #15
+200192d6:	ea45 4505 	orr.w	r5, r5, r5, lsl #16
+200192da:	d936      	bls.n	2001934a <memset+0x9e>
+200192dc:	f1a4 0210 	sub.w	r2, r4, #16
+200192e0:	f022 0c0f 	bic.w	ip, r2, #15
+200192e4:	f103 0e20 	add.w	lr, r3, #32
+200192e8:	44e6      	add	lr, ip
+200192ea:	ea4f 1c12 	mov.w	ip, r2, lsr #4
+200192ee:	f103 0210 	add.w	r2, r3, #16
+200192f2:	e942 5504 	strd	r5, r5, [r2, #-16]
+200192f6:	e942 5502 	strd	r5, r5, [r2, #-8]
+200192fa:	3210      	adds	r2, #16
+200192fc:	4572      	cmp	r2, lr
+200192fe:	d1f8      	bne.n	200192f2 <memset+0x46>
+20019300:	f10c 0201 	add.w	r2, ip, #1
+20019304:	f014 0f0c 	tst.w	r4, #12
+20019308:	eb03 1202 	add.w	r2, r3, r2, lsl #4
+2001930c:	f004 0c0f 	and.w	ip, r4, #15
+20019310:	d013      	beq.n	2001933a <memset+0x8e>
+20019312:	f1ac 0304 	sub.w	r3, ip, #4
+20019316:	f023 0303 	bic.w	r3, r3, #3
+2001931a:	3304      	adds	r3, #4
+2001931c:	4413      	add	r3, r2
+2001931e:	f842 5b04 	str.w	r5, [r2], #4
+20019322:	4293      	cmp	r3, r2
+20019324:	d1fb      	bne.n	2001931e <memset+0x72>
+20019326:	f00c 0403 	and.w	r4, ip, #3
+2001932a:	b12c      	cbz	r4, 20019338 <memset+0x8c>
+2001932c:	b2ca      	uxtb	r2, r1
+2001932e:	441c      	add	r4, r3
+20019330:	f803 2b01 	strb.w	r2, [r3], #1
+20019334:	429c      	cmp	r4, r3
+20019336:	d1fb      	bne.n	20019330 <memset+0x84>
+20019338:	bd30      	pop	{r4, r5, pc}
+2001933a:	4664      	mov	r4, ip
+2001933c:	4613      	mov	r3, r2
+2001933e:	2c00      	cmp	r4, #0
+20019340:	d1f4      	bne.n	2001932c <memset+0x80>
+20019342:	e7f9      	b.n	20019338 <memset+0x8c>
+20019344:	4603      	mov	r3, r0
+20019346:	4614      	mov	r4, r2
+20019348:	e7bf      	b.n	200192ca <memset+0x1e>
+2001934a:	461a      	mov	r2, r3
+2001934c:	46a4      	mov	ip, r4
+2001934e:	e7e0      	b.n	20019312 <memset+0x66>

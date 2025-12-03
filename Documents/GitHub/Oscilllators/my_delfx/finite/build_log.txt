@@ -1,0 +1,213 @@
+Compiling _unit.c
+/opt/homebrew/bin/arm-none-eabi-gcc -c -mcpu=cortex-m4     -Wa,-alms=/Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/lst/_unit.lst  -I. -I/Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/inc -I/Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/inc/api -I/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc -I/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/dsp -I/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/utils -I/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/tpl/_unit.c -o /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o
+In file included from /Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/utils/cortexm4.h:48,
+                 from /Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/utils/fixed_math.h:51,
+                 from /Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/fx_api.h:50,
+                 from /Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/userdelfx.h:50,
+                 from /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/tpl/_unit.c:42:
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:314:4: error: #error "Define according the used Cortex core ARM_MATH_CM7, ARM_MATH_CM4, ARM_MATH_CM3, ARM_MATH_CM0PLUS or ARM_MATH_CM0"
+  314 |   #error "Define according the used Cortex core ARM_MATH_CM7, ARM_MATH_CM4, ARM_MATH_CM3, ARM_MATH_CM0PLUS or ARM_MATH_CM0"
+      |    ^~~~~
+In file included from /Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/utils/cortexm4.h:48,
+                 from /Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/utils/fixed_math.h:51,
+                 from /Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/fx_api.h:50,
+                 from /Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/userdelfx.h:50,
+                 from /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/tpl/_unit.c:42:
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:484:10: error: unknown type name '__INLINE'
+  484 |   static __INLINE q31_t clip_q63_to_q31(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:484:25: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'clip_q63_to_q31'
+  484 |   static __INLINE q31_t clip_q63_to_q31(
+      |                         ^~~~~~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:494:10: error: unknown type name '__INLINE'
+  494 |   static __INLINE q15_t clip_q63_to_q15(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:494:25: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'clip_q63_to_q15'
+  494 |   static __INLINE q15_t clip_q63_to_q15(
+      |                         ^~~~~~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:504:10: error: unknown type name '__INLINE'
+  504 |   static __INLINE q7_t clip_q31_to_q7(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:504:24: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'clip_q31_to_q7'
+  504 |   static __INLINE q7_t clip_q31_to_q7(
+      |                        ^~~~~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:514:10: error: unknown type name '__INLINE'
+  514 |   static __INLINE q15_t clip_q31_to_q15(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:514:25: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'clip_q31_to_q15'
+  514 |   static __INLINE q15_t clip_q31_to_q15(
+      |                         ^~~~~~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:525:10: error: unknown type name '__INLINE'
+  525 |   static __INLINE q63_t mult32x64(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:525:25: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'mult32x64'
+  525 |   static __INLINE q63_t mult32x64(
+      |                         ^~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:563:10: error: unknown type name '__INLINE'
+  563 |   static __INLINE uint32_t arm_recip_q31(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:563:28: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'arm_recip_q31'
+  563 |   static __INLINE uint32_t arm_recip_q31(
+      |                            ^~~~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:614:10: error: unknown type name '__INLINE'
+  614 |   static __INLINE uint32_t arm_recip_q15(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:614:28: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'arm_recip_q15'
+  614 |   static __INLINE uint32_t arm_recip_q15(
+      |                            ^~~~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:4795:10: error: unknown type name '__INLINE'
+ 4795 |   static __INLINE float32_t arm_pid_f32(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:4795:29: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'arm_pid_f32'
+ 4795 |   static __INLINE float32_t arm_pid_f32(
+      |                             ^~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:4829:10: error: unknown type name '__INLINE'
+ 4829 |   static __INLINE q31_t arm_pid_q31(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:4829:25: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'arm_pid_q31'
+ 4829 |   static __INLINE q31_t arm_pid_q31(
+      |                         ^~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:4876:10: error: unknown type name '__INLINE'
+ 4876 |   static __INLINE q15_t arm_pid_q15(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:4876:25: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'arm_pid_q15'
+ 4876 |   static __INLINE q15_t arm_pid_q15(
+      |                         ^~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:4987:18: error: expected ';' before 'void'
+ 4987 |   static __INLINE void arm_clarke_f32(
+      |                  ^~~~~
+      |                  ;
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5014:18: error: expected ';' before 'void'
+ 5014 |   static __INLINE void arm_clarke_q31(
+      |                  ^~~~~
+      |                  ;
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h: In function 'arm_clarke_q31':
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5032:15: warning: implicit declaration of function '__QADD' [-Wimplicit-function-declaration]
+ 5032 |     *pIbeta = __QADD(product1, product2);
+      |               ^~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h: At top level:
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5084:18: error: expected ';' before 'void'
+ 5084 |   static __INLINE void arm_inv_clarke_f32(
+      |                  ^~~~~
+      |                  ;
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5111:18: error: expected ';' before 'void'
+ 5111 |   static __INLINE void arm_inv_clarke_q31(
+      |                  ^~~~~
+      |                  ;
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h: In function 'arm_inv_clarke_q31':
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5129:12: warning: implicit declaration of function '__QSUB' [-Wimplicit-function-declaration]
+ 5129 |     *pIb = __QSUB(product2, product1);
+      |            ^~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h: At top level:
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5194:18: error: expected ';' before 'void'
+ 5194 |   static __INLINE void arm_park_f32(
+      |                  ^~~~~
+      |                  ;
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5225:18: error: expected ';' before 'void'
+ 5225 |   static __INLINE void arm_park_q31(
+      |                  ^~~~~
+      |                  ;
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5307:18: error: expected ';' before 'void'
+ 5307 |   static __INLINE void arm_inv_park_f32(
+      |                  ^~~~~
+      |                  ;
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5338:18: error: expected ';' before 'void'
+ 5338 |   static __INLINE void arm_inv_park_q31(
+      |                  ^~~~~
+      |                  ;
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5433:10: error: unknown type name '__INLINE'
+ 5433 |   static __INLINE float32_t arm_linear_interp_f32(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5433:29: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'arm_linear_interp_f32'
+ 5433 |   static __INLINE float32_t arm_linear_interp_f32(
+      |                             ^~~~~~~~~~~~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5490:10: error: unknown type name '__INLINE'
+ 5490 |   static __INLINE q31_t arm_linear_interp_q31(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5490:25: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'arm_linear_interp_q31'
+ 5490 |   static __INLINE q31_t arm_linear_interp_q31(
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5548:10: error: unknown type name '__INLINE'
+ 5548 |   static __INLINE q15_t arm_linear_interp_q15(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5548:25: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'arm_linear_interp_q15'
+ 5548 |   static __INLINE q15_t arm_linear_interp_q15(
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5605:10: error: unknown type name '__INLINE'
+ 5605 |   static __INLINE q7_t arm_linear_interp_q7(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5605:24: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'arm_linear_interp_q7'
+ 5605 |   static __INLINE q7_t arm_linear_interp_q7(
+      |                        ^~~~~~~~~~~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5745:10: error: unknown type name '__INLINE'
+ 5745 |   static __INLINE arm_status arm_sqrt_f32(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5745:30: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'arm_sqrt_f32'
+ 5745 |   static __INLINE arm_status arm_sqrt_f32(
+      |                              ^~~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5805:18: error: expected ';' before 'void'
+ 5805 |   static __INLINE void arm_circularWrite_f32(
+      |                  ^~~~~
+      |                  ;
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5850:18: error: expected ';' before 'void'
+ 5850 |   static __INLINE void arm_circularRead_f32(
+      |                  ^~~~~
+      |                  ;
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5905:18: error: expected ';' before 'void'
+ 5905 |   static __INLINE void arm_circularWrite_q15(
+      |                  ^~~~~
+      |                  ;
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:5949:18: error: expected ';' before 'void'
+ 5949 |   static __INLINE void arm_circularRead_q15(
+      |                  ^~~~~
+      |                  ;
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:6005:18: error: expected ';' before 'void'
+ 6005 |   static __INLINE void arm_circularWrite_q7(
+      |                  ^~~~~
+      |                  ;
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:6049:18: error: expected ';' before 'void'
+ 6049 |   static __INLINE void arm_circularRead_q7(
+      |                  ^~~~~
+      |                  ;
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:6752:10: error: unknown type name '__INLINE'
+ 6752 |   static __INLINE float32_t arm_bilinear_interp_f32(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:6752:29: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'arm_bilinear_interp_f32'
+ 6752 |   static __INLINE float32_t arm_bilinear_interp_f32(
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:6818:10: error: unknown type name '__INLINE'
+ 6818 |   static __INLINE q31_t arm_bilinear_interp_q31(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:6818:25: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'arm_bilinear_interp_q31'
+ 6818 |   static __INLINE q31_t arm_bilinear_interp_q31(
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:6892:10: error: unknown type name '__INLINE'
+ 6892 |   static __INLINE q15_t arm_bilinear_interp_q15(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:6892:25: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'arm_bilinear_interp_q15'
+ 6892 |   static __INLINE q15_t arm_bilinear_interp_q15(
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:6970:10: error: unknown type name '__INLINE'
+ 6970 |   static __INLINE q7_t arm_bilinear_interp_q7(
+      |          ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/../ext/CMSIS/CMSIS/Include/arm_math.h:6970:24: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'arm_bilinear_interp_q7'
+ 6970 |   static __INLINE q7_t arm_bilinear_interp_q7(
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+In file included from /Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/utils/fixed_math.h:51,
+                 from /Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/fx_api.h:50,
+                 from /Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/userdelfx.h:50,
+                 from /Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/tpl/_unit.c:42:
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/utils/fixed_math.h: In function 'q15max':
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/utils/cortexm4.h:143:17: warning: implicit declaration of function '__QSUB16' [-Wimplicit-function-declaration]
+  143 | #define qsub16  __QSUB16
+      |                 ^~~~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/utils/fixed_math.h:195:3: note: in expansion of macro 'qsub16'
+  195 |   qsub16(a,b);
+      |   ^~~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/utils/cortexm4.h:180:17: warning: implicit declaration of function '__SEL' [-Wimplicit-function-declaration]
+  180 | #define sel     __SEL
+      |                 ^~~~~
+/Users/paul/Documents/GitHub/Oscilllators/logue-sdk/platform/minilogue-xd/inc/utils/fixed_math.h:196:10: note: in expansion of macro 'sel'
+  196 |   return sel(a,b);
+      |          ^~~
+make: *** [/Users/paul/Documents/GitHub/Oscilllators/my_delfx/time/build/obj/_unit.o] Error 1

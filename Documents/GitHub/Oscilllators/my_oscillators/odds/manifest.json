@@ -1,0 +1,50 @@
+{
+    "header": {
+        "platform": "minilogue-xd",
+        "module": "osc",
+        "api": "1.1-0",
+        "dev_id": 0,
+        "prg_id": 0,
+        "version": "1.0-0",
+        "name": "Odds",
+        "num_param": 6,
+        "params": [
+            [
+                "Mode",
+                0,
+                3,
+                ""
+            ],
+            [
+                "Probability",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Randomize",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Cutoff",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Resonance",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Release",
+                0,
+                100,
+                "%"
+            ]
+        ]
+    }
+}

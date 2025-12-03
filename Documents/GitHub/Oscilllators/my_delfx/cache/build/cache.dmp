@@ -1,0 +1,140 @@
+
+/Users/paul/Documents/GitHub/Oscilllators/my_delfx/cache/build/cache.elf:     file format elf32-littlearm
+/Users/paul/Documents/GitHub/Oscilllators/my_delfx/cache/build/cache.elf
+architecture: armv7e-m, flags 0x00000112:
+EXEC_P, HAS_SYMS, D_PAGED
+start address 0x20019041
+
+Program Header:
+0x70000001 off    0x00009ccc vaddr 0x20019ccc paddr 0x20019ccc align 2**2
+         filesz 0x00000008 memsz 0x00000008 flags r--
+    LOAD off    0x00000000 vaddr 0x20010000 paddr 0x20010000 align 2**16
+         filesz 0x00009cd4 memsz 0x00009cd4 flags rwx
+    LOAD off    0x00000000 vaddr 0xc0420000 paddr 0xc0420000 align 2**16
+         filesz 0x00000000 memsz 0x0005dc00 flags rw-
+private flags = 0x5000200: [Version5 EABI] [soft-float ABI]
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .hooks        00000040  20019000  20019000  00009000  2**4
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .init_array   00000000  20019040  20019cd4  00009cd4  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .text         00000c54  20019040  20019040  00009040  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  3 .rodata       00000000  20019c94  20019cd4  00009cd4  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  4 .data         00000008  20019c98  20019c98  00009c98  2**3
+                  CONTENTS, ALLOC, LOAD, DATA
+  5 .bss          0000002c  20019ca0  20019ca0  00009ca0  2**2
+                  ALLOC
+  6 .ARM.extab    00000000  20019ccc  20019ccc  00009ccc  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .ARM.exidx    00000008  20019ccc  20019ccc  00009ccc  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .eh_frame_hdr 00000000  20019cd4  20019cd4  00009cd4  2**2
+                  CONTENTS
+  9 .eh_frame     00000000  20019cd4  20019cd4  00009cd4  2**2
+                  CONTENTS
+ 10 .sdram        0005dc00  c0420000  c0420000  00010000  2**2
+                  ALLOC
+ 11 .comment      00000049  00000000  00000000  00009cd4  2**0
+                  CONTENTS, READONLY
+ 12 .ARM.attributes 0000002e  00000000  00000000  00009d1d  2**0
+                  CONTENTS, READONLY
+ 13 .debug_frame  00000194  00000000  00000000  00009d4c  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+SYMBOL TABLE:
+20019000 l    d  .hooks	00000000 .hooks
+20019040 l    d  .init_array	00000000 .init_array
+20019040 l    d  .text	00000000 .text
+20019c94 l    d  .rodata	00000000 .rodata
+20019c98 l    d  .data	00000000 .data
+20019ca0 l    d  .bss	00000000 .bss
+20019ccc l    d  .ARM.extab	00000000 .ARM.extab
+20019ccc l    d  .ARM.exidx	00000000 .ARM.exidx
+20019cd4 l    d  .eh_frame_hdr	00000000 .eh_frame_hdr
+20019cd4 l    d  .eh_frame	00000000 .eh_frame
+c0420000 l    d  .sdram	00000000 .sdram
+00000000 l    d  .comment	00000000 .comment
+00000000 l    d  .ARM.attributes	00000000 .ARM.attributes
+00000000 l    d  .debug_frame	00000000 .debug_frame
+00000000 l    df *ABS*	00000000 _unit.c
+20019000 l     O .hooks	00000040 s_hook_table
+00000000 l    df *ABS*	00000000 cache.cpp
+c0420000 l     O .sdram	0005dc00 _ZL11s_delay_ram
+20019ca0 l       .bss	0000002c _ZL7s_cache
+20019c98 l     O .data	00000004 _ZL11s_rand_seed
+20019110 l     F .text	00000040 _ZL8random_fv
+00000000 l    df *ABS*	00000000 _arm_mulsf3.o
+00000000 l    df *ABS*	00000000 _arm_addsubsf3.o
+00000000 l    df *ABS*	00000000 _arm_muldivsf3.o
+00000000 l    df *ABS*	00000000 _arm_cmpsf2.o
+00000000 l    df *ABS*	00000000 _arm_fixsfsi.o
+20019a24 g     F .text	00000136 .hidden __divsf3
+20019cd4 g       .eh_frame_hdr	00000000 _eh_frame_hdr_start
+20019c94 g       .text	00000000 _text_end
+20019cd4 g       .ARM.exidx	00000000 __exidx_end
+20019c48 g     F .text	0000004c .hidden __fixsfsi
+20019514 g     F .text	00000024 _hook_param
+200190ec  w    F .text	0000000c _hook_resume
+200196ac g     F .text	00000160 .hidden __aeabi_fadd
+200196a8 g     F .text	00000164 .hidden __subsf3
+20019c34 g     F .text	00000012 .hidden __aeabi_fcmpgt
+20019c94 g       .rodata	00000000 _rodata_end
+20019040 g       .hooks	00000000 _hooks_end
+20019814 g     F .text	0000001c .hidden __aeabi_i2f
+20019cd4 g       .eh_frame	00000000 _eh_frame_start
+20019b64 g     F .text	00000066 .hidden __lesf2
+20019ca0 g       .bss	00000000 _bss_start
+200194f4 g     F .text	00000020 _hook_process
+20019040 g       .text	00000000 _text_start
+c0420000 g       .sdram	00000000 _usr_sdram_start
+200194d4 g     F .text	00000020 _hook_init
+20019b6c g     F .text	0000005e .hidden __nesf2
+20019ccc g       .ARM.exidx	00000000 __exidx_start
+20019ccc g       .bss	00000000 _bss_end
+200196a8 g     F .text	00000164 .hidden __aeabi_fsub
+20019c20 g     F .text	00000012 .hidden __aeabi_fcmpge
+20019cd4 g       .eh_frame_hdr	00000000 _eh_frame_hdr_end
+20019840 g     F .text	0000007c .hidden __floatdisf
+20019b5c g     F .text	0000006e .hidden __gtsf2
+20019c0c g     F .text	00000012 .hidden __aeabi_fcmple
+20019c98 g       .data	00000000 _data_start
+20019814 g     F .text	0000001c .hidden __floatsisf
+c047dc00 g       .sdram	00000000 _usr_sdram_end
+20019c48 g     F .text	0000004c .hidden __aeabi_f2iz
+20019b6c g     F .text	0000005e .hidden __eqsf2
+20019a24 g     F .text	00000136 .hidden __aeabi_fdiv
+20019830 g     F .text	0000008c .hidden __floatundisf
+20019ca0 g       .data	00000000 _data_end
+20019040 g     F .text	00000078 _entry
+2001980c g     F .text	00000024 .hidden __aeabi_ui2f
+20019b6c g     F .text	0000005e .hidden __cmpsf2
+20019000 g       .hooks	00000000 _hooks_start
+20019840 g     F .text	0000007c .hidden __aeabi_l2f
+20019b64 g     F .text	00000066 .hidden __ltsf2
+20019040 g       .init_array	00000000 __init_array_end
+20019cd4 g       .eh_frame	00000000 _eh_frame_end
+20019830 g     F .text	0000008c .hidden __aeabi_ul2f
+20019bd4 g     F .text	00000010 .hidden __aeabi_cfcmple
+200198bc g     F .text	00000168 .hidden __mulsf3
+20019b5c g     F .text	0000006e .hidden __gesf2
+200196a0 g     F .text	0000016c .hidden __aeabi_frsub
+20019be4 g     F .text	00000012 .hidden __aeabi_fcmpeq
+200198bc g     F .text	00000168 .hidden __aeabi_fmul
+20019bcc g     F .text	00000018 .hidden __aeabi_cfrcmple
+20019bf8 g     F .text	00000012 .hidden __aeabi_fcmplt
+20019c94 g       .rodata	00000000 _rodata_start
+2001980c g     F .text	00000024 .hidden __floatunsisf
+20019bd4 g     F .text	00000010 .hidden __aeabi_cfcmpeq
+20019ccc g       .ARM.extab	00000000 __extab_start
+200190e0  w    F .text	0000000c _hook_suspend
+20019150 g     F .text	00000098 _ZN5Cache4InitEmm
+20019040 g       .init_array	00000000 __init_array_start
+20019ccc g       .ARM.extab	00000000 __extab_end
+200191e8 g     F .text	00000290 _ZN5Cache7ProcessEPfm
+20019478 g     F .text	0000005c _ZN5Cache7OnParamEhl
+200196ac g     F .text	00000160 .hidden __addsf3
+
+

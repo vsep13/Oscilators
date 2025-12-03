@@ -1,0 +1,32 @@
+{
+    "header": {
+        "platform": "minilogue-xd",
+        "module": "osc",
+        "api": "1.1-0",
+        "dev_id": 0,
+        "prg_id": 0,
+        "version": "1.0-0",
+        "name": "Model D",
+        "num_param": 3,
+        "params": [
+            [
+                "Waveform",
+                0,
+                3,
+                ""
+            ],
+            [
+                "Sub/Noise",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Drift",
+                0,
+                100,
+                "%"
+            ]
+        ]
+    }
+}

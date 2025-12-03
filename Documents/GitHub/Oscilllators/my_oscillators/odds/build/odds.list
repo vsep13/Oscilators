@@ -1,0 +1,2017 @@
+
+/Users/paul/Documents/GitHub/Oscilllators/my_oscillators/odds/build/odds.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+20000040 <_text_start>:
+void _hook_cycle(const user_osc_param_t * const params, int32_t *yn, const uint32_t frames)
+{
+  (void)params;
+  (void)yn;
+  (void)frames;
+}
+20000040:	4770      	bx	lr
+
+__attribute__((weak))
+void _hook_on(const user_osc_param_t * const params)
+{
+  (void)params;
+}
+20000042:	4770      	bx	lr
+
+20000044 <_hook_value>:
+
+__attribute__((weak))
+void _hook_value(uint16_t value)
+{
+  (void)value;
+}
+20000044:	4770      	bx	lr
+__attribute__((weak))
+void _hook_param(uint16_t index, uint16_t value)
+{
+  (void)index;
+  (void)value;
+}
+20000046:	4770      	bx	lr
+
+20000048 <_hook_mute>:
+20000048:	4770      	bx	lr
+2000004a:	4770      	bx	lr
+}
+2000004c:	4770      	bx	lr
+
+2000004e <_entry>:
+{
+2000004e:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+    *(bss_p++) = 0;
+20000052:	4a0e      	ldr	r2, [pc, #56]	; (2000008c <_entry+0x3e>)
+  const size_t count = __init_array_end - __init_array_start;
+20000054:	4d0e      	ldr	r5, [pc, #56]	; (20000090 <_entry+0x42>)
+20000056:	4c0f      	ldr	r4, [pc, #60]	; (20000094 <_entry+0x46>)
+{
+20000058:	4606      	mov	r6, r0
+    *(bss_p++) = 0;
+2000005a:	480f      	ldr	r0, [pc, #60]	; (20000098 <_entry+0x4a>)
+{
+2000005c:	460f      	mov	r7, r1
+    *(bss_p++) = 0;
+2000005e:	1a12      	subs	r2, r2, r0
+20000060:	2100      	movs	r1, #0
+20000062:	f001 f9bb 	bl	200013dc <memset>
+  const size_t count = __init_array_end - __init_array_start;
+20000066:	1b64      	subs	r4, r4, r5
+20000068:	10a4      	asrs	r4, r4, #2
+  for (size_t i = 0; i<count; ++i) {
+2000006a:	f04f 0800 	mov.w	r8, #0
+2000006e:	45a0      	cmp	r8, r4
+20000070:	d105      	bne.n	2000007e <_entry+0x30>
+  _hook_init(platform, api);
+20000072:	4639      	mov	r1, r7
+20000074:	4630      	mov	r0, r6
+20000076:	f000 fbb8 	bl	200007ea <_hook_init>
+}
+2000007a:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+    __init_fptr init_p = (__init_fptr)__init_array_start[i];
+2000007e:	f855 3b04 	ldr.w	r3, [r5], #4
+    if (init_p != NULL)
+20000082:	b103      	cbz	r3, 20000086 <_entry+0x38>
+      init_p();
+20000084:	4798      	blx	r3
+  for (size_t i = 0; i<count; ++i) {
+20000086:	f108 0801 	add.w	r8, r8, #1
+2000008a:	e7f0      	b.n	2000006e <_entry+0x20>
+2000008c:	2000191c 	.word	0x2000191c
+20000090:	20000040 	.word	0x20000040
+20000094:	20000040 	.word	0x20000040
+20000098:	200018d8 	.word	0x200018d8
+
+2000009c <_ZL8random_fv>:
+#include "utils/float_math.h"
+
+static Odds s_odds;
+
+// Helper: Random float 0..1
+static inline float random_f() {
+2000009c:	b508      	push	{r3, lr}
+   * @return     Value in [-1.0, 1.0].
+   */
+  float _osc_white(void);
+
+  __fast_inline float osc_white(void) {
+    return _osc_white();
+2000009e:	f001 f9ef 	bl	20001480 <___osc_white_veneer>
+  return (float)osc_white() * 0.5f +
+         0.5f; // osc_white is -1..1? No, usually returns int16 or similar?
+200000a2:	eef6 7a00 	vmov.f32	s15, #96	; 0x3f000000  0.5
+  // Actually osc_white() returns float in -1..1 range in some implementations,
+  // but in minilogue-xd SDK `osc_api.h`: `float osc_white(void)` returns -1.0
+  // to 1.0. Wait, let's check `osc_api.h` if possible. Assuming `osc_white()`
+  // returns float -1..1.
+  return (osc_white() + 1.0f) * 0.5f;
+}
+200000a6:	eee0 7a27 	vfma.f32	s15, s0, s15
+200000aa:	eeb0 0a67 	vmov.f32	s0, s15
+200000ae:	bd08      	pop	{r3, pc}
+
+200000b0 <_ZN4Odds5CycleEPK14user_osc_paramPlm>:
+
+void Odds::Cycle(const user_osc_param_t *const params, int32_t *yn,
+                 const uint32_t frames) {
+200000b0:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+200000b2:	4604      	mov	r4, r0
+200000b4:	4608      	mov	r0, r1
+  // previous note ring out? For "Probability", usually it decides if the *new*
+  // note attacks. If it doesn't trigger, it's like a rest. But here we are in a
+  // monophonic/polyphonic slot. If we don't trigger, we should probably just
+  // output 0 or fade out. Let's assume if !trigger_state, we output 0.
+
+  if (!trigger_state && env_val < 0.001f) {
+200000b6:	7c21      	ldrb	r1, [r4, #16]
+                 const uint32_t frames) {
+200000b8:	4617      	mov	r7, r2
+200000ba:	ed2d 8b08 	vpush	{d8-d11}
+    // Silence
+    q31_t *__restrict y = (q31_t *)yn;
+    const q31_t *y_e = y + frames;
+200000be:	009a      	lsls	r2, r3, #2
+200000c0:	eb07 0683 	add.w	r6, r7, r3, lsl #2
+  if (!trigger_state && env_val < 0.001f) {
+200000c4:	b979      	cbnz	r1, 200000e6 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x36>
+200000c6:	ed94 7a03 	vldr	s14, [r4, #12]
+200000ca:	eddf 7ad8 	vldr	s15, [pc, #864]	; 2000042c <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x37c>
+200000ce:	eeb4 7ae7 	vcmpe.f32	s14, s15
+200000d2:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200000d6:	d506      	bpl.n	200000e6 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x36>
+    // Phase 2 usually same freq, but maybe detuned?
+    // Let's add slight detune for thickness
+    phase2 += w0 * 1.001f;
+    phase2 -= (uint32_t)phase2;
+  }
+}
+200000d8:	ecbd 8b08 	vpop	{d8-d11}
+      *(y++) = 0;
+200000dc:	4638      	mov	r0, r7
+}
+200000de:	e8bd 40f8 	ldmia.w	sp!, {r3, r4, r5, r6, r7, lr}
+      *(y++) = 0;
+200000e2:	f001 b97b 	b.w	200013dc <memset>
+  if (rnd_pitch_offset != 0.f) {
+200000e6:	edd4 7a05 	vldr	s15, [r4, #20]
+200000ea:	eef5 7a40 	vcmp.f32	s15, #0.0
+200000ee:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200000f2:	eeb7 aa00 	vmov.f32	s20, #112	; 0x3f800000  1.0
+200000f6:	f000 80b4 	beq.w	20000262 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x1b2>
+    int st = (int)rnd_pitch_offset;
+200000fa:	eebd 7ae7 	vcvt.s32.f32	s14, s15
+200000fe:	ee17 3a10 	vmov	r3, s14
+    if (st == 12)
+20000102:	2b0c      	cmp	r3, #12
+20000104:	f000 80b0 	beq.w	20000268 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x1b8>
+    else if (st == 7)
+20000108:	2b07      	cmp	r3, #7
+2000010a:	f000 80b0 	beq.w	2000026e <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x1be>
+    else if (st == -12)
+2000010e:	f113 0f0c 	cmn.w	r3, #12
+20000112:	f000 80af 	beq.w	20000274 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x1c4>
+    else if (st == -5)
+20000116:	1d5a      	adds	r2, r3, #5
+20000118:	f000 80af 	beq.w	2000027a <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x1ca>
+    else if (st == 5)
+2000011c:	2b05      	cmp	r3, #5
+2000011e:	f000 80af 	beq.w	20000280 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x1d0>
+      pitch_ratio = 1.0f + rnd_pitch_offset * 0.059f;
+20000122:	ed9f 7ac3 	vldr	s14, [pc, #780]	; 20000430 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x380>
+20000126:	eef0 6a4a 	vmov.f32	s13, s20
+2000012a:	eee7 6a87 	vfma.f32	s13, s15, s14
+  float w0 = osc_w0f_for_note((params->pitch) >> 8, params->pitch & 0xFF) *
+2000012e:	8883      	ldrh	r3, [r0, #4]
+    return midi_to_hz_lut_f[clipmaxu32(note,k_midi_to_hz_size-1)];
+20000130:	48c0      	ldr	r0, [pc, #768]	; (20000434 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x384>)
+    const float f = clipmaxf(linintf(mod * k_note_mod_fscale, f0, f1), k_note_max_hz);
+20000132:	ed9f 6ac1 	vldr	s12, [pc, #772]	; 20000438 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x388>
+    return f * k_samplerate_recipf;
+20000136:	eddf 8ac1 	vldr	s17, [pc, #772]	; 2000043c <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x38c>
+  float shape = shape_val + rnd_shape_offset;
+2000013a:	edd4 9a0f 	vldr	s19, [r4, #60]	; 0x3c
+  float shift_shape = shift_shape_val + rnd_shift_offset;
+2000013e:	edd4 aa10 	vldr	s21, [r4, #64]	; 0x40
+  float release_coeff = 1.0f - (1.0f / (48000.0f * release_time));
+20000142:	ed9f 8abf 	vldr	s16, [pc, #764]	; 20000440 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x390>
+  float w0 = osc_w0f_for_note((params->pitch) >> 8, params->pitch & 0xFF) *
+20000146:	0a1a      	lsrs	r2, r3, #8
+    const float f = clipmaxf(linintf(mod * k_note_mod_fscale, f0, f1), k_note_max_hz);
+20000148:	b2db      	uxtb	r3, r3
+2000014a:	ee07 3a10 	vmov	s14, r3
+    const float f1 = osc_notehzf(note+1);
+2000014e:	1c53      	adds	r3, r2, #1
+    return midi_to_hz_lut_f[clipmaxu32(note,k_midi_to_hz_size-1)];
+20000150:	b2db      	uxtb	r3, r3
+20000152:	2a97      	cmp	r2, #151	; 0x97
+20000154:	4615      	mov	r5, r2
+20000156:	bf28      	it	cs
+20000158:	2597      	movcs	r5, #151	; 0x97
+2000015a:	2b97      	cmp	r3, #151	; 0x97
+2000015c:	bf28      	it	cs
+2000015e:	2397      	movcs	r3, #151	; 0x97
+    const float f = clipmaxf(linintf(mod * k_note_mod_fscale, f0, f1), k_note_max_hz);
+20000160:	eeb8 7ac7 	vcvt.f32.s32	s14, s14
+    return midi_to_hz_lut_f[clipmaxu32(note,k_midi_to_hz_size-1)];
+20000164:	eb00 0383 	add.w	r3, r0, r3, lsl #2
+20000168:	eb00 0585 	add.w	r5, r0, r5, lsl #2
+    const float f = clipmaxf(linintf(mod * k_note_mod_fscale, f0, f1), k_note_max_hz);
+2000016c:	ee27 7a06 	vmul.f32	s14, s14, s12
+    return midi_to_hz_lut_f[clipmaxu32(note,k_midi_to_hz_size-1)];
+20000170:	edd5 7a00 	vldr	s15, [r5]
+
+/** Linear interpolation
+ */
+static inline __attribute__((optimize("Ofast"), always_inline))
+float linintf(const float fr, const float x0, const float x1) {
+  return x0 + fr * (x1 - x0);
+20000174:	ed93 6a00 	vldr	s12, [r3]
+  if (note_on && trigger_state) {
+20000178:	7a23      	ldrb	r3, [r4, #8]
+2000017a:	ee36 6a67 	vsub.f32	s12, s12, s15
+2000017e:	eee7 7a06 	vfma.f32	s15, s14, s12
+  float shift_shape = shift_shape_val + rnd_shift_offset;
+20000182:	ed94 7a07 	vldr	s14, [r4, #28]
+    return f * k_samplerate_recipf;
+20000186:	eef4 7ae8 	vcmpe.f32	s15, s17
+2000018a:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+2000018e:	bf98      	it	ls
+20000190:	eef0 8a67 	vmovls.f32	s17, s15
+20000194:	eddf 7aab 	vldr	s15, [pc, #684]	; 20000444 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x394>
+20000198:	ee68 8aa7 	vmul.f32	s17, s17, s15
+  float shape = shape_val + rnd_shape_offset;
+2000019c:	edd4 7a06 	vldr	s15, [r4, #24]
+200001a0:	ee79 9aa7 	vadd.f32	s19, s19, s15
+200001a4:	eddf 7aa8 	vldr	s15, [pc, #672]	; 20000448 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x398>
+200001a8:	eef4 9ae7 	vcmpe.f32	s19, s15
+200001ac:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200001b0:	bfb8      	it	lt
+200001b2:	eef0 9a67 	vmovlt.f32	s19, s15
+  float shift_shape = shift_shape_val + rnd_shift_offset;
+200001b6:	ee7a aa87 	vadd.f32	s21, s21, s14
+200001ba:	eef4 9aca 	vcmpe.f32	s19, s20
+200001be:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200001c2:	eef4 aae7 	vcmpe.f32	s21, s15
+200001c6:	bf88      	it	hi
+200001c8:	eef0 9a4a 	vmovhi.f32	s19, s20
+200001cc:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200001d0:	bfb8      	it	lt
+200001d2:	eef0 aa67 	vmovlt.f32	s21, s15
+             pitch_ratio;
+200001d6:	ee68 8aa6 	vmul.f32	s17, s17, s13
+  float release_time = 0.1f + release_val * 4.9f;
+200001da:	eddf 7a9c 	vldr	s15, [pc, #624]	; 2000044c <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x39c>
+200001de:	edd4 6a0e 	vldr	s13, [r4, #56]	; 0x38
+200001e2:	ed9f 7a9b 	vldr	s14, [pc, #620]	; 20000450 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x3a0>
+200001e6:	eea6 7aa7 	vfma.f32	s14, s13, s15
+200001ea:	eef4 aaca 	vcmpe.f32	s21, s20
+  float release_coeff = 1.0f - (1.0f / (48000.0f * release_time));
+200001ee:	ee27 7a08 	vmul.f32	s14, s14, s16
+200001f2:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200001f6:	eeca 7a07 	vdiv.f32	s15, s20, s14
+200001fa:	bf88      	it	hi
+200001fc:	eef0 aa4a 	vmovhi.f32	s21, s20
+20000200:	ee7a 7a67 	vsub.f32	s15, s20, s15
+  if (note_on && trigger_state) {
+20000204:	b10b      	cbz	r3, 2000020a <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x15a>
+20000206:	2900      	cmp	r1, #0
+20000208:	d13d      	bne.n	20000286 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x1d6>
+    env_val *= release_coeff;
+2000020a:	ed94 7a03 	vldr	s14, [r4, #12]
+2000020e:	ee67 7a87 	vmul.f32	s15, s15, s14
+  float cutoff_hz = 20.0f * powf(1000.0f, cutoff_val); // 20 * 1000 = 20k
+20000212:	edd4 0a0c 	vldr	s1, [r4, #48]	; 0x30
+20000216:	edc4 7a03 	vstr	s15, [r4, #12]
+2000021a:	ed9f 0a8e 	vldr	s0, [pc, #568]	; 20000454 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x3a4>
+    const float x0f = 2.f * p * k_wt_saw_size;
+2000021e:	ed9f ba8e 	vldr	s22, [pc, #568]	; 20000458 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x3a8>
+    const float y0 = linintf(x0f - x0p, wt_saw_lut_f[x0], wt_saw_lut_f[x1]);
+20000222:	4d8e      	ldr	r5, [pc, #568]	; (2000045c <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x3ac>)
+20000224:	f000 fb98 	bl	20000958 <powf>
+20000228:	eef3 7a04 	vmov.f32	s15, #52	; 0x41a00000  20.0
+2000022c:	ee20 0a27 	vmul.f32	s0, s0, s15
+  float lpf_alpha = 1.0f - expf(-2.0f * 3.14159f * cutoff_hz / 48000.0f);
+20000230:	eddf 7a8b 	vldr	s15, [pc, #556]	; 20000460 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x3b0>
+20000234:	ee20 0a27 	vmul.f32	s0, s0, s15
+20000238:	ee80 0a08 	vdiv.f32	s0, s0, s16
+2000023c:	f000 fb50 	bl	200008e0 <expf>
+20000240:	ee3a 9a40 	vsub.f32	s18, s20, s0
+  for (; y != y_e;) {
+20000244:	42b7      	cmp	r7, r6
+20000246:	f000 8222 	beq.w	2000068e <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x5de>
+    switch (mode) {
+2000024a:	6a63      	ldr	r3, [r4, #36]	; 0x24
+      float s1 = osc_sawf(phase1);
+2000024c:	ed94 8a00 	vldr	s16, [r4]
+    switch (mode) {
+20000250:	2b03      	cmp	r3, #3
+20000252:	f200 8219 	bhi.w	20000688 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x5d8>
+20000256:	e8df f013 	tbh	[pc, r3, lsl #1]
+2000025a:	0019      	.short	0x0019
+2000025c:	01740111 	.word	0x01740111
+20000260:	01d4      	.short	0x01d4
+  float pitch_ratio = 1.0f;
+20000262:	eef0 6a4a 	vmov.f32	s13, s20
+20000266:	e762      	b.n	2000012e <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x7e>
+      pitch_ratio = 2.0f;
+20000268:	eef0 6a00 	vmov.f32	s13, #0	; 0x40000000  2.0
+2000026c:	e75f      	b.n	2000012e <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x7e>
+      pitch_ratio = 1.4983f;
+2000026e:	eddf 6a7d 	vldr	s13, [pc, #500]	; 20000464 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x3b4>
+20000272:	e75c      	b.n	2000012e <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x7e>
+      pitch_ratio = 0.5f;
+20000274:	eef6 6a00 	vmov.f32	s13, #96	; 0x3f000000  0.5
+20000278:	e759      	b.n	2000012e <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x7e>
+      pitch_ratio = 0.7491f; // -5st (down 4th?) No, down 5th is -7.
+2000027a:	eddf 6a7b 	vldr	s13, [pc, #492]	; 20000468 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x3b8>
+2000027e:	e756      	b.n	2000012e <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x7e>
+      pitch_ratio = 1.3348f; // +5st (4th)
+20000280:	eddf 6a7a 	vldr	s13, [pc, #488]	; 2000046c <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x3bc>
+20000284:	e753      	b.n	2000012e <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x7e>
+    env_val = 1.0f;
+20000286:	eef7 7a00 	vmov.f32	s15, #112	; 0x3f800000  1.0
+2000028a:	e7c2      	b.n	20000212 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x162>
+    const float p = x - (uint32_t)x;
+2000028c:	eefc 7ac8 	vcvt.u32.f32	s15, s16
+20000290:	eef8 7a67 	vcvt.f32.u32	s15, s15
+20000294:	ee38 8a67 	vsub.f32	s16, s16, s15
+    const float x0f = 2.f * p * k_wt_saw_size;
+20000298:	ee28 8a0b 	vmul.f32	s16, s16, s22
+    const uint32_t x0p = (uint32_t)x0f;
+2000029c:	eefc 7ac8 	vcvt.u32.f32	s15, s16
+200002a0:	ee17 3a90 	vmov	r3, s15
+    if (x0p >= k_wt_saw_size) {
+200002a4:	2b7f      	cmp	r3, #127	; 0x7f
+      x0 = k_wt_saw_size - (x0p & k_wt_saw_mask);
+200002a6:	bf87      	ittee	hi
+200002a8:	f003 017f 	andhi.w	r1, r3, #127	; 0x7f
+200002ac:	43da      	mvnhi	r2, r3
+    uint32_t x0 = x0p, x1 = x0p+1;
+200002ae:	1c5a      	addls	r2, r3, #1
+200002b0:	4619      	movls	r1, r3
+    const float y0 = linintf(x0f - x0p, wt_saw_lut_f[x0], wt_saw_lut_f[x1]);
+200002b2:	eef8 7a67 	vcvt.f32.u32	s15, s15
+      x0 = k_wt_saw_size - (x0p & k_wt_saw_mask);
+200002b6:	bf84      	itt	hi
+200002b8:	f1c1 0180 	rsbhi	r1, r1, #128	; 0x80
+200002bc:	f002 027f 	andhi.w	r2, r2, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_saw_lut_f[x0], wt_saw_lut_f[x1]);
+200002c0:	eb05 0181 	add.w	r1, r5, r1, lsl #2
+200002c4:	eb05 0282 	add.w	r2, r5, r2, lsl #2
+200002c8:	ed91 7a00 	vldr	s14, [r1]
+200002cc:	ee38 8a67 	vsub.f32	s16, s16, s15
+200002d0:	edd2 7a00 	vldr	s15, [r2]
+200002d4:	ee77 7ac7 	vsub.f32	s15, s15, s14
+    float sign = 1.f;
+200002d8:	bf98      	it	ls
+200002da:	eef7 5a00 	vmovls.f32	s11, #112	; 0x3f800000  1.0
+200002de:	eea8 7a27 	vfma.f32	s14, s16, s15
+      sign = -1.f;
+200002e2:	bf88      	it	hi
+200002e4:	eeff 5a00 	vmovhi.f32	s11, #240	; 0xbf800000 -1.0
+      float width = 0.5f + shift_shape * 0.4f;
+200002e8:	eddf 7a61 	vldr	s15, [pc, #388]	; 20000470 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x3c0>
+    return sign*y0;
+200002ec:	ee67 5a25 	vmul.f32	s11, s14, s11
+200002f0:	eeb6 7a00 	vmov.f32	s14, #96	; 0x3f000000  0.5
+200002f4:	eeaa 7aa7 	vfma.f32	s14, s21, s15
+200002f8:	eeb0 5a47 	vmov.f32	s10, s14
+      float s2 = osc_sawf(phase2) - osc_sawf(phase2 + width);
+200002fc:	ed94 7a01 	vldr	s14, [r4, #4]
+    const float p = x - (uint32_t)x;
+20000300:	eefc 6ac7 	vcvt.u32.f32	s13, s14
+20000304:	eef8 6a66 	vcvt.f32.u32	s13, s13
+20000308:	ee77 6a66 	vsub.f32	s13, s14, s13
+2000030c:	ee37 7a05 	vadd.f32	s14, s14, s10
+    const float x0f = 2.f * p * k_wt_saw_size;
+20000310:	ee66 6a8b 	vmul.f32	s13, s13, s22
+    const uint32_t x0p = (uint32_t)x0f;
+20000314:	eefc 7ae6 	vcvt.u32.f32	s15, s13
+20000318:	ee17 3a90 	vmov	r3, s15
+    if (x0p >= k_wt_saw_size) {
+2000031c:	2b7f      	cmp	r3, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_saw_lut_f[x0], wt_saw_lut_f[x1]);
+2000031e:	ee06 3a10 	vmov	s12, r3
+      x0 = k_wt_saw_size - (x0p & k_wt_saw_mask);
+20000322:	bf87      	ittee	hi
+20000324:	f003 017f 	andhi.w	r1, r3, #127	; 0x7f
+20000328:	43da      	mvnhi	r2, r3
+    uint32_t x0 = x0p, x1 = x0p+1;
+2000032a:	1c5a      	addls	r2, r3, #1
+2000032c:	4619      	movls	r1, r3
+    const float y0 = linintf(x0f - x0p, wt_saw_lut_f[x0], wt_saw_lut_f[x1]);
+2000032e:	eeb8 6a46 	vcvt.f32.u32	s12, s12
+      x0 = k_wt_saw_size - (x0p & k_wt_saw_mask);
+20000332:	bf84      	itt	hi
+20000334:	f1c1 0180 	rsbhi	r1, r1, #128	; 0x80
+20000338:	f002 027f 	andhi.w	r2, r2, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_saw_lut_f[x0], wt_saw_lut_f[x1]);
+2000033c:	eb05 0181 	add.w	r1, r5, r1, lsl #2
+20000340:	eb05 0282 	add.w	r2, r5, r2, lsl #2
+20000344:	edd1 7a00 	vldr	s15, [r1]
+20000348:	ee76 6ac6 	vsub.f32	s13, s13, s12
+2000034c:	ed92 6a00 	vldr	s12, [r2]
+20000350:	ee36 6a67 	vsub.f32	s12, s12, s15
+    float sign = 1.f;
+20000354:	bf98      	it	ls
+20000356:	eef7 4a00 	vmovls.f32	s9, #112	; 0x3f800000  1.0
+2000035a:	eee6 7a86 	vfma.f32	s15, s13, s12
+    const float p = x - (uint32_t)x;
+2000035e:	eefc 6ac7 	vcvt.u32.f32	s13, s14
+      sign = -1.f;
+20000362:	bf88      	it	hi
+20000364:	eeff 4a00 	vmovhi.f32	s9, #240	; 0xbf800000 -1.0
+    const float p = x - (uint32_t)x;
+20000368:	eef8 6a66 	vcvt.f32.u32	s13, s13
+    return sign*y0;
+2000036c:	ee67 7aa4 	vmul.f32	s15, s15, s9
+    const float p = x - (uint32_t)x;
+20000370:	ee37 7a66 	vsub.f32	s14, s14, s13
+    const float x0f = 2.f * p * k_wt_saw_size;
+20000374:	ee27 7a0b 	vmul.f32	s14, s14, s22
+    const uint32_t x0p = (uint32_t)x0f;
+20000378:	eefc 6ac7 	vcvt.u32.f32	s13, s14
+2000037c:	ee16 3a90 	vmov	r3, s13
+    if (x0p >= k_wt_saw_size) {
+20000380:	2b7f      	cmp	r3, #127	; 0x7f
+      x0 = k_wt_saw_size - (x0p & k_wt_saw_mask);
+20000382:	bf84      	itt	hi
+20000384:	f003 017f 	andhi.w	r1, r3, #127	; 0x7f
+20000388:	43da      	mvnhi	r2, r3
+    const float y0 = linintf(x0f - x0p, wt_saw_lut_f[x0], wt_saw_lut_f[x1]);
+2000038a:	eef8 6a66 	vcvt.f32.u32	s13, s13
+    uint32_t x0 = x0p, x1 = x0p+1;
+2000038e:	bf99      	ittee	ls
+20000390:	1c5a      	addls	r2, r3, #1
+20000392:	4619      	movls	r1, r3
+      x0 = k_wt_saw_size - (x0p & k_wt_saw_mask);
+20000394:	f1c1 0180 	rsbhi	r1, r1, #128	; 0x80
+20000398:	f002 027f 	andhi.w	r2, r2, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_saw_lut_f[x0], wt_saw_lut_f[x1]);
+2000039c:	eb05 0181 	add.w	r1, r5, r1, lsl #2
+200003a0:	eb05 0282 	add.w	r2, r5, r2, lsl #2
+200003a4:	ee37 7a66 	vsub.f32	s14, s14, s13
+200003a8:	ed91 6a00 	vldr	s12, [r1]
+200003ac:	edd2 6a00 	vldr	s13, [r2]
+200003b0:	ee76 6ac6 	vsub.f32	s13, s13, s12
+    float sign = 1.f;
+200003b4:	bf98      	it	ls
+200003b6:	eeb7 5a00 	vmovls.f32	s10, #112	; 0x3f800000  1.0
+200003ba:	eea7 6a26 	vfma.f32	s12, s14, s13
+      sign = -1.f;
+200003be:	bf88      	it	hi
+200003c0:	eebf 5a00 	vmovhi.f32	s10, #240	; 0xbf800000 -1.0
+200003c4:	eee6 7a45 	vfms.f32	s15, s12, s10
+      sig = s1 * (1.0f - shape) + s2 * shape;
+200003c8:	ee3a 7a69 	vsub.f32	s14, s20, s19
+200003cc:	ee69 7aa7 	vmul.f32	s15, s19, s15
+200003d0:	eee7 7a25 	vfma.f32	s15, s14, s11
+    lpf_state += (sig - lpf_state) * lpf_alpha;
+200003d4:	ed94 7a08 	vldr	s14, [r4, #32]
+200003d8:	ee77 7ac7 	vsub.f32	s15, s15, s14
+200003dc:	eea7 7a89 	vfma.f32	s14, s15, s18
+    sig *= env_val;
+200003e0:	edd4 7a03 	vldr	s15, [r4, #12]
+    lpf_state += (sig - lpf_state) * lpf_alpha;
+200003e4:	ed84 7a08 	vstr	s14, [r4, #32]
+    sig *= env_val;
+200003e8:	ee27 7a27 	vmul.f32	s14, s14, s15
+    phase1 += w0;
+200003ec:	edd4 7a00 	vldr	s15, [r4]
+    *(y++) = f32_to_q31(sig);
+200003f0:	eebe 7ae0 	vcvt.s32.f32	s14, s14, #31
+    phase1 += w0;
+200003f4:	ee78 7aa7 	vadd.f32	s15, s17, s15
+    *(y++) = f32_to_q31(sig);
+200003f8:	eca7 7a01 	vstmia	r7!, {s14}
+    phase1 -= (uint32_t)phase1;
+200003fc:	eebc 7ae7 	vcvt.u32.f32	s14, s15
+20000400:	eeb8 7a47 	vcvt.f32.u32	s14, s14
+20000404:	ee77 7ac7 	vsub.f32	s15, s15, s14
+    phase2 += w0 * 1.001f;
+20000408:	ed9f 7a1a 	vldr	s14, [pc, #104]	; 20000474 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x3c4>
+    phase1 -= (uint32_t)phase1;
+2000040c:	edc4 7a00 	vstr	s15, [r4]
+    phase2 += w0 * 1.001f;
+20000410:	edd4 7a01 	vldr	s15, [r4, #4]
+20000414:	eee8 7a87 	vfma.f32	s15, s17, s14
+    phase2 -= (uint32_t)phase2;
+20000418:	eebc 7ae7 	vcvt.u32.f32	s14, s15
+2000041c:	eeb8 7a47 	vcvt.f32.u32	s14, s14
+20000420:	ee77 7ac7 	vsub.f32	s15, s15, s14
+20000424:	edc4 7a01 	vstr	s15, [r4, #4]
+  for (; y != y_e;) {
+20000428:	e70c      	b.n	20000244 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x194>
+2000042a:	bf00      	nop
+2000042c:	3a83126f 	.word	0x3a83126f
+20000430:	3d71a9fc 	.word	0x3d71a9fc
+20000434:	0800f100 	.word	0x0800f100
+20000438:	3b808081 	.word	0x3b808081
+2000043c:	46b8ff49 	.word	0x46b8ff49
+20000440:	473b8000 	.word	0x473b8000
+20000444:	37aec33e 	.word	0x37aec33e
+20000448:	00000000 	.word	0x00000000
+2000044c:	409ccccd 	.word	0x409ccccd
+20000450:	3dcccccd 	.word	0x3dcccccd
+20000454:	447a0000 	.word	0x447a0000
+20000458:	43800000 	.word	0x43800000
+2000045c:	08011db8 	.word	0x08011db8
+20000460:	c0c90fd0 	.word	0xc0c90fd0
+20000464:	3fbfc84b 	.word	0x3fbfc84b
+20000468:	3f3fc505 	.word	0x3f3fc505
+2000046c:	3faadaba 	.word	0x3faadaba
+20000470:	3ecccccd 	.word	0x3ecccccd
+20000474:	3f8020c5 	.word	0x3f8020c5
+20000478:	40fccccd 	.word	0x40fccccd
+      float ratio = 1.0f + floorf(shift_shape * 7.9f);
+2000047c:	ed1f 0a02 	vldr	s0, [pc, #-8]	; 20000478 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x3c8>
+20000480:	ee2a 0a80 	vmul.f32	s0, s21, s0
+20000484:	f000 f9e6 	bl	20000854 <floorf>
+      float mod = osc_sinf(phase2 * ratio);
+20000488:	edd4 7a01 	vldr	s15, [r4, #4]
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+2000048c:	4a81      	ldr	r2, [pc, #516]	; (20000694 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x5e4>)
+      float ratio = 1.0f + floorf(shift_shape * 7.9f);
+2000048e:	ee30 0a0a 	vadd.f32	s0, s0, s20
+      float mod = osc_sinf(phase2 * ratio);
+20000492:	ee60 7a27 	vmul.f32	s15, s0, s15
+    const float p = x - (uint32_t)x;
+20000496:	eebc 0ae7 	vcvt.u32.f32	s0, s15
+2000049a:	eeb8 0a40 	vcvt.f32.u32	s0, s0
+2000049e:	ee77 7ac0 	vsub.f32	s15, s15, s0
+    const float x0f = 2.f * p * k_wt_sine_size;
+200004a2:	ee67 7a8b 	vmul.f32	s15, s15, s22
+    const uint32_t x0p = (uint32_t)x0f;
+200004a6:	eebc 7ae7 	vcvt.u32.f32	s14, s15
+200004aa:	ee17 1a10 	vmov	r1, s14
+    const uint32_t x0 = x0p & k_wt_sine_mask;
+200004ae:	f001 037f 	and.w	r3, r1, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+200004b2:	ee06 1a90 	vmov	s13, r1
+200004b6:	eb02 0083 	add.w	r0, r2, r3, lsl #2
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+200004ba:	3301      	adds	r3, #1
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+200004bc:	eef8 6a66 	vcvt.f32.u32	s13, s13
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+200004c0:	f003 037f 	and.w	r3, r3, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+200004c4:	eb02 0383 	add.w	r3, r2, r3, lsl #2
+200004c8:	ed90 7a00 	vldr	s14, [r0]
+200004cc:	ee77 7ae6 	vsub.f32	s15, s15, s13
+200004d0:	edd3 6a00 	vldr	s13, [r3]
+200004d4:	ee76 6ac7 	vsub.f32	s13, s13, s14
+    return (x0p < k_wt_sine_size)?y0:-y0;
+200004d8:	297f      	cmp	r1, #127	; 0x7f
+200004da:	eea7 7aa6 	vfma.f32	s14, s15, s13
+      float index = shape * 5.0f;
+200004de:	eef1 7a04 	vmov.f32	s15, #20	; 0x40a00000  5.0
+200004e2:	ee69 7aa7 	vmul.f32	s15, s19, s15
+200004e6:	bf88      	it	hi
+200004e8:	eeb1 7a47 	vneghi.f32	s14, s14
+      sig = osc_sinf(phase1 + mod * index);
+200004ec:	eea7 8a87 	vfma.f32	s16, s15, s14
+    const float p = x - (uint32_t)x;
+200004f0:	eefc 7ac8 	vcvt.u32.f32	s15, s16
+200004f4:	eef8 7a67 	vcvt.f32.u32	s15, s15
+200004f8:	ee38 8a67 	vsub.f32	s16, s16, s15
+    const float x0f = 2.f * p * k_wt_sine_size;
+200004fc:	ee28 8a0b 	vmul.f32	s16, s16, s22
+    const uint32_t x0p = (uint32_t)x0f;
+20000500:	eefc 7ac8 	vcvt.u32.f32	s15, s16
+20000504:	ee17 1a90 	vmov	r1, s15
+    const uint32_t x0 = x0p & k_wt_sine_mask;
+20000508:	f001 037f 	and.w	r3, r1, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+2000050c:	ee07 1a10 	vmov	s14, r1
+20000510:	eb02 0083 	add.w	r0, r2, r3, lsl #2
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+20000514:	3301      	adds	r3, #1
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+20000516:	eeb8 7a47 	vcvt.f32.u32	s14, s14
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+2000051a:	f003 037f 	and.w	r3, r3, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+2000051e:	eb02 0283 	add.w	r2, r2, r3, lsl #2
+20000522:	edd0 7a00 	vldr	s15, [r0]
+20000526:	ee38 8a47 	vsub.f32	s16, s16, s14
+2000052a:	ed92 7a00 	vldr	s14, [r2]
+2000052e:	ee37 7a67 	vsub.f32	s14, s14, s15
+    return (x0p < k_wt_sine_size)?y0:-y0;
+20000532:	297f      	cmp	r1, #127	; 0x7f
+20000534:	eee8 7a07 	vfma.f32	s15, s16, s14
+20000538:	f67f af4c 	bls.w	200003d4 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x324>
+2000053c:	eef1 7a67 	vneg.f32	s15, s15
+20000540:	e748      	b.n	200003d4 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x324>
+    const float p = x - (uint32_t)x;
+20000542:	eefc 7ac8 	vcvt.u32.f32	s15, s16
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+20000546:	4b53      	ldr	r3, [pc, #332]	; (20000694 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x5e4>)
+    const float p = x - (uint32_t)x;
+20000548:	eef8 7a67 	vcvt.f32.u32	s15, s15
+      float ratio = 0.5f + shift_shape * 3.5f;
+2000054c:	eeb6 7a00 	vmov.f32	s14, #96	; 0x3f000000  0.5
+20000550:	ee38 8a67 	vsub.f32	s16, s16, s15
+    const float x0f = 2.f * p * k_wt_sine_size;
+20000554:	ee28 8a0b 	vmul.f32	s16, s16, s22
+    const uint32_t x0p = (uint32_t)x0f;
+20000558:	eefc 7ac8 	vcvt.u32.f32	s15, s16
+2000055c:	ee17 2a90 	vmov	r2, s15
+    const uint32_t x0 = x0p & k_wt_sine_mask;
+20000560:	f002 017f 	and.w	r1, r2, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+20000564:	eb03 0081 	add.w	r0, r3, r1, lsl #2
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+20000568:	3101      	adds	r1, #1
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+2000056a:	eef8 7a67 	vcvt.f32.u32	s15, s15
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+2000056e:	f001 017f 	and.w	r1, r1, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+20000572:	eb03 0181 	add.w	r1, r3, r1, lsl #2
+20000576:	edd0 6a00 	vldr	s13, [r0]
+2000057a:	ee38 8a67 	vsub.f32	s16, s16, s15
+2000057e:	edd1 7a00 	vldr	s15, [r1]
+20000582:	ee77 7ae6 	vsub.f32	s15, s15, s13
+    return (x0p < k_wt_sine_size)?y0:-y0;
+20000586:	2a7f      	cmp	r2, #127	; 0x7f
+20000588:	eee8 6a27 	vfma.f32	s13, s16, s15
+2000058c:	eef0 7a0c 	vmov.f32	s15, #12	; 0x40600000  3.5
+20000590:	eeaa 7aa7 	vfma.f32	s14, s21, s15
+      float s2 = osc_sinf(phase2 * ratio); // Use phase2 for independent freq?
+20000594:	edd4 7a01 	vldr	s15, [r4, #4]
+20000598:	ee27 7a27 	vmul.f32	s14, s14, s15
+2000059c:	bf88      	it	hi
+2000059e:	eef1 6a66 	vneghi.f32	s13, s13
+    const float p = x - (uint32_t)x;
+200005a2:	eefc 7ac7 	vcvt.u32.f32	s15, s14
+200005a6:	eef8 7a67 	vcvt.f32.u32	s15, s15
+200005aa:	ee37 7a67 	vsub.f32	s14, s14, s15
+    const float x0f = 2.f * p * k_wt_sine_size;
+200005ae:	ee27 7a0b 	vmul.f32	s14, s14, s22
+    const uint32_t x0p = (uint32_t)x0f;
+200005b2:	eefc 7ac7 	vcvt.u32.f32	s15, s14
+200005b6:	ee17 1a90 	vmov	r1, s15
+    const uint32_t x0 = x0p & k_wt_sine_mask;
+200005ba:	f001 027f 	and.w	r2, r1, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+200005be:	ee06 1a10 	vmov	s12, r1
+200005c2:	eb03 0082 	add.w	r0, r3, r2, lsl #2
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+200005c6:	3201      	adds	r2, #1
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+200005c8:	eeb8 6a46 	vcvt.f32.u32	s12, s12
+    const uint32_t x1 = (x0 + 1) & k_wt_sine_mask;
+200005cc:	f002 027f 	and.w	r2, r2, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_sine_lut_f[x0], wt_sine_lut_f[x1]);
+200005d0:	eb03 0382 	add.w	r3, r3, r2, lsl #2
+200005d4:	ee37 7a46 	vsub.f32	s14, s14, s12
+200005d8:	edd0 7a00 	vldr	s15, [r0]
+200005dc:	ed93 6a00 	vldr	s12, [r3]
+200005e0:	ee36 6a67 	vsub.f32	s12, s12, s15
+    return (x0p < k_wt_sine_size)?y0:-y0;
+200005e4:	297f      	cmp	r1, #127	; 0x7f
+200005e6:	eee7 7a06 	vfma.f32	s15, s14, s12
+      sig = s1 * (1.0f - shape) + ring * shape;
+200005ea:	ee3a 7a69 	vsub.f32	s14, s20, s19
+200005ee:	bf88      	it	hi
+200005f0:	eef1 7a67 	vneghi.f32	s15, s15
+      float ring = s1 * s2;
+200005f4:	ee67 7aa6 	vmul.f32	s15, s15, s13
+      sig = s1 * (1.0f - shape) + ring * shape;
+200005f8:	ee67 7aa9 	vmul.f32	s15, s15, s19
+200005fc:	eee7 7a26 	vfma.f32	s15, s14, s13
+      break;
+20000600:	e6e8      	b.n	200003d4 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x324>
+    const float p = x - (uint32_t)x;
+20000602:	eefc 7ac8 	vcvt.u32.f32	s15, s16
+      float steps = powf(2.0f, bits);
+20000606:	eef3 0a00 	vmov.f32	s1, #48	; 0x41800000  16.0
+2000060a:	eef8 7a67 	vcvt.f32.u32	s15, s15
+2000060e:	eeb0 0a00 	vmov.f32	s0, #0	; 0x40000000  2.0
+20000612:	ee38 8a67 	vsub.f32	s16, s16, s15
+    const float x0f = 2.f * p * k_wt_saw_size;
+20000616:	ee28 8a0b 	vmul.f32	s16, s16, s22
+    const uint32_t x0p = (uint32_t)x0f;
+2000061a:	eefc 7ac8 	vcvt.u32.f32	s15, s16
+2000061e:	ee17 1a90 	vmov	r1, s15
+    if (x0p >= k_wt_saw_size) {
+20000622:	297f      	cmp	r1, #127	; 0x7f
+      x0 = k_wt_saw_size - (x0p & k_wt_saw_mask);
+20000624:	bf87      	ittee	hi
+20000626:	f001 027f 	andhi.w	r2, r1, #127	; 0x7f
+2000062a:	43cb      	mvnhi	r3, r1
+    uint32_t x0 = x0p, x1 = x0p+1;
+2000062c:	1c4b      	addls	r3, r1, #1
+2000062e:	460a      	movls	r2, r1
+      x0 = k_wt_saw_size - (x0p & k_wt_saw_mask);
+20000630:	bf84      	itt	hi
+20000632:	f1c2 0280 	rsbhi	r2, r2, #128	; 0x80
+20000636:	f003 037f 	andhi.w	r3, r3, #127	; 0x7f
+    const float y0 = linintf(x0f - x0p, wt_saw_lut_f[x0], wt_saw_lut_f[x1]);
+2000063a:	eef8 7a67 	vcvt.f32.u32	s15, s15
+2000063e:	eb05 0282 	add.w	r2, r5, r2, lsl #2
+20000642:	eb05 0383 	add.w	r3, r5, r3, lsl #2
+20000646:	ed92 7a00 	vldr	s14, [r2]
+2000064a:	ee38 8a67 	vsub.f32	s16, s16, s15
+2000064e:	edd3 7a00 	vldr	s15, [r3]
+20000652:	ee77 7ac7 	vsub.f32	s15, s15, s14
+    float sign = 1.f;
+20000656:	bf98      	it	ls
+20000658:	eef7 6a00 	vmovls.f32	s13, #112	; 0x3f800000  1.0
+2000065c:	eea8 7a27 	vfma.f32	s14, s16, s15
+20000660:	eef2 7a0c 	vmov.f32	s15, #44	; 0x41600000  14.0
+20000664:	eee9 0ae7 	vfms.f32	s1, s19, s15
+      sign = -1.f;
+20000668:	bf88      	it	hi
+2000066a:	eeff 6a00 	vmovhi.f32	s13, #240	; 0xbf800000 -1.0
+    return sign*y0;
+2000066e:	ee27 8a26 	vmul.f32	s16, s14, s13
+20000672:	f000 f971 	bl	20000958 <powf>
+20000676:	eef0 ba40 	vmov.f32	s23, s0
+      s = floorf(s * steps) / steps;
+2000067a:	ee20 0a08 	vmul.f32	s0, s0, s16
+2000067e:	f000 f8e9 	bl	20000854 <floorf>
+20000682:	eec0 7a2b 	vdiv.f32	s15, s0, s23
+      break;
+20000686:	e6a5      	b.n	200003d4 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x324>
+    switch (mode) {
+20000688:	eddf 7a03 	vldr	s15, [pc, #12]	; 20000698 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x5e8>
+2000068c:	e6a2      	b.n	200003d4 <_ZN4Odds5CycleEPK14user_osc_paramPlm+0x324>
+}
+2000068e:	ecbd 8b08 	vpop	{d8-d11}
+20000692:	bdf8      	pop	{r3, r4, r5, r6, r7, pc}
+20000694:	08012bdc 	.word	0x08012bdc
+20000698:	00000000 	.word	0x00000000
+
+2000069c <_ZN4Odds7OnParamEtt>:
+
+void Odds::OnParam(uint16_t index, uint16_t value) {
+2000069c:	ee07 2a90 	vmov	s15, r2
+  float val_f = (float)value * 0.01f; // 0-100 -> 0.0-1.0
+200006a0:	eddf 6a1b 	vldr	s13, [pc, #108]	; 20000710 <_ZN4Odds7OnParamEtt+0x74>
+200006a4:	eeb8 7a67 	vcvt.f32.u32	s14, s15
+200006a8:	ee27 7a26 	vmul.f32	s14, s14, s13
+
+  switch (index) {
+200006ac:	2907      	cmp	r1, #7
+200006ae:	d82e      	bhi.n	2000070e <_ZN4Odds7OnParamEtt+0x72>
+200006b0:	e8df f001 	tbb	[pc, r1]
+200006b4:	13100d04 	.word	0x13100d04
+200006b8:	251c1916 	.word	0x251c1916
+  case k_user_osc_param_id1:    // Mode
+    mode = (int)(val_f * 3.9f); // 0-3
+200006bc:	eddf 7a15 	vldr	s15, [pc, #84]	; 20000714 <_ZN4Odds7OnParamEtt+0x78>
+200006c0:	ee27 7a27 	vmul.f32	s14, s14, s15
+200006c4:	eebd 7ac7 	vcvt.s32.f32	s14, s14
+200006c8:	ed80 7a09 	vstr	s14, [r0, #36]	; 0x24
+    break;
+200006cc:	4770      	bx	lr
+  case k_user_osc_param_id2: // Probability
+    probability = val_f;
+200006ce:	ed80 7a0a 	vstr	s14, [r0, #40]	; 0x28
+    break;
+200006d2:	4770      	bx	lr
+  case k_user_osc_param_id3: // Randomize
+    random_amt = val_f;
+200006d4:	ed80 7a0b 	vstr	s14, [r0, #44]	; 0x2c
+    break;
+200006d8:	4770      	bx	lr
+  case k_user_osc_param_id4: // Cutoff
+    cutoff_val = val_f;
+200006da:	ed80 7a0c 	vstr	s14, [r0, #48]	; 0x30
+    break;
+200006de:	4770      	bx	lr
+  case k_user_osc_param_id5: // Resonance (Unused in simple LPF, maybe for SVF
+                             // later)
+    res_val = val_f;
+200006e0:	ed80 7a0d 	vstr	s14, [r0, #52]	; 0x34
+    break;
+200006e4:	4770      	bx	lr
+  case k_user_osc_param_id6: // Release
+    release_val = val_f;
+200006e6:	ed80 7a0e 	vstr	s14, [r0, #56]	; 0x38
+    break;
+200006ea:	4770      	bx	lr
+  case k_user_osc_param_shape:
+    shape_val = param_val_to_f32(value);
+200006ec:	eef8 7ae7 	vcvt.f32.s32	s15, s15
+200006f0:	ed9f 7a09 	vldr	s14, [pc, #36]	; 20000718 <_ZN4Odds7OnParamEtt+0x7c>
+200006f4:	ee67 7a87 	vmul.f32	s15, s15, s14
+200006f8:	edc0 7a0f 	vstr	s15, [r0, #60]	; 0x3c
+    break;
+200006fc:	4770      	bx	lr
+  case k_user_osc_param_shiftshape:
+    shift_shape_val = param_val_to_f32(value);
+200006fe:	eef8 7ae7 	vcvt.f32.s32	s15, s15
+20000702:	ed9f 7a05 	vldr	s14, [pc, #20]	; 20000718 <_ZN4Odds7OnParamEtt+0x7c>
+20000706:	ee67 7a87 	vmul.f32	s15, s15, s14
+2000070a:	edc0 7a10 	vstr	s15, [r0, #64]	; 0x40
+    break;
+  default:
+    break;
+  }
+}
+2000070e:	4770      	bx	lr
+20000710:	3c23d70a 	.word	0x3c23d70a
+20000714:	4079999a 	.word	0x4079999a
+20000718:	3a802008 	.word	0x3a802008
+
+2000071c <_ZN4Odds8OnNoteOnEPK14user_osc_param>:
+
+void Odds::OnNoteOn(const user_osc_param_t *const params) {
+2000071c:	b538      	push	{r3, r4, r5, lr}
+2000071e:	ed2d 8b02 	vpush	{d8}
+20000722:	4604      	mov	r4, r0
+  (void)params;
+
+  // 1. Probability Check
+  float chance = random_f(); // 0..1
+20000724:	f7ff fcba 	bl	2000009c <_ZL8random_fv>
+  if (chance > probability) {
+20000728:	edd4 7a0a 	vldr	s15, [r4, #40]	; 0x28
+2000072c:	eef4 7ac0 	vcmpe.f32	s15, s0
+20000730:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000734:	d504      	bpl.n	20000740 <_ZN4Odds8OnNoteOnEPK14user_osc_param+0x24>
+    trigger_state = false;
+20000736:	2300      	movs	r3, #0
+20000738:	7423      	strb	r3, [r4, #16]
+  rnd_shift_offset = (random_f() - 0.5f) * random_amt;
+
+  // Reset phases
+  phase1 = 0.f;
+  phase2 = 0.f;
+}
+2000073a:	ecbd 8b02 	vpop	{d8}
+2000073e:	bd38      	pop	{r3, r4, r5, pc}
+  if (random_amt > 0.0f) {
+20000740:	edd4 7a0b 	vldr	s15, [r4, #44]	; 0x2c
+20000744:	eef5 7ac0 	vcmpe.f32	s15, #0.0
+  trigger_state = true;
+20000748:	2301      	movs	r3, #1
+  env_val = 1.0f;
+2000074a:	eeb7 8a00 	vmov.f32	s16, #112	; 0x3f800000  1.0
+  rnd_pitch_offset = 0.f;
+2000074e:	2500      	movs	r5, #0
+  if (random_amt > 0.0f) {
+20000750:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+  trigger_state = true;
+20000754:	7423      	strb	r3, [r4, #16]
+  note_on = true;
+20000756:	7223      	strb	r3, [r4, #8]
+  env_val = 1.0f;
+20000758:	ed84 8a03 	vstr	s16, [r4, #12]
+  rnd_pitch_offset = 0.f;
+2000075c:	6165      	str	r5, [r4, #20]
+  if (random_amt > 0.0f) {
+2000075e:	eef6 8a00 	vmov.f32	s17, #96	; 0x3f000000  0.5
+20000762:	dd0c      	ble.n	2000077e <_ZN4Odds8OnNoteOnEPK14user_osc_param+0x62>
+    float rnd = random_f();
+20000764:	f7ff fc9a 	bl	2000009c <_ZL8random_fv>
+    if (rnd < random_amt * 0.5f) {
+20000768:	edd4 7a0b 	vldr	s15, [r4, #44]	; 0x2c
+2000076c:	ee27 7aa8 	vmul.f32	s14, s15, s17
+20000770:	eeb4 0ac7 	vcmpe.f32	s0, s14
+20000774:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000778:	d518      	bpl.n	200007ac <_ZN4Odds8OnNoteOnEPK14user_osc_param+0x90>
+      rnd_pitch_offset = 12.0f;
+2000077a:	4b16      	ldr	r3, [pc, #88]	; (200007d4 <_ZN4Odds8OnNoteOnEPK14user_osc_param+0xb8>)
+      rnd_pitch_offset = -12.0f;
+2000077c:	6163      	str	r3, [r4, #20]
+  rnd_shape_offset = (random_f() - 0.5f) * random_amt; // +/- 0.5 * amt
+2000077e:	f7ff fc8d 	bl	2000009c <_ZL8random_fv>
+20000782:	edd4 7a0b 	vldr	s15, [r4, #44]	; 0x2c
+20000786:	ee30 0a68 	vsub.f32	s0, s0, s17
+2000078a:	ee20 0a27 	vmul.f32	s0, s0, s15
+2000078e:	ed84 0a06 	vstr	s0, [r4, #24]
+  rnd_shift_offset = (random_f() - 0.5f) * random_amt;
+20000792:	f7ff fc83 	bl	2000009c <_ZL8random_fv>
+20000796:	edd4 7a0b 	vldr	s15, [r4, #44]	; 0x2c
+  phase1 = 0.f;
+2000079a:	6025      	str	r5, [r4, #0]
+  rnd_shift_offset = (random_f() - 0.5f) * random_amt;
+2000079c:	ee30 0a68 	vsub.f32	s0, s0, s17
+  phase2 = 0.f;
+200007a0:	6065      	str	r5, [r4, #4]
+  rnd_shift_offset = (random_f() - 0.5f) * random_amt;
+200007a2:	ee20 0a27 	vmul.f32	s0, s0, s15
+200007a6:	ed84 0a07 	vstr	s0, [r4, #28]
+  phase2 = 0.f;
+200007aa:	e7c6      	b.n	2000073a <_ZN4Odds8OnNoteOnEPK14user_osc_param+0x1e>
+    } else if (rnd > 1.0f - (random_amt * 0.5f)) {
+200007ac:	ee38 8a47 	vsub.f32	s16, s16, s14
+200007b0:	eeb4 0ac8 	vcmpe.f32	s0, s16
+200007b4:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200007b8:	dd01      	ble.n	200007be <_ZN4Odds8OnNoteOnEPK14user_osc_param+0xa2>
+      rnd_pitch_offset = 7.0f;
+200007ba:	4b07      	ldr	r3, [pc, #28]	; (200007d8 <_ZN4Odds8OnNoteOnEPK14user_osc_param+0xbc>)
+200007bc:	e7de      	b.n	2000077c <_ZN4Odds8OnNoteOnEPK14user_osc_param+0x60>
+    } else if (rnd < random_amt * 0.2f) {
+200007be:	ed9f 7a07 	vldr	s14, [pc, #28]	; 200007dc <_ZN4Odds8OnNoteOnEPK14user_osc_param+0xc0>
+200007c2:	ee67 7a87 	vmul.f32	s15, s15, s14
+200007c6:	eeb4 0ae7 	vcmpe.f32	s0, s15
+200007ca:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200007ce:	d5d6      	bpl.n	2000077e <_ZN4Odds8OnNoteOnEPK14user_osc_param+0x62>
+      rnd_pitch_offset = -12.0f;
+200007d0:	4b03      	ldr	r3, [pc, #12]	; (200007e0 <_ZN4Odds8OnNoteOnEPK14user_osc_param+0xc4>)
+200007d2:	e7d3      	b.n	2000077c <_ZN4Odds8OnNoteOnEPK14user_osc_param+0x60>
+200007d4:	41400000 	.word	0x41400000
+200007d8:	40e00000 	.word	0x40e00000
+200007dc:	3e4ccccd 	.word	0x3e4ccccd
+200007e0:	c1400000 	.word	0xc1400000
+
+200007e4 <_ZN4Odds9OnNoteOffEPK14user_osc_param>:
+
+void Odds::OnNoteOff(const user_osc_param_t *const params) {
+  (void)params;
+  note_on = false;
+200007e4:	2300      	movs	r3, #0
+200007e6:	7203      	strb	r3, [r0, #8]
+}
+200007e8:	4770      	bx	lr
+
+200007ea <_hook_init>:
+
+  float shape_val;
+  float shift_shape_val;
+
+  void Init() {
+    phase1 = 0.f;
+200007ea:	4b0b      	ldr	r3, [pc, #44]	; (20000818 <_hook_init+0x2e>)
+    phase2 = 0.f;
+
+    note_on = false;
+200007ec:	2100      	movs	r1, #0
+    phase1 = 0.f;
+200007ee:	2200      	movs	r2, #0
+    note_on = false;
+200007f0:	7219      	strb	r1, [r3, #8]
+    env_val = 0.f;
+    trigger_state = false;
+200007f2:	7419      	strb	r1, [r3, #16]
+    rnd_shape_offset = 0.f;
+    rnd_shift_offset = 0.f;
+
+    lpf_state = 0.f;
+
+    mode = 0;
+200007f4:	6259      	str	r1, [r3, #36]	; 0x24
+    probability = 1.0f;
+200007f6:	f04f 517e 	mov.w	r1, #1065353216	; 0x3f800000
+    phase1 = 0.f;
+200007fa:	601a      	str	r2, [r3, #0]
+    phase2 = 0.f;
+200007fc:	605a      	str	r2, [r3, #4]
+    env_val = 0.f;
+200007fe:	60da      	str	r2, [r3, #12]
+    rnd_pitch_offset = 0.f;
+20000800:	615a      	str	r2, [r3, #20]
+    rnd_shape_offset = 0.f;
+20000802:	619a      	str	r2, [r3, #24]
+    rnd_shift_offset = 0.f;
+20000804:	61da      	str	r2, [r3, #28]
+    lpf_state = 0.f;
+20000806:	621a      	str	r2, [r3, #32]
+    probability = 1.0f;
+20000808:	6299      	str	r1, [r3, #40]	; 0x28
+    random_amt = 0.f;
+2000080a:	62da      	str	r2, [r3, #44]	; 0x2c
+    cutoff_val = 1.0f;
+2000080c:	6319      	str	r1, [r3, #48]	; 0x30
+    res_val = 0.f;
+2000080e:	635a      	str	r2, [r3, #52]	; 0x34
+    release_val = 0.f;
+20000810:	639a      	str	r2, [r3, #56]	; 0x38
+
+    shape_val = 0.f;
+20000812:	63da      	str	r2, [r3, #60]	; 0x3c
+    shift_shape_val = 0.f;
+20000814:	641a      	str	r2, [r3, #64]	; 0x40
+
+extern "C" {
+void OSC_INIT(uint32_t platform, uint32_t api) { s_odds.Init(); }
+20000816:	4770      	bx	lr
+20000818:	200018d8 	.word	0x200018d8
+
+2000081c <_hook_cycle>:
+void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn,
+               const uint32_t frames) {
+2000081c:	4613      	mov	r3, r2
+  s_odds.Cycle(params, yn, frames);
+2000081e:	460a      	mov	r2, r1
+20000820:	4601      	mov	r1, r0
+20000822:	4801      	ldr	r0, [pc, #4]	; (20000828 <_hook_cycle+0xc>)
+20000824:	f7ff bc44 	b.w	200000b0 <_ZN4Odds5CycleEPK14user_osc_paramPlm>
+20000828:	200018d8 	.word	0x200018d8
+
+2000082c <_hook_on>:
+}
+void OSC_NOTEON(const user_osc_param_t *const params) {
+2000082c:	4601      	mov	r1, r0
+  s_odds.OnNoteOn(params);
+2000082e:	4801      	ldr	r0, [pc, #4]	; (20000834 <_hook_on+0x8>)
+20000830:	f7ff bf74 	b.w	2000071c <_ZN4Odds8OnNoteOnEPK14user_osc_param>
+20000834:	200018d8 	.word	0x200018d8
+
+20000838 <_hook_off>:
+  note_on = false;
+20000838:	4b01      	ldr	r3, [pc, #4]	; (20000840 <_hook_off+0x8>)
+2000083a:	2200      	movs	r2, #0
+2000083c:	721a      	strb	r2, [r3, #8]
+}
+void OSC_NOTEOFF(const user_osc_param_t *const params) {
+  s_odds.OnNoteOff(params);
+}
+2000083e:	4770      	bx	lr
+20000840:	200018d8 	.word	0x200018d8
+
+20000844 <_hook_param>:
+void OSC_PARAM(uint16_t index, uint16_t value) { s_odds.OnParam(index, value); }
+20000844:	460a      	mov	r2, r1
+20000846:	4601      	mov	r1, r0
+20000848:	4801      	ldr	r0, [pc, #4]	; (20000850 <_hook_param+0xc>)
+2000084a:	f7ff bf27 	b.w	2000069c <_ZN4Odds7OnParamEtt>
+2000084e:	bf00      	nop
+20000850:	200018d8 	.word	0x200018d8
+
+20000854 <floorf>:
+20000854:	ee10 2a10 	vmov	r2, s0
+20000858:	f3c2 53c7 	ubfx	r3, r2, #23, #8
+2000085c:	3b7f      	subs	r3, #127	; 0x7f
+2000085e:	2b16      	cmp	r3, #22
+20000860:	f022 4100 	bic.w	r1, r2, #2147483648	; 0x80000000
+20000864:	dc28      	bgt.n	200008b8 <floorf+0x64>
+20000866:	2b00      	cmp	r3, #0
+20000868:	db18      	blt.n	2000089c <floorf+0x48>
+2000086a:	491a      	ldr	r1, [pc, #104]	; (200008d4 <floorf+0x80>)
+2000086c:	4119      	asrs	r1, r3
+2000086e:	420a      	tst	r2, r1
+20000870:	d021      	beq.n	200008b6 <floorf+0x62>
+20000872:	eddf 7a19 	vldr	s15, [pc, #100]	; 200008d8 <floorf+0x84>
+20000876:	ee70 7a27 	vadd.f32	s15, s0, s15
+2000087a:	eef5 7ac0 	vcmpe.f32	s15, #0.0
+2000087e:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000882:	dd18      	ble.n	200008b6 <floorf+0x62>
+20000884:	2a00      	cmp	r2, #0
+20000886:	da04      	bge.n	20000892 <floorf+0x3e>
+20000888:	f44f 0000 	mov.w	r0, #8388608	; 0x800000
+2000088c:	fa40 f303 	asr.w	r3, r0, r3
+20000890:	441a      	add	r2, r3
+20000892:	ea22 0301 	bic.w	r3, r2, r1
+20000896:	ee00 3a10 	vmov	s0, r3
+2000089a:	4770      	bx	lr
+2000089c:	eddf 7a0e 	vldr	s15, [pc, #56]	; 200008d8 <floorf+0x84>
+200008a0:	ee70 7a27 	vadd.f32	s15, s0, s15
+200008a4:	eef5 7ac0 	vcmpe.f32	s15, #0.0
+200008a8:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200008ac:	dd03      	ble.n	200008b6 <floorf+0x62>
+200008ae:	2a00      	cmp	r2, #0
+200008b0:	db08      	blt.n	200008c4 <floorf+0x70>
+200008b2:	ed9f 0a0a 	vldr	s0, [pc, #40]	; 200008dc <floorf+0x88>
+200008b6:	4770      	bx	lr
+200008b8:	f1b1 4fff 	cmp.w	r1, #2139095040	; 0x7f800000
+200008bc:	d3fb      	bcc.n	200008b6 <floorf+0x62>
+200008be:	ee30 0a00 	vadd.f32	s0, s0, s0
+200008c2:	4770      	bx	lr
+200008c4:	eeff 7a00 	vmov.f32	s15, #240	; 0xbf800000 -1.0
+200008c8:	2900      	cmp	r1, #0
+200008ca:	bf18      	it	ne
+200008cc:	eeb0 0a67 	vmovne.f32	s0, s15
+200008d0:	4770      	bx	lr
+200008d2:	bf00      	nop
+200008d4:	007fffff 	.word	0x007fffff
+200008d8:	7149f2ca 	.word	0x7149f2ca
+200008dc:	00000000 	.word	0x00000000
+
+200008e0 <expf>:
+200008e0:	b508      	push	{r3, lr}
+200008e2:	ed2d 8b02 	vpush	{d8}
+200008e6:	eeb0 8a40 	vmov.f32	s16, s0
+200008ea:	f000 f893 	bl	20000a14 <__ieee754_expf>
+200008ee:	eef0 8a40 	vmov.f32	s17, s0
+200008f2:	eeb0 0a48 	vmov.f32	s0, s16
+200008f6:	f000 fceb 	bl	200012d0 <finitef>
+200008fa:	b168      	cbz	r0, 20000918 <expf+0x38>
+200008fc:	eddf 7a12 	vldr	s15, [pc, #72]	; 20000948 <expf+0x68>
+20000900:	eeb4 8ae7 	vcmpe.f32	s16, s15
+20000904:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000908:	dc0b      	bgt.n	20000922 <expf+0x42>
+2000090a:	eddf 7a10 	vldr	s15, [pc, #64]	; 2000094c <expf+0x6c>
+2000090e:	eeb4 8ae7 	vcmpe.f32	s16, s15
+20000912:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000916:	d40f      	bmi.n	20000938 <expf+0x58>
+20000918:	eeb0 0a68 	vmov.f32	s0, s17
+2000091c:	ecbd 8b02 	vpop	{d8}
+20000920:	bd08      	pop	{r3, pc}
+20000922:	eddf 8a0b 	vldr	s17, [pc, #44]	; 20000950 <expf+0x70>
+20000926:	f000 fd53 	bl	200013d0 <__errno>
+2000092a:	eeb0 0a68 	vmov.f32	s0, s17
+2000092e:	ecbd 8b02 	vpop	{d8}
+20000932:	2322      	movs	r3, #34	; 0x22
+20000934:	6003      	str	r3, [r0, #0]
+20000936:	bd08      	pop	{r3, pc}
+20000938:	f000 fd4a 	bl	200013d0 <__errno>
+2000093c:	2322      	movs	r3, #34	; 0x22
+2000093e:	eddf 8a05 	vldr	s17, [pc, #20]	; 20000954 <expf+0x74>
+20000942:	6003      	str	r3, [r0, #0]
+20000944:	e7e8      	b.n	20000918 <expf+0x38>
+20000946:	bf00      	nop
+20000948:	42b17180 	.word	0x42b17180
+2000094c:	c2cff1b5 	.word	0xc2cff1b5
+20000950:	7f800000 	.word	0x7f800000
+20000954:	00000000 	.word	0x00000000
+
+20000958 <powf>:
+20000958:	b508      	push	{r3, lr}
+2000095a:	ed2d 8b04 	vpush	{d8-d9}
+2000095e:	eeb0 8a60 	vmov.f32	s16, s1
+20000962:	eeb0 9a40 	vmov.f32	s18, s0
+20000966:	f000 f949 	bl	20000bfc <__ieee754_powf>
+2000096a:	eeb4 8a48 	vcmp.f32	s16, s16
+2000096e:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000972:	eef0 8a40 	vmov.f32	s17, s0
+20000976:	d60b      	bvs.n	20000990 <powf+0x38>
+20000978:	eeb5 9a40 	vcmp.f32	s18, #0.0
+2000097c:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000980:	d117      	bne.n	200009b2 <powf+0x5a>
+20000982:	eeb5 8a40 	vcmp.f32	s16, #0.0
+20000986:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+2000098a:	d106      	bne.n	2000099a <powf+0x42>
+2000098c:	eef7 8a00 	vmov.f32	s17, #112	; 0x3f800000  1.0
+20000990:	eeb0 0a68 	vmov.f32	s0, s17
+20000994:	ecbd 8b04 	vpop	{d8-d9}
+20000998:	bd08      	pop	{r3, pc}
+2000099a:	eeb0 0a48 	vmov.f32	s0, s16
+2000099e:	f000 fc97 	bl	200012d0 <finitef>
+200009a2:	2800      	cmp	r0, #0
+200009a4:	d0f4      	beq.n	20000990 <powf+0x38>
+200009a6:	eeb5 8ac0 	vcmpe.f32	s16, #0.0
+200009aa:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200009ae:	d5ef      	bpl.n	20000990 <powf+0x38>
+200009b0:	e025      	b.n	200009fe <powf+0xa6>
+200009b2:	f000 fc8d 	bl	200012d0 <finitef>
+200009b6:	b188      	cbz	r0, 200009dc <powf+0x84>
+200009b8:	eef5 8a40 	vcmp.f32	s17, #0.0
+200009bc:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200009c0:	d1e6      	bne.n	20000990 <powf+0x38>
+200009c2:	eeb0 0a49 	vmov.f32	s0, s18
+200009c6:	f000 fc83 	bl	200012d0 <finitef>
+200009ca:	2800      	cmp	r0, #0
+200009cc:	d0e0      	beq.n	20000990 <powf+0x38>
+200009ce:	eeb0 0a48 	vmov.f32	s0, s16
+200009d2:	f000 fc7d 	bl	200012d0 <finitef>
+200009d6:	2800      	cmp	r0, #0
+200009d8:	d0da      	beq.n	20000990 <powf+0x38>
+200009da:	e010      	b.n	200009fe <powf+0xa6>
+200009dc:	eeb0 0a49 	vmov.f32	s0, s18
+200009e0:	f000 fc76 	bl	200012d0 <finitef>
+200009e4:	2800      	cmp	r0, #0
+200009e6:	d0e7      	beq.n	200009b8 <powf+0x60>
+200009e8:	eeb0 0a48 	vmov.f32	s0, s16
+200009ec:	f000 fc70 	bl	200012d0 <finitef>
+200009f0:	2800      	cmp	r0, #0
+200009f2:	d0e1      	beq.n	200009b8 <powf+0x60>
+200009f4:	eef4 8a68 	vcmp.f32	s17, s17
+200009f8:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200009fc:	d604      	bvs.n	20000a08 <powf+0xb0>
+200009fe:	f000 fce7 	bl	200013d0 <__errno>
+20000a02:	2322      	movs	r3, #34	; 0x22
+20000a04:	6003      	str	r3, [r0, #0]
+20000a06:	e7c3      	b.n	20000990 <powf+0x38>
+20000a08:	f000 fce2 	bl	200013d0 <__errno>
+20000a0c:	2321      	movs	r3, #33	; 0x21
+20000a0e:	6003      	str	r3, [r0, #0]
+20000a10:	e7be      	b.n	20000990 <powf+0x38>
+20000a12:	bf00      	nop
+
+20000a14 <__ieee754_expf>:
+20000a14:	ee10 3a10 	vmov	r3, s0
+20000a18:	f023 4200 	bic.w	r2, r3, #2147483648	; 0x80000000
+20000a1c:	f1b2 4fff 	cmp.w	r2, #2139095040	; 0x7f800000
+20000a20:	d856      	bhi.n	20000ad0 <__ieee754_expf+0xbc>
+20000a22:	ea4f 71d3 	mov.w	r1, r3, lsr #31
+20000a26:	f000 8095 	beq.w	20000b54 <__ieee754_expf+0x140>
+20000a2a:	4862      	ldr	r0, [pc, #392]	; (20000bb4 <__ieee754_expf+0x1a0>)
+20000a2c:	4283      	cmp	r3, r0
+20000a2e:	f300 8087 	bgt.w	20000b40 <__ieee754_expf+0x12c>
+20000a32:	2b00      	cmp	r3, #0
+20000a34:	f2c0 8087 	blt.w	20000b46 <__ieee754_expf+0x132>
+20000a38:	4b5f      	ldr	r3, [pc, #380]	; (20000bb8 <__ieee754_expf+0x1a4>)
+20000a3a:	429a      	cmp	r2, r3
+20000a3c:	d94b      	bls.n	20000ad6 <__ieee754_expf+0xc2>
+20000a3e:	4b5f      	ldr	r3, [pc, #380]	; (20000bbc <__ieee754_expf+0x1a8>)
+20000a40:	429a      	cmp	r2, r3
+20000a42:	f200 809a 	bhi.w	20000b7a <__ieee754_expf+0x166>
+20000a46:	4b5e      	ldr	r3, [pc, #376]	; (20000bc0 <__ieee754_expf+0x1ac>)
+20000a48:	4a5e      	ldr	r2, [pc, #376]	; (20000bc4 <__ieee754_expf+0x1b0>)
+20000a4a:	eb03 0381 	add.w	r3, r3, r1, lsl #2
+20000a4e:	ed93 4a00 	vldr	s8, [r3]
+20000a52:	eb02 0281 	add.w	r2, r2, r1, lsl #2
+20000a56:	f1c1 0301 	rsb	r3, r1, #1
+20000a5a:	ee30 4a44 	vsub.f32	s8, s0, s8
+20000a5e:	ed92 7a00 	vldr	s14, [r2]
+20000a62:	1a5b      	subs	r3, r3, r1
+20000a64:	ee34 0a47 	vsub.f32	s0, s8, s14
+20000a68:	eddf 7a57 	vldr	s15, [pc, #348]	; 20000bc8 <__ieee754_expf+0x1b4>
+20000a6c:	eddf 4a57 	vldr	s9, [pc, #348]	; 20000bcc <__ieee754_expf+0x1b8>
+20000a70:	ed9f 5a57 	vldr	s10, [pc, #348]	; 20000bd0 <__ieee754_expf+0x1bc>
+20000a74:	ed9f 6a57 	vldr	s12, [pc, #348]	; 20000bd4 <__ieee754_expf+0x1c0>
+20000a78:	eddf 5a57 	vldr	s11, [pc, #348]	; 20000bd8 <__ieee754_expf+0x1c4>
+20000a7c:	ee60 6a00 	vmul.f32	s13, s0, s0
+20000a80:	eee6 4aa7 	vfma.f32	s9, s13, s15
+20000a84:	eea4 5aa6 	vfma.f32	s10, s9, s13
+20000a88:	eea5 6a26 	vfma.f32	s12, s10, s13
+20000a8c:	eee6 5a26 	vfma.f32	s11, s12, s13
+20000a90:	eeb0 6a40 	vmov.f32	s12, s0
+20000a94:	eea5 6ae6 	vfms.f32	s12, s11, s13
+20000a98:	2b00      	cmp	r3, #0
+20000a9a:	d042      	beq.n	20000b22 <__ieee754_expf+0x10e>
+20000a9c:	eef0 6a00 	vmov.f32	s13, #0	; 0x40000000  2.0
+20000aa0:	ee60 5a06 	vmul.f32	s11, s0, s12
+20000aa4:	ee36 6ac6 	vsub.f32	s12, s13, s12
+20000aa8:	eef7 7a00 	vmov.f32	s15, #112	; 0x3f800000  1.0
+20000aac:	ee85 0a86 	vdiv.f32	s0, s11, s12
+20000ab0:	f113 0f7d 	cmn.w	r3, #125	; 0x7d
+20000ab4:	ee37 0a40 	vsub.f32	s0, s14, s0
+20000ab8:	ee30 0a44 	vsub.f32	s0, s0, s8
+20000abc:	ee37 0ac0 	vsub.f32	s0, s15, s0
+20000ac0:	db4f      	blt.n	20000b62 <__ieee754_expf+0x14e>
+20000ac2:	ee10 2a10 	vmov	r2, s0
+20000ac6:	eb02 53c3 	add.w	r3, r2, r3, lsl #23
+20000aca:	ee00 3a10 	vmov	s0, r3
+20000ace:	4770      	bx	lr
+20000ad0:	ee30 0a00 	vadd.f32	s0, s0, s0
+20000ad4:	4770      	bx	lr
+20000ad6:	f1b2 5f50 	cmp.w	r2, #872415232	; 0x34000000
+20000ada:	d20a      	bcs.n	20000af2 <__ieee754_expf+0xde>
+20000adc:	eddf 7a3f 	vldr	s15, [pc, #252]	; 20000bdc <__ieee754_expf+0x1c8>
+20000ae0:	ee70 7a27 	vadd.f32	s15, s0, s15
+20000ae4:	eeb7 7a00 	vmov.f32	s14, #112	; 0x3f800000  1.0
+20000ae8:	eef4 7ac7 	vcmpe.f32	s15, s14
+20000aec:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20000af0:	dc5d      	bgt.n	20000bae <__ieee754_expf+0x19a>
+20000af2:	ee60 7a00 	vmul.f32	s15, s0, s0
+20000af6:	ed9f 7a34 	vldr	s14, [pc, #208]	; 20000bc8 <__ieee754_expf+0x1b4>
+20000afa:	eddf 5a34 	vldr	s11, [pc, #208]	; 20000bcc <__ieee754_expf+0x1b8>
+20000afe:	ed9f 6a34 	vldr	s12, [pc, #208]	; 20000bd0 <__ieee754_expf+0x1bc>
+20000b02:	eddf 6a34 	vldr	s13, [pc, #208]	; 20000bd4 <__ieee754_expf+0x1c0>
+20000b06:	eee7 5a87 	vfma.f32	s11, s15, s14
+20000b0a:	ed9f 7a33 	vldr	s14, [pc, #204]	; 20000bd8 <__ieee754_expf+0x1c4>
+20000b0e:	eea7 6aa5 	vfma.f32	s12, s15, s11
+20000b12:	eee7 6a86 	vfma.f32	s13, s15, s12
+20000b16:	eeb0 6a40 	vmov.f32	s12, s0
+20000b1a:	eea7 7aa6 	vfma.f32	s14, s15, s13
+20000b1e:	eea7 6ac7 	vfms.f32	s12, s15, s14
+20000b22:	eef0 7a00 	vmov.f32	s15, #0	; 0x40000000  2.0
+20000b26:	ee60 6a06 	vmul.f32	s13, s0, s12
+20000b2a:	ee36 6a67 	vsub.f32	s12, s12, s15
+20000b2e:	eeb7 7a00 	vmov.f32	s14, #112	; 0x3f800000  1.0
+20000b32:	eec6 7a86 	vdiv.f32	s15, s13, s12
+20000b36:	ee37 0ac0 	vsub.f32	s0, s15, s0
+20000b3a:	ee37 0a40 	vsub.f32	s0, s14, s0
+20000b3e:	4770      	bx	lr
+20000b40:	2000      	movs	r0, #0
+20000b42:	f000 bb95 	b.w	20001270 <__math_oflowf>
+20000b46:	4b26      	ldr	r3, [pc, #152]	; (20000be0 <__ieee754_expf+0x1cc>)
+20000b48:	429a      	cmp	r2, r3
+20000b4a:	f67f af75 	bls.w	20000a38 <__ieee754_expf+0x24>
+20000b4e:	2000      	movs	r0, #0
+20000b50:	f000 bb88 	b.w	20001264 <__math_uflowf>
+20000b54:	eddf 7a23 	vldr	s15, [pc, #140]	; 20000be4 <__ieee754_expf+0x1d0>
+20000b58:	2900      	cmp	r1, #0
+20000b5a:	bf18      	it	ne
+20000b5c:	eeb0 0a67 	vmovne.f32	s0, s15
+20000b60:	4770      	bx	lr
+20000b62:	ee10 2a10 	vmov	r2, s0
+20000b66:	3364      	adds	r3, #100	; 0x64
+20000b68:	eb02 53c3 	add.w	r3, r2, r3, lsl #23
+20000b6c:	eddf 7a1e 	vldr	s15, [pc, #120]	; 20000be8 <__ieee754_expf+0x1d4>
+20000b70:	ee00 3a10 	vmov	s0, r3
+20000b74:	ee20 0a27 	vmul.f32	s0, s0, s15
+20000b78:	4770      	bx	lr
+20000b7a:	4b1c      	ldr	r3, [pc, #112]	; (20000bec <__ieee754_expf+0x1d8>)
+20000b7c:	ed9f 7a1c 	vldr	s14, [pc, #112]	; 20000bf0 <__ieee754_expf+0x1dc>
+20000b80:	ed9f 6a1c 	vldr	s12, [pc, #112]	; 20000bf4 <__ieee754_expf+0x1e0>
+20000b84:	eddf 6a1c 	vldr	s13, [pc, #112]	; 20000bf8 <__ieee754_expf+0x1e4>
+20000b88:	eb03 0381 	add.w	r3, r3, r1, lsl #2
+20000b8c:	edd3 7a00 	vldr	s15, [r3]
+20000b90:	eee0 7a07 	vfma.f32	s15, s0, s14
+20000b94:	eeb0 4a40 	vmov.f32	s8, s0
+20000b98:	eefd 7ae7 	vcvt.s32.f32	s15, s15
+20000b9c:	eeb8 7ae7 	vcvt.f32.s32	s14, s15
+20000ba0:	ee17 3a90 	vmov	r3, s15
+20000ba4:	eea7 4a46 	vfms.f32	s8, s14, s12
+20000ba8:	ee27 7a26 	vmul.f32	s14, s14, s13
+20000bac:	e75a      	b.n	20000a64 <__ieee754_expf+0x50>
+20000bae:	ee30 0a07 	vadd.f32	s0, s0, s14
+20000bb2:	4770      	bx	lr
+20000bb4:	42b17217 	.word	0x42b17217
+20000bb8:	3eb17218 	.word	0x3eb17218
+20000bbc:	3f851591 	.word	0x3f851591
+20000bc0:	20001490 	.word	0x20001490
+20000bc4:	20001498 	.word	0x20001498
+20000bc8:	3331bb4c 	.word	0x3331bb4c
+20000bcc:	b5ddea0e 	.word	0xb5ddea0e
+20000bd0:	388ab355 	.word	0x388ab355
+20000bd4:	bb360b61 	.word	0xbb360b61
+20000bd8:	3e2aaaab 	.word	0x3e2aaaab
+20000bdc:	7149f2ca 	.word	0x7149f2ca
+20000be0:	42cff1b5 	.word	0x42cff1b5
+20000be4:	00000000 	.word	0x00000000
+20000be8:	0d800000 	.word	0x0d800000
+20000bec:	20001488 	.word	0x20001488
+20000bf0:	3fb8aa3b 	.word	0x3fb8aa3b
+20000bf4:	3f317180 	.word	0x3f317180
+20000bf8:	3717f7d1 	.word	0x3717f7d1
+
+20000bfc <__ieee754_powf>:
+20000bfc:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+20000c00:	ed2d 8b02 	vpush	{d8}
+20000c04:	b082      	sub	sp, #8
+20000c06:	edcd 0a01 	vstr	s1, [sp, #4]
+20000c0a:	ed8d 0a00 	vstr	s0, [sp]
+20000c0e:	e9dd 4500 	ldrd	r4, r5, [sp]
+20000c12:	f035 4600 	bics.w	r6, r5, #2147483648	; 0x80000000
+20000c16:	d111      	bne.n	20000c3c <__ieee754_powf+0x40>
+20000c18:	f484 0480 	eor.w	r4, r4, #4194304	; 0x400000
+20000c1c:	0064      	lsls	r4, r4, #1
+20000c1e:	f514 0f00 	cmn.w	r4, #8388608	; 0x800000
+20000c22:	f240 8114 	bls.w	20000e4e <__ieee754_powf+0x252>
+20000c26:	eddd 7a00 	vldr	s15, [sp]
+20000c2a:	ed9d 7a01 	vldr	s14, [sp, #4]
+20000c2e:	ee37 0a87 	vadd.f32	s0, s15, s14
+20000c32:	b002      	add	sp, #8
+20000c34:	ecbd 8b02 	vpop	{d8}
+20000c38:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+20000c3c:	f024 4700 	bic.w	r7, r4, #2147483648	; 0x80000000
+20000c40:	f1b7 4fff 	cmp.w	r7, #2139095040	; 0x7f800000
+20000c44:	dcef      	bgt.n	20000c26 <__ieee754_powf+0x2a>
+20000c46:	f1b6 4fff 	cmp.w	r6, #2139095040	; 0x7f800000
+20000c4a:	f300 80f5 	bgt.w	20000e38 <__ieee754_powf+0x23c>
+20000c4e:	2c00      	cmp	r4, #0
+20000c50:	f2c0 8104 	blt.w	20000e5c <__ieee754_powf+0x260>
+20000c54:	f04f 0800 	mov.w	r8, #0
+20000c58:	f1b6 4fff 	cmp.w	r6, #2139095040	; 0x7f800000
+20000c5c:	f000 8119 	beq.w	20000e92 <__ieee754_powf+0x296>
+20000c60:	f1b6 5f7e 	cmp.w	r6, #1065353216	; 0x3f800000
+20000c64:	f000 8124 	beq.w	20000eb0 <__ieee754_powf+0x2b4>
+20000c68:	f1b5 4f80 	cmp.w	r5, #1073741824	; 0x40000000
+20000c6c:	f000 810c 	beq.w	20000e88 <__ieee754_powf+0x28c>
+20000c70:	f1b5 5f7c 	cmp.w	r5, #1056964608	; 0x3f000000
+20000c74:	ed9d 0a00 	vldr	s0, [sp]
+20000c78:	f040 811f 	bne.w	20000eba <__ieee754_powf+0x2be>
+20000c7c:	2c00      	cmp	r4, #0
+20000c7e:	f280 8149 	bge.w	20000f14 <__ieee754_powf+0x318>
+20000c82:	f000 fb1d 	bl	200012c0 <fabsf>
+20000c86:	f1b7 4fff 	cmp.w	r7, #2139095040	; 0x7f800000
+20000c8a:	f000 8127 	beq.w	20000edc <__ieee754_powf+0x2e0>
+20000c8e:	2f00      	cmp	r7, #0
+20000c90:	f000 8121 	beq.w	20000ed6 <__ieee754_powf+0x2da>
+20000c94:	f1b7 5f7e 	cmp.w	r7, #1065353216	; 0x3f800000
+20000c98:	f000 8117 	beq.w	20000eca <__ieee754_powf+0x2ce>
+20000c9c:	0fe2      	lsrs	r2, r4, #31
+20000c9e:	3a01      	subs	r2, #1
+20000ca0:	ea58 0302 	orrs.w	r3, r8, r2
+20000ca4:	f000 813d 	beq.w	20000f22 <__ieee754_powf+0x326>
+20000ca8:	f1b6 4f9a 	cmp.w	r6, #1291845632	; 0x4d000000
+20000cac:	f340 8160 	ble.w	20000f70 <__ieee754_powf+0x374>
+20000cb0:	4b9f      	ldr	r3, [pc, #636]	; (20000f30 <__ieee754_powf+0x334>)
+20000cb2:	429f      	cmp	r7, r3
+20000cb4:	f340 8257 	ble.w	20001166 <__ieee754_powf+0x56a>
+20000cb8:	4b9e      	ldr	r3, [pc, #632]	; (20000f34 <__ieee754_powf+0x338>)
+20000cba:	429f      	cmp	r7, r3
+20000cbc:	f300 8260 	bgt.w	20001180 <__ieee754_powf+0x584>
+20000cc0:	eef7 7a00 	vmov.f32	s15, #112	; 0x3f800000  1.0
+20000cc4:	ee30 0a67 	vsub.f32	s0, s0, s15
+20000cc8:	ed9f 6a9b 	vldr	s12, [pc, #620]	; 20000f38 <__ieee754_powf+0x33c>
+20000ccc:	eddf 5a9b 	vldr	s11, [pc, #620]	; 20000f3c <__ieee754_powf+0x340>
+20000cd0:	eef5 7a00 	vmov.f32	s15, #80	; 0x3e800000  0.250
+20000cd4:	eea0 6a67 	vfms.f32	s12, s0, s15
+20000cd8:	eef6 6a00 	vmov.f32	s13, #96	; 0x3f000000  0.5
+20000cdc:	eee6 6a40 	vfms.f32	s13, s12, s0
+20000ce0:	ee20 7a00 	vmul.f32	s14, s0, s0
+20000ce4:	eddf 7a96 	vldr	s15, [pc, #600]	; 20000f40 <__ieee754_powf+0x344>
+20000ce8:	ed9f 6a96 	vldr	s12, [pc, #600]	; 20000f44 <__ieee754_powf+0x348>
+20000cec:	ee27 7a26 	vmul.f32	s14, s14, s13
+20000cf0:	ee67 7ac7 	vnmul.f32	s15, s15, s14
+20000cf4:	eee0 7a25 	vfma.f32	s15, s0, s11
+20000cf8:	eef0 6a67 	vmov.f32	s13, s15
+20000cfc:	eee0 6a06 	vfma.f32	s13, s0, s12
+20000d00:	ee16 3a90 	vmov	r3, s13
+20000d04:	f423 637f 	bic.w	r3, r3, #4080	; 0xff0
+20000d08:	f023 030f 	bic.w	r3, r3, #15
+20000d0c:	ee07 3a10 	vmov	s14, r3
+20000d10:	eea0 7a46 	vfms.f32	s14, s0, s12
+20000d14:	ee06 3a90 	vmov	s13, r3
+20000d18:	ee77 7ac7 	vsub.f32	s15, s15, s14
+20000d1c:	f425 657f 	bic.w	r5, r5, #4080	; 0xff0
+20000d20:	f025 050f 	bic.w	r5, r5, #15
+20000d24:	ed9d 7a01 	vldr	s14, [sp, #4]
+20000d28:	ee06 5a10 	vmov	s12, r5
+20000d2c:	ee67 7a87 	vmul.f32	s15, s15, s14
+20000d30:	ee37 6a46 	vsub.f32	s12, s14, s12
+20000d34:	ee07 5a10 	vmov	s14, r5
+20000d38:	eee6 7a26 	vfma.f32	s15, s12, s13
+20000d3c:	f108 38ff 	add.w	r8, r8, #4294967295	; 0xffffffff
+20000d40:	ea58 0302 	orrs.w	r3, r8, r2
+20000d44:	ee26 7a87 	vmul.f32	s14, s13, s14
+20000d48:	eeb7 0a00 	vmov.f32	s0, #112	; 0x3f800000  1.0
+20000d4c:	ee77 6a87 	vadd.f32	s13, s15, s14
+20000d50:	eebf 6a00 	vmov.f32	s12, #240	; 0xbf800000 -1.0
+20000d54:	ee16 3a90 	vmov	r3, s13
+20000d58:	bf0c      	ite	eq
+20000d5a:	eeb0 8a46 	vmoveq.f32	s16, s12
+20000d5e:	eeb0 8a40 	vmovne.f32	s16, s0
+20000d62:	2b00      	cmp	r3, #0
+20000d64:	f023 4200 	bic.w	r2, r3, #2147483648	; 0x80000000
+20000d68:	f340 81c5 	ble.w	200010f6 <__ieee754_powf+0x4fa>
+20000d6c:	f1b2 4f86 	cmp.w	r2, #1124073472	; 0x43000000
+20000d70:	f300 8224 	bgt.w	200011bc <__ieee754_powf+0x5c0>
+20000d74:	f000 8217 	beq.w	200011a6 <__ieee754_powf+0x5aa>
+20000d78:	f1b2 5f7c 	cmp.w	r2, #1056964608	; 0x3f000000
+20000d7c:	f300 81c7 	bgt.w	2000110e <__ieee754_powf+0x512>
+20000d80:	2200      	movs	r2, #0
+20000d82:	4610      	mov	r0, r2
+20000d84:	f423 637f 	bic.w	r3, r3, #4080	; 0xff0
+20000d88:	f023 030f 	bic.w	r3, r3, #15
+20000d8c:	ee06 3a10 	vmov	s12, r3
+20000d90:	eddf 6a6d 	vldr	s13, [pc, #436]	; 20000f48 <__ieee754_powf+0x34c>
+20000d94:	ed9f 5a6d 	vldr	s10, [pc, #436]	; 20000f4c <__ieee754_powf+0x350>
+20000d98:	ed9f 2a6d 	vldr	s4, [pc, #436]	; 20000f50 <__ieee754_powf+0x354>
+20000d9c:	ed9f 3a6d 	vldr	s6, [pc, #436]	; 20000f54 <__ieee754_powf+0x358>
+20000da0:	eddf 3a6d 	vldr	s7, [pc, #436]	; 20000f58 <__ieee754_powf+0x35c>
+20000da4:	ed9f 4a6d 	vldr	s8, [pc, #436]	; 20000f5c <__ieee754_powf+0x360>
+20000da8:	eddf 4a6d 	vldr	s9, [pc, #436]	; 20000f60 <__ieee754_powf+0x364>
+20000dac:	ee36 7a47 	vsub.f32	s14, s12, s14
+20000db0:	eef0 2a00 	vmov.f32	s5, #0	; 0x40000000  2.0
+20000db4:	ee77 7ac7 	vsub.f32	s15, s15, s14
+20000db8:	ee26 7a26 	vmul.f32	s14, s12, s13
+20000dbc:	eddf 6a69 	vldr	s13, [pc, #420]	; 20000f64 <__ieee754_powf+0x368>
+20000dc0:	eea7 7aa6 	vfma.f32	s14, s15, s13
+20000dc4:	eef0 6a47 	vmov.f32	s13, s14
+20000dc8:	eee6 6a05 	vfma.f32	s13, s12, s10
+20000dcc:	ee66 5aa6 	vmul.f32	s11, s13, s13
+20000dd0:	eef0 7a66 	vmov.f32	s15, s13
+20000dd4:	eea5 3a82 	vfma.f32	s6, s11, s4
+20000dd8:	eee6 7a45 	vfms.f32	s15, s12, s10
+20000ddc:	eeb0 6a63 	vmov.f32	s12, s7
+20000de0:	eea3 6a25 	vfma.f32	s12, s6, s11
+20000de4:	ee77 7a67 	vsub.f32	s15, s14, s15
+20000de8:	eeb0 7a44 	vmov.f32	s14, s8
+20000dec:	eea6 7a25 	vfma.f32	s14, s12, s11
+20000df0:	eeb0 6a64 	vmov.f32	s12, s9
+20000df4:	eea7 6a25 	vfma.f32	s12, s14, s11
+20000df8:	eeb0 7a66 	vmov.f32	s14, s13
+20000dfc:	eea6 7a65 	vfms.f32	s14, s12, s11
+20000e00:	eee6 7aa7 	vfma.f32	s15, s13, s15
+20000e04:	ee66 5a87 	vmul.f32	s11, s13, s14
+20000e08:	ee37 6a62 	vsub.f32	s12, s14, s5
+20000e0c:	eeb7 5a00 	vmov.f32	s10, #112	; 0x3f800000  1.0
+20000e10:	ee85 7a86 	vdiv.f32	s14, s11, s12
+20000e14:	ee77 7a67 	vsub.f32	s15, s14, s15
+20000e18:	ee77 6ae6 	vsub.f32	s13, s15, s13
+20000e1c:	ee35 0a66 	vsub.f32	s0, s10, s13
+20000e20:	ee10 3a10 	vmov	r3, s0
+20000e24:	4413      	add	r3, r2
+20000e26:	f5b3 0f00 	cmp.w	r3, #8388608	; 0x800000
+20000e2a:	f2c0 81a6 	blt.w	2000117a <__ieee754_powf+0x57e>
+20000e2e:	ee00 3a10 	vmov	s0, r3
+20000e32:	ee20 0a08 	vmul.f32	s0, s0, s16
+20000e36:	e6fc      	b.n	20000c32 <__ieee754_powf+0x36>
+20000e38:	f1b4 5f7e 	cmp.w	r4, #1065353216	; 0x3f800000
+20000e3c:	f47f aef3 	bne.w	20000c26 <__ieee754_powf+0x2a>
+20000e40:	f485 0580 	eor.w	r5, r5, #4194304	; 0x400000
+20000e44:	006d      	lsls	r5, r5, #1
+20000e46:	f515 0f00 	cmn.w	r5, #8388608	; 0x800000
+20000e4a:	f63f aeec 	bhi.w	20000c26 <__ieee754_powf+0x2a>
+20000e4e:	eeb7 0a00 	vmov.f32	s0, #112	; 0x3f800000  1.0
+20000e52:	b002      	add	sp, #8
+20000e54:	ecbd 8b02 	vpop	{d8}
+20000e58:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+20000e5c:	f1b6 4f97 	cmp.w	r6, #1266679808	; 0x4b800000
+20000e60:	da0f      	bge.n	20000e82 <__ieee754_powf+0x286>
+20000e62:	f1b6 5f7e 	cmp.w	r6, #1065353216	; 0x3f800000
+20000e66:	db09      	blt.n	20000e7c <__ieee754_powf+0x280>
+20000e68:	15f3      	asrs	r3, r6, #23
+20000e6a:	f1c3 0396 	rsb	r3, r3, #150	; 0x96
+20000e6e:	fa46 f203 	asr.w	r2, r6, r3
+20000e72:	fa02 f303 	lsl.w	r3, r2, r3
+20000e76:	42b3      	cmp	r3, r6
+20000e78:	f000 8138 	beq.w	200010ec <__ieee754_powf+0x4f0>
+20000e7c:	f04f 0800 	mov.w	r8, #0
+20000e80:	e6ee      	b.n	20000c60 <__ieee754_powf+0x64>
+20000e82:	f04f 0802 	mov.w	r8, #2
+20000e86:	e6e7      	b.n	20000c58 <__ieee754_powf+0x5c>
+20000e88:	eddd 7a00 	vldr	s15, [sp]
+20000e8c:	ee27 0aa7 	vmul.f32	s0, s15, s15
+20000e90:	e6cf      	b.n	20000c32 <__ieee754_powf+0x36>
+20000e92:	f1b7 5f7e 	cmp.w	r7, #1065353216	; 0x3f800000
+20000e96:	d0da      	beq.n	20000e4e <__ieee754_powf+0x252>
+20000e98:	dd2b      	ble.n	20000ef2 <__ieee754_powf+0x2f6>
+20000e9a:	ed9f 0a33 	vldr	s0, [pc, #204]	; 20000f68 <__ieee754_powf+0x36c>
+20000e9e:	eddd 7a01 	vldr	s15, [sp, #4]
+20000ea2:	2d00      	cmp	r5, #0
+20000ea4:	bfb8      	it	lt
+20000ea6:	eef0 7a40 	vmovlt.f32	s15, s0
+20000eaa:	eeb0 0a67 	vmov.f32	s0, s15
+20000eae:	e6c0      	b.n	20000c32 <__ieee754_powf+0x36>
+20000eb0:	2d00      	cmp	r5, #0
+20000eb2:	db23      	blt.n	20000efc <__ieee754_powf+0x300>
+20000eb4:	ed9d 0a00 	vldr	s0, [sp]
+20000eb8:	e6bb      	b.n	20000c32 <__ieee754_powf+0x36>
+20000eba:	f000 fa01 	bl	200012c0 <fabsf>
+20000ebe:	f1b7 4fff 	cmp.w	r7, #2139095040	; 0x7f800000
+20000ec2:	d002      	beq.n	20000eca <__ieee754_powf+0x2ce>
+20000ec4:	2f00      	cmp	r7, #0
+20000ec6:	f47f aee5 	bne.w	20000c94 <__ieee754_powf+0x98>
+20000eca:	2d00      	cmp	r5, #0
+20000ecc:	bfbc      	itt	lt
+20000ece:	eef7 7a00 	vmovlt.f32	s15, #112	; 0x3f800000  1.0
+20000ed2:	ee87 0a80 	vdivlt.f32	s0, s15, s0
+20000ed6:	2c00      	cmp	r4, #0
+20000ed8:	f6bf aeab 	bge.w	20000c32 <__ieee754_powf+0x36>
+20000edc:	f1a7 577e 	sub.w	r7, r7, #1065353216	; 0x3f800000
+20000ee0:	ea57 0308 	orrs.w	r3, r7, r8
+20000ee4:	f040 80fb 	bne.w	200010de <__ieee754_powf+0x4e2>
+20000ee8:	ee70 7a40 	vsub.f32	s15, s0, s0
+20000eec:	ee87 0aa7 	vdiv.f32	s0, s15, s15
+20000ef0:	e69f      	b.n	20000c32 <__ieee754_powf+0x36>
+20000ef2:	2d00      	cmp	r5, #0
+20000ef4:	db09      	blt.n	20000f0a <__ieee754_powf+0x30e>
+20000ef6:	ed9f 0a1c 	vldr	s0, [pc, #112]	; 20000f68 <__ieee754_powf+0x36c>
+20000efa:	e69a      	b.n	20000c32 <__ieee754_powf+0x36>
+20000efc:	ed9d 7a00 	vldr	s14, [sp]
+20000f00:	eef7 7a00 	vmov.f32	s15, #112	; 0x3f800000  1.0
+20000f04:	ee87 0a87 	vdiv.f32	s0, s15, s14
+20000f08:	e693      	b.n	20000c32 <__ieee754_powf+0x36>
+20000f0a:	eddd 7a01 	vldr	s15, [sp, #4]
+20000f0e:	eeb1 0a67 	vneg.f32	s0, s15
+20000f12:	e68e      	b.n	20000c32 <__ieee754_powf+0x36>
+20000f14:	b002      	add	sp, #8
+20000f16:	ecbd 8b02 	vpop	{d8}
+20000f1a:	e8bd 41f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, lr}
+20000f1e:	f000 b981 	b.w	20001224 <__ieee754_sqrtf>
+20000f22:	eddd 7a00 	vldr	s15, [sp]
+20000f26:	ee77 7ae7 	vsub.f32	s15, s15, s15
+20000f2a:	ee87 0aa7 	vdiv.f32	s0, s15, s15
+20000f2e:	e680      	b.n	20000c32 <__ieee754_powf+0x36>
+20000f30:	3f7ffff3 	.word	0x3f7ffff3
+20000f34:	3f800007 	.word	0x3f800007
+20000f38:	3eaaaaab 	.word	0x3eaaaaab
+20000f3c:	36eca570 	.word	0x36eca570
+20000f40:	3fb8aa3b 	.word	0x3fb8aa3b
+20000f44:	3fb8aa00 	.word	0x3fb8aa00
+20000f48:	35bfbe8c 	.word	0x35bfbe8c
+20000f4c:	3f317200 	.word	0x3f317200
+20000f50:	3331bb4c 	.word	0x3331bb4c
+20000f54:	b5ddea0e 	.word	0xb5ddea0e
+20000f58:	388ab355 	.word	0x388ab355
+20000f5c:	bb360b61 	.word	0xbb360b61
+20000f60:	3e2aaaab 	.word	0x3e2aaaab
+20000f64:	3f317218 	.word	0x3f317218
+20000f68:	00000000 	.word	0x00000000
+20000f6c:	4b800000 	.word	0x4b800000
+20000f70:	f014 4fff 	tst.w	r4, #2139095040	; 0x7f800000
+20000f74:	f040 80f5 	bne.w	20001162 <__ieee754_powf+0x566>
+20000f78:	ed5f 7a04 	vldr	s15, [pc, #-16]	; 20000f6c <__ieee754_powf+0x370>
+20000f7c:	ee60 7a27 	vmul.f32	s15, s0, s15
+20000f80:	f06f 0317 	mvn.w	r3, #23
+20000f84:	ee17 7a90 	vmov	r7, s15
+20000f88:	4894      	ldr	r0, [pc, #592]	; (200011dc <__ieee754_powf+0x5e0>)
+20000f8a:	15f9      	asrs	r1, r7, #23
+20000f8c:	f3c7 0716 	ubfx	r7, r7, #0, #23
+20000f90:	397f      	subs	r1, #127	; 0x7f
+20000f92:	4287      	cmp	r7, r0
+20000f94:	4419      	add	r1, r3
+20000f96:	f047 537e 	orr.w	r3, r7, #1065353216	; 0x3f800000
+20000f9a:	f340 80da 	ble.w	20001152 <__ieee754_powf+0x556>
+20000f9e:	4890      	ldr	r0, [pc, #576]	; (200011e0 <__ieee754_powf+0x5e4>)
+20000fa0:	4287      	cmp	r7, r0
+20000fa2:	f340 80f7 	ble.w	20001194 <__ieee754_powf+0x598>
+20000fa6:	ed9f 4a8f 	vldr	s8, [pc, #572]	; 200011e4 <__ieee754_powf+0x5e8>
+20000faa:	3101      	adds	r1, #1
+20000fac:	eeb0 3a44 	vmov.f32	s6, s8
+20000fb0:	f5a3 0300 	sub.w	r3, r3, #8388608	; 0x800000
+20000fb4:	eef7 5a00 	vmov.f32	s11, #112	; 0x3f800000  1.0
+20000fb8:	2000      	movs	r0, #0
+20000fba:	ee06 3a10 	vmov	s12, r3
+20000fbe:	ee76 7a25 	vadd.f32	s15, s12, s11
+20000fc2:	eeb7 7a00 	vmov.f32	s14, #112	; 0x3f800000  1.0
+20000fc6:	ee87 0a27 	vdiv.f32	s0, s14, s15
+20000fca:	105b      	asrs	r3, r3, #1
+20000fcc:	f043 5300 	orr.w	r3, r3, #536870912	; 0x20000000
+20000fd0:	f503 2380 	add.w	r3, r3, #262144	; 0x40000
+20000fd4:	4403      	add	r3, r0
+20000fd6:	ee76 6a65 	vsub.f32	s13, s12, s11
+20000fda:	ee07 1a90 	vmov	s15, r1
+20000fde:	ee66 3a80 	vmul.f32	s7, s13, s0
+20000fe2:	eeb8 7ae7 	vcvt.f32.s32	s14, s15
+20000fe6:	ee13 1a90 	vmov	r1, s7
+20000fea:	ee07 3a90 	vmov	s15, r3
+20000fee:	4b7e      	ldr	r3, [pc, #504]	; (200011e8 <__ieee754_powf+0x5ec>)
+20000ff0:	eddf 0a7e 	vldr	s1, [pc, #504]	; 200011ec <__ieee754_powf+0x5f0>
+20000ff4:	ed9f 8a7e 	vldr	s16, [pc, #504]	; 200011f0 <__ieee754_powf+0x5f4>
+20000ff8:	ed9f 1a7e 	vldr	s2, [pc, #504]	; 200011f4 <__ieee754_powf+0x5f8>
+20000ffc:	eddf 2a7e 	vldr	s5, [pc, #504]	; 200011f8 <__ieee754_powf+0x5fc>
+20001000:	eddf 1a7e 	vldr	s3, [pc, #504]	; 200011fc <__ieee754_powf+0x600>
+20001004:	ed9f 2a7e 	vldr	s4, [pc, #504]	; 20001200 <__ieee754_powf+0x604>
+20001008:	ee77 5ae5 	vsub.f32	s11, s15, s11
+2000100c:	4019      	ands	r1, r3
+2000100e:	ee05 1a10 	vmov	s10, r1
+20001012:	ee36 6a65 	vsub.f32	s12, s12, s11
+20001016:	ee63 5aa3 	vmul.f32	s11, s7, s7
+2000101a:	eee5 6a67 	vfms.f32	s13, s10, s15
+2000101e:	eef0 7a60 	vmov.f32	s15, s1
+20001022:	eee5 7a88 	vfma.f32	s15, s11, s16
+20001026:	eee5 6a46 	vfms.f32	s13, s10, s12
+2000102a:	eea7 1aa5 	vfma.f32	s2, s15, s11
+2000102e:	ee66 6a80 	vmul.f32	s13, s13, s0
+20001032:	eee1 2a25 	vfma.f32	s5, s2, s11
+20001036:	ee73 7a85 	vadd.f32	s15, s7, s10
+2000103a:	eee2 1aa5 	vfma.f32	s3, s5, s11
+2000103e:	ee25 8aa5 	vmul.f32	s16, s11, s11
+20001042:	eea1 2aa5 	vfma.f32	s4, s3, s11
+20001046:	ee67 7aa6 	vmul.f32	s15, s15, s13
+2000104a:	eef0 4a08 	vmov.f32	s9, #8	; 0x40400000  3.0
+2000104e:	eeb0 6a64 	vmov.f32	s12, s9
+20001052:	eee8 7a02 	vfma.f32	s15, s16, s4
+20001056:	eea5 6a05 	vfma.f32	s12, s10, s10
+2000105a:	eddf 0a6a 	vldr	s1, [pc, #424]	; 20001204 <__ieee754_powf+0x608>
+2000105e:	ed9f 1a6a 	vldr	s2, [pc, #424]	; 20001208 <__ieee754_powf+0x60c>
+20001062:	eddf 2a6a 	vldr	s5, [pc, #424]	; 2000120c <__ieee754_powf+0x610>
+20001066:	ee36 6a27 	vadd.f32	s12, s12, s15
+2000106a:	ee16 1a10 	vmov	r1, s12
+2000106e:	4019      	ands	r1, r3
+20001070:	ee06 1a10 	vmov	s12, r1
+20001074:	ee76 4a64 	vsub.f32	s9, s12, s9
+20001078:	eee5 4a45 	vfms.f32	s9, s10, s10
+2000107c:	ee77 7ae4 	vsub.f32	s15, s15, s9
+20001080:	ee67 7aa3 	vmul.f32	s15, s15, s7
+20001084:	eee6 7a86 	vfma.f32	s15, s13, s12
+20001088:	eef0 5a67 	vmov.f32	s11, s15
+2000108c:	eee5 5a06 	vfma.f32	s11, s10, s12
+20001090:	ee15 1a90 	vmov	r1, s11
+20001094:	4019      	ands	r1, r3
+20001096:	ee06 1a90 	vmov	s13, r1
+2000109a:	eee5 6a46 	vfms.f32	s13, s10, s12
+2000109e:	ee05 1a90 	vmov	s11, r1
+200010a2:	ee77 7ae6 	vsub.f32	s15, s15, s13
+200010a6:	ee67 7aa0 	vmul.f32	s15, s15, s1
+200010aa:	eee5 7a81 	vfma.f32	s15, s11, s2
+200010ae:	ee77 7a83 	vadd.f32	s15, s15, s6
+200010b2:	eef0 6a67 	vmov.f32	s13, s15
+200010b6:	eee5 6aa2 	vfma.f32	s13, s11, s5
+200010ba:	ee76 6a84 	vadd.f32	s13, s13, s8
+200010be:	ee76 6a87 	vadd.f32	s13, s13, s14
+200010c2:	ee16 1a90 	vmov	r1, s13
+200010c6:	4019      	ands	r1, r3
+200010c8:	ee06 1a90 	vmov	s13, r1
+200010cc:	ee36 7ac7 	vsub.f32	s14, s13, s14
+200010d0:	ee37 7a44 	vsub.f32	s14, s14, s8
+200010d4:	eea5 7ae2 	vfms.f32	s14, s11, s5
+200010d8:	ee77 7ac7 	vsub.f32	s15, s15, s14
+200010dc:	e61e      	b.n	20000d1c <__ieee754_powf+0x120>
+200010de:	f1b8 0f01 	cmp.w	r8, #1
+200010e2:	f47f ada6 	bne.w	20000c32 <__ieee754_powf+0x36>
+200010e6:	eeb1 0a40 	vneg.f32	s0, s0
+200010ea:	e5a2      	b.n	20000c32 <__ieee754_powf+0x36>
+200010ec:	f002 0201 	and.w	r2, r2, #1
+200010f0:	f1c2 0802 	rsb	r8, r2, #2
+200010f4:	e5b4      	b.n	20000c60 <__ieee754_powf+0x64>
+200010f6:	4946      	ldr	r1, [pc, #280]	; (20001210 <__ieee754_powf+0x614>)
+200010f8:	428a      	cmp	r2, r1
+200010fa:	dc67      	bgt.n	200011cc <__ieee754_powf+0x5d0>
+200010fc:	f47f ae3c 	bne.w	20000d78 <__ieee754_powf+0x17c>
+20001100:	ee76 6ac7 	vsub.f32	s13, s13, s14
+20001104:	eef4 6ae7 	vcmpe.f32	s13, s15
+20001108:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+2000110c:	da5e      	bge.n	200011cc <__ieee754_powf+0x5d0>
+2000110e:	15d2      	asrs	r2, r2, #23
+20001110:	f44f 0100 	mov.w	r1, #8388608	; 0x800000
+20001114:	3a7e      	subs	r2, #126	; 0x7e
+20001116:	fa41 f202 	asr.w	r2, r1, r2
+2000111a:	441a      	add	r2, r3
+2000111c:	f3c2 51c7 	ubfx	r1, r2, #23, #8
+20001120:	4c3c      	ldr	r4, [pc, #240]	; (20001214 <__ieee754_powf+0x618>)
+20001122:	397f      	subs	r1, #127	; 0x7f
+20001124:	410c      	asrs	r4, r1
+20001126:	f3c2 0016 	ubfx	r0, r2, #0, #23
+2000112a:	ea22 0204 	bic.w	r2, r2, r4
+2000112e:	ee06 2a90 	vmov	s13, r2
+20001132:	ee37 7a66 	vsub.f32	s14, s14, s13
+20001136:	f440 0000 	orr.w	r0, r0, #8388608	; 0x800000
+2000113a:	f1c1 0117 	rsb	r1, r1, #23
+2000113e:	4108      	asrs	r0, r1
+20001140:	2b00      	cmp	r3, #0
+20001142:	ee77 6a87 	vadd.f32	s13, s15, s14
+20001146:	bfb8      	it	lt
+20001148:	4240      	neglt	r0, r0
+2000114a:	ee16 3a90 	vmov	r3, s13
+2000114e:	05c2      	lsls	r2, r0, #23
+20001150:	e618      	b.n	20000d84 <__ieee754_powf+0x188>
+20001152:	ed9f 4a24 	vldr	s8, [pc, #144]	; 200011e4 <__ieee754_powf+0x5e8>
+20001156:	eef7 5a00 	vmov.f32	s11, #112	; 0x3f800000  1.0
+2000115a:	eeb0 3a44 	vmov.f32	s6, s8
+2000115e:	2000      	movs	r0, #0
+20001160:	e72b      	b.n	20000fba <__ieee754_powf+0x3be>
+20001162:	2300      	movs	r3, #0
+20001164:	e710      	b.n	20000f88 <__ieee754_powf+0x38c>
+20001166:	2d00      	cmp	r5, #0
+20001168:	db0c      	blt.n	20001184 <__ieee754_powf+0x588>
+2000116a:	2000      	movs	r0, #0
+2000116c:	b002      	add	sp, #8
+2000116e:	ecbd 8b02 	vpop	{d8}
+20001172:	e8bd 41f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, lr}
+20001176:	f000 b875 	b.w	20001264 <__math_uflowf>
+2000117a:	f000 f8b7 	bl	200012ec <scalbnf>
+2000117e:	e658      	b.n	20000e32 <__ieee754_powf+0x236>
+20001180:	2d00      	cmp	r5, #0
+20001182:	ddf2      	ble.n	2000116a <__ieee754_powf+0x56e>
+20001184:	2000      	movs	r0, #0
+20001186:	b002      	add	sp, #8
+20001188:	ecbd 8b02 	vpop	{d8}
+2000118c:	e8bd 41f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, lr}
+20001190:	f000 b86e 	b.w	20001270 <__math_oflowf>
+20001194:	ed9f 4a20 	vldr	s8, [pc, #128]	; 20001218 <__ieee754_powf+0x61c>
+20001198:	ed9f 3a20 	vldr	s6, [pc, #128]	; 2000121c <__ieee754_powf+0x620>
+2000119c:	eef7 5a08 	vmov.f32	s11, #120	; 0x3fc00000  1.5
+200011a0:	f44f 1000 	mov.w	r0, #2097152	; 0x200000
+200011a4:	e709      	b.n	20000fba <__ieee754_powf+0x3be>
+200011a6:	ed9f 6a1e 	vldr	s12, [pc, #120]	; 20001220 <__ieee754_powf+0x624>
+200011aa:	ee76 6ac7 	vsub.f32	s13, s13, s14
+200011ae:	ee37 6a86 	vadd.f32	s12, s15, s12
+200011b2:	eeb4 6ae6 	vcmpe.f32	s12, s13
+200011b6:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200011ba:	dda8      	ble.n	2000110e <__ieee754_powf+0x512>
+200011bc:	eeb5 8ac0 	vcmpe.f32	s16, #0.0
+200011c0:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200011c4:	bf4c      	ite	mi
+200011c6:	2001      	movmi	r0, #1
+200011c8:	2000      	movpl	r0, #0
+200011ca:	e7dc      	b.n	20001186 <__ieee754_powf+0x58a>
+200011cc:	eeb5 8ac0 	vcmpe.f32	s16, #0.0
+200011d0:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200011d4:	bf4c      	ite	mi
+200011d6:	2001      	movmi	r0, #1
+200011d8:	2000      	movpl	r0, #0
+200011da:	e7c7      	b.n	2000116c <__ieee754_powf+0x570>
+200011dc:	001cc471 	.word	0x001cc471
+200011e0:	005db3d6 	.word	0x005db3d6
+200011e4:	00000000 	.word	0x00000000
+200011e8:	fffff000 	.word	0xfffff000
+200011ec:	3e6c3255 	.word	0x3e6c3255
+200011f0:	3e53f142 	.word	0x3e53f142
+200011f4:	3e8ba305 	.word	0x3e8ba305
+200011f8:	3eaaaaab 	.word	0x3eaaaaab
+200011fc:	3edb6db7 	.word	0x3edb6db7
+20001200:	3f19999a 	.word	0x3f19999a
+20001204:	3f76384f 	.word	0x3f76384f
+20001208:	369dc3a0 	.word	0x369dc3a0
+2000120c:	3f763800 	.word	0x3f763800
+20001210:	43160000 	.word	0x43160000
+20001214:	007fffff 	.word	0x007fffff
+20001218:	3f15c000 	.word	0x3f15c000
+2000121c:	35d1cfdc 	.word	0x35d1cfdc
+20001220:	3338aa3c 	.word	0x3338aa3c
+
+20001224 <__ieee754_sqrtf>:
+20001224:	eeb1 0ac0 	vsqrt.f32	s0, s0
+20001228:	4770      	bx	lr
+2000122a:	bf00      	nop
+
+2000122c <with_errnof>:
+2000122c:	b510      	push	{r4, lr}
+2000122e:	b082      	sub	sp, #8
+20001230:	ed8d 0a01 	vstr	s0, [sp, #4]
+20001234:	4604      	mov	r4, r0
+20001236:	f000 f8cb 	bl	200013d0 <__errno>
+2000123a:	ed9d 0a01 	vldr	s0, [sp, #4]
+2000123e:	6004      	str	r4, [r0, #0]
+20001240:	b002      	add	sp, #8
+20001242:	bd10      	pop	{r4, pc}
+
+20001244 <xflowf>:
+20001244:	b130      	cbz	r0, 20001254 <xflowf+0x10>
+20001246:	eef1 7a40 	vneg.f32	s15, s0
+2000124a:	ee27 0a80 	vmul.f32	s0, s15, s0
+2000124e:	2022      	movs	r0, #34	; 0x22
+20001250:	f7ff bfec 	b.w	2000122c <with_errnof>
+20001254:	eef0 7a40 	vmov.f32	s15, s0
+20001258:	ee27 0a80 	vmul.f32	s0, s15, s0
+2000125c:	2022      	movs	r0, #34	; 0x22
+2000125e:	f7ff bfe5 	b.w	2000122c <with_errnof>
+20001262:	bf00      	nop
+
+20001264 <__math_uflowf>:
+20001264:	ed9f 0a01 	vldr	s0, [pc, #4]	; 2000126c <__math_uflowf+0x8>
+20001268:	f7ff bfec 	b.w	20001244 <xflowf>
+2000126c:	10000000 	.word	0x10000000
+
+20001270 <__math_oflowf>:
+20001270:	ed9f 0a01 	vldr	s0, [pc, #4]	; 20001278 <__math_oflowf+0x8>
+20001274:	f7ff bfe6 	b.w	20001244 <xflowf>
+20001278:	70000000 	.word	0x70000000
+
+2000127c <__math_divzerof>:
+2000127c:	2800      	cmp	r0, #0
+2000127e:	ed9f 0a07 	vldr	s0, [pc, #28]	; 2000129c <__math_divzerof+0x20>
+20001282:	eeff 7a00 	vmov.f32	s15, #240	; 0xbf800000 -1.0
+20001286:	eeb7 7a00 	vmov.f32	s14, #112	; 0x3f800000  1.0
+2000128a:	bf08      	it	eq
+2000128c:	eef0 7a47 	vmoveq.f32	s15, s14
+20001290:	ee87 0a80 	vdiv.f32	s0, s15, s0
+20001294:	2022      	movs	r0, #34	; 0x22
+20001296:	f7ff bfc9 	b.w	2000122c <with_errnof>
+2000129a:	bf00      	nop
+2000129c:	00000000 	.word	0x00000000
+
+200012a0 <__math_invalidf>:
+200012a0:	ee70 7a40 	vsub.f32	s15, s0, s0
+200012a4:	eeb4 0a40 	vcmp.f32	s0, s0
+200012a8:	ee87 7aa7 	vdiv.f32	s14, s15, s15
+200012ac:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200012b0:	eeb0 0a47 	vmov.f32	s0, s14
+200012b4:	d602      	bvs.n	200012bc <__math_invalidf+0x1c>
+200012b6:	2021      	movs	r0, #33	; 0x21
+200012b8:	f7ff bfb8 	b.w	2000122c <with_errnof>
+200012bc:	4770      	bx	lr
+200012be:	bf00      	nop
+
+200012c0 <fabsf>:
+200012c0:	ee10 3a10 	vmov	r3, s0
+200012c4:	f023 4300 	bic.w	r3, r3, #2147483648	; 0x80000000
+200012c8:	ee00 3a10 	vmov	s0, r3
+200012cc:	4770      	bx	lr
+200012ce:	bf00      	nop
+
+200012d0 <finitef>:
+200012d0:	b082      	sub	sp, #8
+200012d2:	ed8d 0a01 	vstr	s0, [sp, #4]
+200012d6:	9801      	ldr	r0, [sp, #4]
+200012d8:	f020 4000 	bic.w	r0, r0, #2147483648	; 0x80000000
+200012dc:	f1b0 4fff 	cmp.w	r0, #2139095040	; 0x7f800000
+200012e0:	bfac      	ite	ge
+200012e2:	2000      	movge	r0, #0
+200012e4:	2001      	movlt	r0, #1
+200012e6:	b002      	add	sp, #8
+200012e8:	4770      	bx	lr
+200012ea:	bf00      	nop
+
+200012ec <scalbnf>:
+200012ec:	b082      	sub	sp, #8
+200012ee:	ed8d 0a01 	vstr	s0, [sp, #4]
+200012f2:	9b01      	ldr	r3, [sp, #4]
+200012f4:	f033 4200 	bics.w	r2, r3, #2147483648	; 0x80000000
+200012f8:	d02a      	beq.n	20001350 <scalbnf+0x64>
+200012fa:	f1b2 4fff 	cmp.w	r2, #2139095040	; 0x7f800000
+200012fe:	d223      	bcs.n	20001348 <scalbnf+0x5c>
+20001300:	f013 4fff 	tst.w	r3, #2139095040	; 0x7f800000
+20001304:	d128      	bne.n	20001358 <scalbnf+0x6c>
+20001306:	ed9d 7a01 	vldr	s14, [sp, #4]
+2000130a:	eddf 7a2a 	vldr	s15, [pc, #168]	; 200013b4 <scalbnf+0xc8>
+2000130e:	4b2a      	ldr	r3, [pc, #168]	; (200013b8 <scalbnf+0xcc>)
+20001310:	ee67 7a27 	vmul.f32	s15, s14, s15
+20001314:	4298      	cmp	r0, r3
+20001316:	edcd 7a01 	vstr	s15, [sp, #4]
+2000131a:	db37      	blt.n	2000138c <scalbnf+0xa0>
+2000131c:	9b01      	ldr	r3, [sp, #4]
+2000131e:	f3c3 52c7 	ubfx	r2, r3, #23, #8
+20001322:	3a19      	subs	r2, #25
+20001324:	4402      	add	r2, r0
+20001326:	2afe      	cmp	r2, #254	; 0xfe
+20001328:	dd1a      	ble.n	20001360 <scalbnf+0x74>
+2000132a:	ed9f 0a24 	vldr	s0, [pc, #144]	; 200013bc <scalbnf+0xd0>
+2000132e:	ed9f 7a24 	vldr	s14, [pc, #144]	; 200013c0 <scalbnf+0xd4>
+20001332:	9b01      	ldr	r3, [sp, #4]
+20001334:	2b00      	cmp	r3, #0
+20001336:	eef0 7a40 	vmov.f32	s15, s0
+2000133a:	bfb8      	it	lt
+2000133c:	eeb0 0a47 	vmovlt.f32	s0, s14
+20001340:	ee20 0a27 	vmul.f32	s0, s0, s15
+20001344:	b002      	add	sp, #8
+20001346:	4770      	bx	lr
+20001348:	ee30 0a00 	vadd.f32	s0, s0, s0
+2000134c:	b002      	add	sp, #8
+2000134e:	4770      	bx	lr
+20001350:	ed9d 0a01 	vldr	s0, [sp, #4]
+20001354:	b002      	add	sp, #8
+20001356:	4770      	bx	lr
+20001358:	0dd2      	lsrs	r2, r2, #23
+2000135a:	4402      	add	r2, r0
+2000135c:	2afe      	cmp	r2, #254	; 0xfe
+2000135e:	dce4      	bgt.n	2000132a <scalbnf+0x3e>
+20001360:	2a00      	cmp	r2, #0
+20001362:	dc0b      	bgt.n	2000137c <scalbnf+0x90>
+20001364:	f112 0f16 	cmn.w	r2, #22
+20001368:	da17      	bge.n	2000139a <scalbnf+0xae>
+2000136a:	f24c 3350 	movw	r3, #50000	; 0xc350
+2000136e:	4298      	cmp	r0, r3
+20001370:	dcdb      	bgt.n	2000132a <scalbnf+0x3e>
+20001372:	ed9f 0a14 	vldr	s0, [pc, #80]	; 200013c4 <scalbnf+0xd8>
+20001376:	ed9f 7a14 	vldr	s14, [pc, #80]	; 200013c8 <scalbnf+0xdc>
+2000137a:	e7da      	b.n	20001332 <scalbnf+0x46>
+2000137c:	f023 43ff 	bic.w	r3, r3, #2139095040	; 0x7f800000
+20001380:	ea43 53c2 	orr.w	r3, r3, r2, lsl #23
+20001384:	ee00 3a10 	vmov	s0, r3
+20001388:	b002      	add	sp, #8
+2000138a:	4770      	bx	lr
+2000138c:	ed9f 0a0d 	vldr	s0, [pc, #52]	; 200013c4 <scalbnf+0xd8>
+20001390:	eddd 7a01 	vldr	s15, [sp, #4]
+20001394:	ee27 0a80 	vmul.f32	s0, s15, s0
+20001398:	e7d8      	b.n	2000134c <scalbnf+0x60>
+2000139a:	3219      	adds	r2, #25
+2000139c:	f023 43ff 	bic.w	r3, r3, #2139095040	; 0x7f800000
+200013a0:	ea43 53c2 	orr.w	r3, r3, r2, lsl #23
+200013a4:	eddf 7a09 	vldr	s15, [pc, #36]	; 200013cc <scalbnf+0xe0>
+200013a8:	ee07 3a10 	vmov	s14, r3
+200013ac:	ee27 0a27 	vmul.f32	s0, s14, s15
+200013b0:	e7cc      	b.n	2000134c <scalbnf+0x60>
+200013b2:	bf00      	nop
+200013b4:	4c000000 	.word	0x4c000000
+200013b8:	ffff3cb0 	.word	0xffff3cb0
+200013bc:	7149f2ca 	.word	0x7149f2ca
+200013c0:	f149f2ca 	.word	0xf149f2ca
+200013c4:	0da24260 	.word	0x0da24260
+200013c8:	8da24260 	.word	0x8da24260
+200013cc:	33000000 	.word	0x33000000
+
+200013d0 <__errno>:
+200013d0:	4b01      	ldr	r3, [pc, #4]	; (200013d8 <__errno+0x8>)
+200013d2:	6818      	ldr	r0, [r3, #0]
+200013d4:	4770      	bx	lr
+200013d6:	bf00      	nop
+200013d8:	200014a8 	.word	0x200014a8
+
+200013dc <memset>:
+200013dc:	0783      	lsls	r3, r0, #30
+200013de:	b530      	push	{r4, r5, lr}
+200013e0:	d048      	beq.n	20001474 <memset+0x98>
+200013e2:	1e54      	subs	r4, r2, #1
+200013e4:	2a00      	cmp	r2, #0
+200013e6:	d03f      	beq.n	20001468 <memset+0x8c>
+200013e8:	b2ca      	uxtb	r2, r1
+200013ea:	4603      	mov	r3, r0
+200013ec:	e001      	b.n	200013f2 <memset+0x16>
+200013ee:	3c01      	subs	r4, #1
+200013f0:	d33a      	bcc.n	20001468 <memset+0x8c>
+200013f2:	f803 2b01 	strb.w	r2, [r3], #1
+200013f6:	079d      	lsls	r5, r3, #30
+200013f8:	d1f9      	bne.n	200013ee <memset+0x12>
+200013fa:	2c03      	cmp	r4, #3
+200013fc:	d92d      	bls.n	2000145a <memset+0x7e>
+200013fe:	b2cd      	uxtb	r5, r1
+20001400:	ea45 2505 	orr.w	r5, r5, r5, lsl #8
+20001404:	2c0f      	cmp	r4, #15
+20001406:	ea45 4505 	orr.w	r5, r5, r5, lsl #16
+2000140a:	d936      	bls.n	2000147a <memset+0x9e>
+2000140c:	f1a4 0210 	sub.w	r2, r4, #16
+20001410:	f022 0c0f 	bic.w	ip, r2, #15
+20001414:	f103 0e20 	add.w	lr, r3, #32
+20001418:	44e6      	add	lr, ip
+2000141a:	ea4f 1c12 	mov.w	ip, r2, lsr #4
+2000141e:	f103 0210 	add.w	r2, r3, #16
+20001422:	e942 5504 	strd	r5, r5, [r2, #-16]
+20001426:	e942 5502 	strd	r5, r5, [r2, #-8]
+2000142a:	3210      	adds	r2, #16
+2000142c:	4572      	cmp	r2, lr
+2000142e:	d1f8      	bne.n	20001422 <memset+0x46>
+20001430:	f10c 0201 	add.w	r2, ip, #1
+20001434:	f014 0f0c 	tst.w	r4, #12
+20001438:	eb03 1202 	add.w	r2, r3, r2, lsl #4
+2000143c:	f004 0c0f 	and.w	ip, r4, #15
+20001440:	d013      	beq.n	2000146a <memset+0x8e>
+20001442:	f1ac 0304 	sub.w	r3, ip, #4
+20001446:	f023 0303 	bic.w	r3, r3, #3
+2000144a:	3304      	adds	r3, #4
+2000144c:	4413      	add	r3, r2
+2000144e:	f842 5b04 	str.w	r5, [r2], #4
+20001452:	4293      	cmp	r3, r2
+20001454:	d1fb      	bne.n	2000144e <memset+0x72>
+20001456:	f00c 0403 	and.w	r4, ip, #3
+2000145a:	b12c      	cbz	r4, 20001468 <memset+0x8c>
+2000145c:	b2ca      	uxtb	r2, r1
+2000145e:	441c      	add	r4, r3
+20001460:	f803 2b01 	strb.w	r2, [r3], #1
+20001464:	429c      	cmp	r4, r3
+20001466:	d1fb      	bne.n	20001460 <memset+0x84>
+20001468:	bd30      	pop	{r4, r5, pc}
+2000146a:	4664      	mov	r4, ip
+2000146c:	4613      	mov	r3, r2
+2000146e:	2c00      	cmp	r4, #0
+20001470:	d1f4      	bne.n	2000145c <memset+0x80>
+20001472:	e7f9      	b.n	20001468 <memset+0x8c>
+20001474:	4603      	mov	r3, r0
+20001476:	4614      	mov	r4, r2
+20001478:	e7bf      	b.n	200013fa <memset+0x1e>
+2000147a:	461a      	mov	r2, r3
+2000147c:	46a4      	mov	ip, r4
+2000147e:	e7e0      	b.n	20001442 <memset+0x66>
+
+20001480 <___osc_white_veneer>:
+20001480:	f85f f000 	ldr.w	pc, [pc]	; 20001484 <___osc_white_veneer+0x4>
+20001484:	0801edb9 	.word	0x0801edb9

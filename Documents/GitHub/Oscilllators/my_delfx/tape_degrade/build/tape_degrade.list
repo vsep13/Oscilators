@@ -1,0 +1,608 @@
+
+/Users/paul/Documents/GitHub/Oscilllators/my_delfx/tape_degrade/build/tape_degrade.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+20019044 <_text_start>:
+}
+
+__attribute__((weak)) void _hook_process(float *xn, uint32_t frames) {
+  (void)xn;
+  (void)frames;
+}
+20019044:	4770      	bx	lr
+
+20019046 <_hook_suspend>:
+
+__attribute__((weak)) void _hook_suspend(void) {}
+20019046:	4770      	bx	lr
+__attribute__((weak)) void _hook_resume(void) {}
+
+__attribute__((weak)) void _hook_param(uint8_t index, int32_t value) {
+  (void)index;
+  (void)value;
+}
+20019048:	4770      	bx	lr
+
+2001904a <_hook_resume>:
+2001904a:	4770      	bx	lr
+}
+2001904c:	4770      	bx	lr
+
+2001904e <_entry>:
+__attribute__((used)) void _entry(uint32_t platform, uint32_t api) {
+2001904e:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+    *(bss_p++) = 0;
+20019052:	4a0e      	ldr	r2, [pc, #56]	; (2001908c <_entry+0x3e>)
+  const size_t count = __init_array_end - __init_array_start;
+20019054:	4d0e      	ldr	r5, [pc, #56]	; (20019090 <_entry+0x42>)
+20019056:	4c0f      	ldr	r4, [pc, #60]	; (20019094 <_entry+0x46>)
+__attribute__((used)) void _entry(uint32_t platform, uint32_t api) {
+20019058:	4606      	mov	r6, r0
+    *(bss_p++) = 0;
+2001905a:	480f      	ldr	r0, [pc, #60]	; (20019098 <_entry+0x4a>)
+__attribute__((used)) void _entry(uint32_t platform, uint32_t api) {
+2001905c:	460f      	mov	r7, r1
+    *(bss_p++) = 0;
+2001905e:	1a12      	subs	r2, r2, r0
+20019060:	2100      	movs	r1, #0
+20019062:	f000 f9cd 	bl	20019400 <memset>
+  const size_t count = __init_array_end - __init_array_start;
+20019066:	1b64      	subs	r4, r4, r5
+20019068:	10a4      	asrs	r4, r4, #2
+  for (size_t i = 0; i < count; ++i) {
+2001906a:	f04f 0800 	mov.w	r8, #0
+2001906e:	45a0      	cmp	r8, r4
+20019070:	d105      	bne.n	2001907e <_entry+0x30>
+  _hook_init(platform, api);
+20019072:	4639      	mov	r1, r7
+20019074:	4630      	mov	r0, r6
+20019076:	f000 f811 	bl	2001909c <_hook_init>
+}
+2001907a:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+    __init_fptr init_p = (__init_fptr)__init_array_start[i];
+2001907e:	f855 3b04 	ldr.w	r3, [r5], #4
+    if (init_p != NULL)
+20019082:	b103      	cbz	r3, 20019086 <_entry+0x38>
+      init_p();
+20019084:	4798      	blx	r3
+  for (size_t i = 0; i < count; ++i) {
+20019086:	f108 0801 	add.w	r8, r8, #1
+2001908a:	e7f0      	b.n	2001906e <_entry+0x20>
+2001908c:	200194e4 	.word	0x200194e4
+20019090:	20019040 	.word	0x20019040
+20019094:	20019044 	.word	0x20019044
+20019098:	200194a8 	.word	0x200194a8
+
+2001909c <_hook_init>:
+     *
+     * @note Will round size to next power of two.
+     */
+    inline __attribute__((optimize("Ofast"),always_inline))
+    void setMemory(float *ram, size_t line_size) {
+      mLine = ram;
+2001909c:	4b10      	ldr	r3, [pc, #64]	; (200190e0 <_hook_init+0x44>)
+2001909e:	4a11      	ldr	r2, [pc, #68]	; (200190e4 <_hook_init+0x48>)
+200190a0:	601a      	str	r2, [r3, #0]
+      mSize = nextpow2_u32(line_size); // must be power of 2
+      mMask = (mSize-1);
+200190a2:	f44f 3080 	mov.w	r0, #65536	; 0x10000
+200190a6:	f64f 71ff 	movw	r1, #65535	; 0xffff
+200190aa:	e9c3 0102 	strd	r0, r1, [r3, #8]
+      mWriteIdx = 0;
+200190ae:	2100      	movs	r1, #0
+  (void)platform;
+  (void)api;
+
+  // Initialize Delay Line
+  s_state.s_delay_ram.setMemory(s_delay_ram_buf, MAX_DELAY_SAMPLES);
+  s_state.delay_buffer = s_delay_ram_buf;
+200190b0:	e9c3 1204 	strd	r1, r2, [r3, #16]
+200190b4:	f44f 4080 	mov.w	r0, #16384	; 0x4000
+void buf_clr_f32(float * __restrict__ ptr,
+                 const uint32_t len)
+{
+  const float *end = ptr + ((len>>2)<<2);
+  for (; ptr != end; ) {
+    REP4(*(ptr++) = 0);
+200190b8:	2100      	movs	r1, #0
+200190ba:	6011      	str	r1, [r2, #0]
+200190bc:	6051      	str	r1, [r2, #4]
+200190be:	6091      	str	r1, [r2, #8]
+  for (; ptr != end; ) {
+200190c0:	3801      	subs	r0, #1
+200190c2:	f102 0210 	add.w	r2, r2, #16
+    REP4(*(ptr++) = 0);
+200190c6:	f842 1c04 	str.w	r1, [r2, #-4]
+  for (; ptr != end; ) {
+200190ca:	d1f6      	bne.n	200190ba <_hook_init+0x1e>
+  s_state.s_delay_ram.clear();
+
+  // Initialize State
+  s_state.wow_phase = 0.f;
+  s_state.flutter_phase = 0.f;
+  s_state.rng_state = 0xCAFEBABE;
+200190cc:	4a06      	ldr	r2, [pc, #24]	; (200190e8 <_hook_init+0x4c>)
+200190ce:	621a      	str	r2, [r3, #32]
+  s_state.p_time = 0.5f;
+200190d0:	f04f 527c 	mov.w	r2, #1056964608	; 0x3f000000
+  s_state.wow_phase = 0.f;
+200190d4:	6199      	str	r1, [r3, #24]
+  s_state.flutter_phase = 0.f;
+200190d6:	61d9      	str	r1, [r3, #28]
+  s_state.p_time = 0.5f;
+200190d8:	625a      	str	r2, [r3, #36]	; 0x24
+  s_state.p_depth = 0.0f;
+200190da:	6299      	str	r1, [r3, #40]	; 0x28
+  s_state.lpf.z1 = 0.f;
+200190dc:	62d9      	str	r1, [r3, #44]	; 0x2c
+}
+200190de:	4770      	bx	lr
+200190e0:	200194a8 	.word	0x200194a8
+200190e4:	c0420000 	.word	0xc0420000
+200190e8:	cafebabe 	.word	0xcafebabe
+
+200190ec <_hook_process>:
+  // Knob A (Time) -> Bandpass Center Frequency
+  // 0% -> Low Mids (Dark/Muddy)
+  // 100% -> High Mids (Telephone/Radio)
+  // We maintain a fixed bandwidth by offsetting LPF and HPF cutoffs.
+
+  float knob_val = s_state.p_time;
+200190ec:	4ba4      	ldr	r3, [pc, #656]	; (20019380 <_hook_process+0x294>)
+  float lpf_coeff = 0.2f + (knob_val * 0.7f);
+
+  // HPF Cutoff (Bottom of the band)
+  // Range: 0.01 (Open) to 0.7 (Closed)
+  // Follows the LPF but stays below it to create a passband.
+  float hpf_coeff = 0.01f + (knob_val * 0.6f);
+200190ee:	ed9f 1aa5 	vldr	s2, [pc, #660]	; 20019384 <_hook_process+0x298>
+  float knob_val = s_state.p_time;
+200190f2:	edd3 7a09 	vldr	s15, [r3, #36]	; 0x24
+  float lpf_coeff = 0.2f + (knob_val * 0.7f);
+200190f6:	ed9f 7aa4 	vldr	s14, [pc, #656]	; 20019388 <_hook_process+0x29c>
+200190fa:	eddf 3aa4 	vldr	s7, [pc, #656]	; 2001938c <_hook_process+0x2a0>
+  float hpf_coeff = 0.01f + (knob_val * 0.6f);
+200190fe:	eddf 1aa4 	vldr	s3, [pc, #656]	; 20019390 <_hook_process+0x2a4>
+
+  // Knob B (Depth) -> Macro (Vibrato + Drive + Noise)
+  float mod_depth = s_state.p_depth * 40.f;      // Vibrato depth
+20019102:	ed9f 3aa4 	vldr	s6, [pc, #656]	; 20019394 <_hook_process+0x2a8>
+  float drive = 1.0f + (s_state.p_depth * 4.0f); // Saturation drive
+  float noise_level = s_state.p_depth * 0.005f;  // Noise level
+20019106:	eddf 4aa4 	vldr	s9, [pc, #656]	; 20019398 <_hook_process+0x2ac>
+2001910a:	ed93 6a0d 	vldr	s12, [r3, #52]	; 0x34
+2001910e:	edd3 5a0e 	vldr	s11, [r3, #56]	; 0x38
+}
+
+// White Noise Generator
+inline float osc_white(uint32_t &rng_state) {
+  rng_state = rng_state * 1664525 + 1013904223;
+  return (float)rng_state / (float)0xFFFFFFFF;
+20019112:	ed9f 4aa2 	vldr	s8, [pc, #648]	; 2001939c <_hook_process+0x2b0>
+  float hpf_coeff = 0.01f + (knob_val * 0.6f);
+20019116:	eeb0 0a41 	vmov.f32	s0, s2
+  float drive = 1.0f + (s_state.p_depth * 4.0f); // Saturation drive
+2001911a:	eef7 6a00 	vmov.f32	s13, #112	; 0x3f800000  1.0
+  float lpf_coeff = 0.2f + (knob_val * 0.7f);
+2001911e:	eee7 3a87 	vfma.f32	s7, s15, s14
+void DELFX_PROCESS(float *xn, uint32_t frames) {
+20019122:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+  float hpf_coeff = 0.01f + (knob_val * 0.6f);
+20019126:	eea7 0aa1 	vfma.f32	s0, s15, s3
+     *
+     * @param s Sample to write
+     */
+    inline __attribute__((optimize("Ofast"),always_inline))
+    void write(const float s) {
+      mLine[(mWriteIdx--) & mMask] = s;
+2001912a:	e9d3 8203 	ldrd	r8, r2, [r3, #12]
+  float mod_depth = s_state.p_depth * 40.f;      // Vibrato depth
+2001912e:	edd3 7a0a 	vldr	s15, [r3, #40]	; 0x28
+20019132:	6a1c      	ldr	r4, [r3, #32]
+20019134:	f8d3 e000 	ldr.w	lr, [r3]
+  rng_state = rng_state * 1664525 + 1013904223;
+20019138:	4f99      	ldr	r7, [pc, #612]	; (200193a0 <_hook_process+0x2b4>)
+2001913a:	4e9a      	ldr	r6, [pc, #616]	; (200193a4 <_hook_process+0x2b8>)
+
+  // Gain Compensation
+  // As Drive increases (1x -> 5x), we attenuate output (1x -> 0.25x)
+  // This maintains roughly unity gain so volume doesn't jump.
+  float gain_comp = 1.0f / (1.0f + (s_state.p_depth * 3.0f));
+2001913c:	eeb0 5a08 	vmov.f32	s10, #8	; 0x40400000  3.0
+20019140:	eeb0 7a66 	vmov.f32	s14, s13
+20019144:	eea7 7a85 	vfma.f32	s14, s15, s10
+20019148:	2500      	movs	r5, #0
+2001914a:	3008      	adds	r0, #8
+void DELFX_PROCESS(float *xn, uint32_t frames) {
+2001914c:	ed2d 8b08 	vpush	{d8-d11}
+  float gain_comp = 1.0f / (1.0f + (s_state.p_depth * 3.0f));
+20019150:	eec6 0a87 	vdiv.f32	s1, s13, s14
+20019154:	1a51      	subs	r1, r2, r1
+20019156:	46ac      	mov	ip, r5
+  float drive = 1.0f + (s_state.p_depth * 4.0f); // Saturation drive
+20019158:	eef1 2a00 	vmov.f32	s5, #16	; 0x40800000  4.0
+2001915c:	eeb0 8a66 	vmov.f32	s16, s13
+20019160:	eea7 8aa2 	vfma.f32	s16, s15, s5
+  float mod_depth = s_state.p_depth * 40.f;      // Vibrato depth
+20019164:	ee27 3a83 	vmul.f32	s6, s15, s6
+  float noise_level = s_state.p_depth * 0.005f;  // Noise level
+20019168:	ee67 4aa4 	vmul.f32	s9, s15, s9
+    float in_r = *in++;
+
+    float mono_in = (in_l + in_r) * 0.5f;
+
+    // 1. Calculate Read Position (Dual LFOs + Drift)
+    s_state.wow_phase += lfo1_rate;
+2001916c:	eddf 8a8e 	vldr	s17, [pc, #568]	; 200193a8 <_hook_process+0x2bc>
+    if (s_state.wow_phase > 1.f)
+      s_state.wow_phase -= 1.f;
+    float tri1 = (s_state.wow_phase < 0.5f) ? (s_state.wow_phase * 4.f - 1.f)
+                                            : (3.f - s_state.wow_phase * 4.f);
+
+    s_state.flutter_phase += lfo2_rate;
+20019170:	ed9f 9a8e 	vldr	s18, [pc, #568]	; 200193ac <_hook_process+0x2c0>
+    float mono_in = (in_l + in_r) * 0.5f;
+20019174:	eeb6 2a00 	vmov.f32	s4, #96	; 0x3f000000  0.5
+  for (uint32_t i = 0; i < frames; i++) {
+20019178:	428a      	cmp	r2, r1
+2001917a:	f000 80ec 	beq.w	20019356 <_hook_process+0x26a>
+    float mono_in = (in_l + in_r) * 0.5f;
+2001917e:	ed50 7a01 	vldr	s15, [r0, #-4]
+20019182:	ed10 7a02 	vldr	s14, [r0, #-8]
+    float tri2 = (s_state.flutter_phase < 0.5f)
+                     ? (s_state.flutter_phase * 4.f - 1.f)
+                     : (3.f - s_state.flutter_phase * 4.f);
+
+    static float drift = 0.f;
+    if (osc_white(s_state.rng_state) > 0.99f) {
+20019186:	eddf aa8a 	vldr	s21, [pc, #552]	; 200193b0 <_hook_process+0x2c4>
+    float mono_in = (in_l + in_r) * 0.5f;
+2001918a:	ee37 7a27 	vadd.f32	s14, s14, s15
+    s_state.wow_phase += lfo1_rate;
+2001918e:	edd3 7a06 	vldr	s15, [r3, #24]
+20019192:	ee77 7aa8 	vadd.f32	s15, s15, s17
+20019196:	fb07 6404 	mla	r4, r7, r4, r6
+    if (s_state.wow_phase > 1.f)
+2001919a:	eef4 7ae6 	vcmpe.f32	s15, s13
+2001919e:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+      s_state.wow_phase -= 1.f;
+200191a2:	bfc8      	it	gt
+200191a4:	ee77 7ae6 	vsubgt.f32	s15, s15, s13
+    float mono_in = (in_l + in_r) * 0.5f;
+200191a8:	ee27 7a02 	vmul.f32	s14, s14, s4
+      s_state.wow_phase -= 1.f;
+200191ac:	edc3 7a06 	vstr	s15, [r3, #24]
+    float tri1 = (s_state.wow_phase < 0.5f) ? (s_state.wow_phase * 4.f - 1.f)
+200191b0:	edd3 7a06 	vldr	s15, [r3, #24]
+200191b4:	ee27 aaa2 	vmul.f32	s20, s15, s5
+200191b8:	eef4 7ac2 	vcmpe.f32	s15, s4
+    s_state.flutter_phase += lfo2_rate;
+200191bc:	edd3 7a07 	vldr	s15, [r3, #28]
+200191c0:	ee77 7a89 	vadd.f32	s15, s15, s18
+    float tri1 = (s_state.wow_phase < 0.5f) ? (s_state.wow_phase * 4.f - 1.f)
+200191c4:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+    if (s_state.flutter_phase > 1.f)
+200191c8:	eef4 7ae6 	vcmpe.f32	s15, s13
+    float tri1 = (s_state.wow_phase < 0.5f) ? (s_state.wow_phase * 4.f - 1.f)
+200191cc:	bf4c      	ite	mi
+200191ce:	ee3a aa66 	vsubmi.f32	s20, s20, s13
+200191d2:	ee35 aa4a 	vsubpl.f32	s20, s10, s20
+    if (s_state.flutter_phase > 1.f)
+200191d6:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+      s_state.flutter_phase -= 1.f;
+200191da:	bfc8      	it	gt
+200191dc:	ee77 7ae6 	vsubgt.f32	s15, s15, s13
+200191e0:	edc3 7a07 	vstr	s15, [r3, #28]
+    float tri2 = (s_state.flutter_phase < 0.5f)
+200191e4:	edd3 9a07 	vldr	s19, [r3, #28]
+                     ? (s_state.flutter_phase * 4.f - 1.f)
+200191e8:	ee69 7aa2 	vmul.f32	s15, s19, s5
+200191ec:	eef4 9ac2 	vcmpe.f32	s19, s4
+  return (float)rng_state / (float)0xFFFFFFFF;
+200191f0:	ee09 4a90 	vmov	s19, r4
+200191f4:	eef8 9a69 	vcvt.f32.u32	s19, s19
+200191f8:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200191fc:	ee69 9a84 	vmul.f32	s19, s19, s8
+20019200:	bf48      	it	mi
+20019202:	ee77 7ae6 	vsubmi.f32	s15, s15, s13
+    if (osc_white(s_state.rng_state) > 0.99f) {
+20019206:	eef4 9aea 	vcmpe.f32	s19, s21
+                     ? (s_state.flutter_phase * 4.f - 1.f)
+2001920a:	bf58      	it	pl
+2001920c:	ee75 7a67 	vsubpl.f32	s15, s10, s15
+    if (osc_white(s_state.rng_state) > 0.99f) {
+20019210:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+20019214:	eefe 9a00 	vmov.f32	s19, #224	; 0xbf000000 -0.5
+20019218:	dd0c      	ble.n	20019234 <_hook_process+0x148>
+  rng_state = rng_state * 1664525 + 1013904223;
+2001921a:	fb07 6404 	mla	r4, r7, r4, r6
+  return (float)rng_state / (float)0xFFFFFFFF;
+2001921e:	ee0a 4a90 	vmov	s21, r4
+20019222:	eeb8 ba6a 	vcvt.f32.u32	s22, s21
+      drift += (osc_white(s_state.rng_state) - 0.5f) * 0.01f;
+20019226:	eef0 aa69 	vmov.f32	s21, s19
+2001922a:	eeeb aa04 	vfma.f32	s21, s22, s8
+2001922e:	2501      	movs	r5, #1
+20019230:	eeaa 6a81 	vfma.f32	s12, s21, s2
+    }
+    if (drift > 1.f)
+20019234:	eeb4 6ae6 	vcmpe.f32	s12, s13
+20019238:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+2001923c:	f300 8081 	bgt.w	20019342 <_hook_process+0x256>
+      drift = 1.f;
+    if (drift < -1.f)
+20019240:	eeff aa00 	vmov.f32	s21, #240	; 0xbf800000 -1.0
+20019244:	eeb4 6aea 	vcmpe.f32	s12, s21
+20019248:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+2001924c:	d502      	bpl.n	20019254 <_hook_process+0x168>
+2001924e:	2501      	movs	r5, #1
+      drift = -1.f;
+20019250:	eeb0 6a6a 	vmov.f32	s12, s21
+
+    float total_mod = (tri1 * 0.6f) + (tri2 * 0.3f) + (drift * 0.1f);
+20019254:	eddf aa57 	vldr	s21, [pc, #348]	; 200193b4 <_hook_process+0x2c8>
+20019258:	ee67 7aaa 	vmul.f32	s15, s15, s21
+    if (current_delay < 10.f)
+      current_delay = 10.f;
+
+    // 2. Write Input to Delay (No Feedback)
+    // We saturate BEFORE the delay to act like recording to tape
+    float saturated_in = softclip(mono_in * drive);
+2001925c:	ee28 7a07 	vmul.f32	s14, s16, s14
+    float total_mod = (tri1 * 0.6f) + (tri2 * 0.3f) + (drift * 0.1f);
+20019260:	eeea 7a21 	vfma.f32	s15, s20, s3
+20019264:	ed9f aa54 	vldr	s20, [pc, #336]	; 200193b8 <_hook_process+0x2cc>
+20019268:	eee6 7a0a 	vfma.f32	s15, s12, s20
+    smoothed_mod += 0.0005f * (total_mod - smoothed_mod);
+2001926c:	ed9f aa53 	vldr	s20, [pc, #332]	; 200193bc <_hook_process+0x2d0>
+20019270:	ee77 7ae5 	vsub.f32	s15, s15, s11
+20019274:	eee7 5a8a 	vfma.f32	s11, s15, s20
+    float current_delay = delay_samples_base + (smoothed_mod * mod_depth);
+20019278:	eddf 7a51 	vldr	s15, [pc, #324]	; 200193c0 <_hook_process+0x2d4>
+2001927c:	eee5 7a83 	vfma.f32	s15, s11, s6
+    if (current_delay < 10.f)
+20019280:	eeb2 aa04 	vmov.f32	s20, #36	; 0x41200000  10.0
+      current_delay = 10.f;
+20019284:	eef4 7a4a 	vcmp.f32	s15, s20
+20019288:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+2001928c:	bf48      	it	mi
+2001928e:	eef0 7a4a 	vmovmi.f32	s15, s20
+  if (x < -3.0f)
+20019292:	eeb8 aa08 	vmov.f32	s20, #136	; 0xc0400000 -3.0
+20019296:	eeb4 7aca 	vcmpe.f32	s14, s20
+2001929a:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+2001929e:	d454      	bmi.n	2001934a <_hook_process+0x25e>
+  if (x > 3.0f)
+200192a0:	eeb4 7ac5 	vcmpe.f32	s14, s10
+200192a4:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200192a8:	dc52      	bgt.n	20019350 <_hook_process+0x264>
+  return x * (27.0f + x * x) / (27.0f + 9.0f * x * x);
+200192aa:	eeb3 aa0b 	vmov.f32	s20, #59	; 0x41d80000  27.0
+200192ae:	eef0 aa4a 	vmov.f32	s21, s20
+200192b2:	eeb2 ba02 	vmov.f32	s22, #34	; 0x41100000  9.0
+200192b6:	eee7 aa07 	vfma.f32	s21, s14, s14
+200192ba:	ee27 ba0b 	vmul.f32	s22, s14, s22
+200192be:	ee67 aa2a 	vmul.f32	s21, s14, s21
+200192c2:	eea7 aa0b 	vfma.f32	s20, s14, s22
+200192c6:	ee8a 7a8a 	vdiv.f32	s14, s21, s20
+200192ca:	f102 3cff 	add.w	ip, r2, #4294967295	; 0xffffffff
+200192ce:	ea08 0202 	and.w	r2, r8, r2
+200192d2:	eb0e 0282 	add.w	r2, lr, r2, lsl #2
+  rng_state = rng_state * 1664525 + 1013904223;
+200192d6:	fb07 6404 	mla	r4, r7, r4, r6
+200192da:	3008      	adds	r0, #8
+    s_state.s_delay_ram.write(saturated_in);
+
+    // 3. Read from Delay
+    float delayed_sig = s_state.s_delay_ram.read(current_delay);
+200192dc:	eefc 7ae7 	vcvt.u32.f32	s15, s15
+200192e0:	ed82 7a00 	vstr	s14, [r2]
+200192e4:	ee17 2a90 	vmov	r2, s15
+     * @param pos Offset from write index
+     * @return Sample at given position from write index
+     */
+    inline __attribute__((optimize("Ofast"),always_inline))
+    float read(const uint32_t pos) {
+      return mLine[(mWriteIdx + pos) & mMask];
+200192e8:	4462      	add	r2, ip
+200192ea:	ea02 0208 	and.w	r2, r2, r8
+200192ee:	eb0e 0282 	add.w	r2, lr, r2, lsl #2
+    z1 += coeff * (x - z1);
+200192f2:	ed93 7a0b 	vldr	s14, [r3, #44]	; 0x2c
+200192f6:	ed92 aa00 	vldr	s20, [r2]
+200192fa:	ee3a aa47 	vsub.f32	s20, s20, s14
+200192fe:	eef0 7a47 	vmov.f32	s15, s14
+20019302:	eee3 7a8a 	vfma.f32	s15, s7, s20
+      mLine[(mWriteIdx--) & mMask] = s;
+20019306:	4662      	mov	r2, ip
+  for (uint32_t i = 0; i < frames; i++) {
+20019308:	f04f 0c01 	mov.w	ip, #1
+2001930c:	ed93 7a0c 	vldr	s14, [r3, #48]	; 0x30
+20019310:	edc3 7a0b 	vstr	s15, [r3, #44]	; 0x2c
+20019314:	ee37 aac7 	vsub.f32	s20, s15, s14
+20019318:	eea0 7a0a 	vfma.f32	s14, s0, s20
+2001931c:	ed83 7a0c 	vstr	s14, [r3, #48]	; 0x30
+    // We use a separate OnePole state for the HPF part
+    float hpf_in = delayed_sig;
+    s_state.hpf.process(
+        hpf_in,
+        hpf_coeff); // hpf_in becomes the low-passed signal of the HPF branch
+    delayed_sig = delayed_sig - hpf_in; // Subtract lows to get highs
+20019320:	ee77 7ac7 	vsub.f32	s15, s15, s14
+  return (float)rng_state / (float)0xFFFFFFFF;
+20019324:	ee07 4a10 	vmov	s14, r4
+20019328:	eeb8 7a47 	vcvt.f32.u32	s14, s14
+
+    // Add Noise
+    float noise = (osc_white(s_state.rng_state) - 0.5f) * noise_level;
+2001932c:	eee7 9a04 	vfma.f32	s19, s14, s8
+    float out_sig = delayed_sig + noise;
+20019330:	eee9 7aa4 	vfma.f32	s15, s19, s9
+
+    // Apply Gain Compensation
+    out_sig *= gain_comp;
+20019334:	ee60 7aa7 	vmul.f32	s15, s1, s15
+
+    // 5. Output
+    float out_l = out_sig;
+    float out_r = out_sig;
+
+    *out++ = out_l;
+20019338:	ed40 7a04 	vstr	s15, [r0, #-16]
+    *out++ = out_r;
+2001933c:	ed40 7a03 	vstr	s15, [r0, #-12]
+  for (uint32_t i = 0; i < frames; i++) {
+20019340:	e71a      	b.n	20019178 <_hook_process+0x8c>
+20019342:	2501      	movs	r5, #1
+      drift = 1.f;
+20019344:	eeb7 6a00 	vmov.f32	s12, #112	; 0x3f800000  1.0
+20019348:	e784      	b.n	20019254 <_hook_process+0x168>
+    return -1.0f;
+2001934a:	eebf 7a00 	vmov.f32	s14, #240	; 0xbf800000 -1.0
+2001934e:	e7bc      	b.n	200192ca <_hook_process+0x1de>
+    return 1.0f;
+20019350:	eeb7 7a00 	vmov.f32	s14, #112	; 0x3f800000  1.0
+20019354:	e7b9      	b.n	200192ca <_hook_process+0x1de>
+20019356:	f1bc 0f00 	cmp.w	ip, #0
+2001935a:	d00d      	beq.n	20019378 <_hook_process+0x28c>
+2001935c:	621c      	str	r4, [r3, #32]
+2001935e:	b125      	cbz	r5, 2001936a <_hook_process+0x27e>
+20019360:	ed83 6a0d 	vstr	s12, [r3, #52]	; 0x34
+20019364:	f1bc 0f00 	cmp.w	ip, #0
+20019368:	d002      	beq.n	20019370 <_hook_process+0x284>
+2001936a:	edc3 5a0e 	vstr	s11, [r3, #56]	; 0x38
+2001936e:	6119      	str	r1, [r3, #16]
+  }
+}
+20019370:	ecbd 8b08 	vpop	{d8-d11}
+20019374:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+20019378:	2d00      	cmp	r5, #0
+2001937a:	d1f1      	bne.n	20019360 <_hook_process+0x274>
+2001937c:	e7f8      	b.n	20019370 <_hook_process+0x284>
+2001937e:	bf00      	nop
+20019380:	200194a8 	.word	0x200194a8
+20019384:	3c23d70a 	.word	0x3c23d70a
+20019388:	3f333333 	.word	0x3f333333
+2001938c:	3e4ccccd 	.word	0x3e4ccccd
+20019390:	3f19999a 	.word	0x3f19999a
+20019394:	42200000 	.word	0x42200000
+20019398:	3ba3d70a 	.word	0x3ba3d70a
+2001939c:	2f800000 	.word	0x2f800000
+200193a0:	0019660d 	.word	0x0019660d
+200193a4:	3c6ef35f 	.word	0x3c6ef35f
+200193a8:	3951b717 	.word	0x3951b717
+200193ac:	39ad03da 	.word	0x39ad03da
+200193b0:	3f7d70a4 	.word	0x3f7d70a4
+200193b4:	3e99999a 	.word	0x3e99999a
+200193b8:	3dcccccd 	.word	0x3dcccccd
+200193bc:	3a03126f 	.word	0x3a03126f
+200193c0:	43f00000 	.word	0x43f00000
+
+200193c4 <_hook_param>:
+
+void DELFX_PARAM(uint8_t index, int32_t value) {
+  const float valf = q31_to_f32(value);
+200193c4:	ee07 1a90 	vmov	s15, r1
+200193c8:	eefa 7ae0 	vcvt.f32.s32	s15, s15, #31
+  switch (index) {
+200193cc:	b110      	cbz	r0, 200193d4 <_hook_param+0x10>
+200193ce:	2801      	cmp	r0, #1
+200193d0:	d004      	beq.n	200193dc <_hook_param+0x18>
+200193d2:	4770      	bx	lr
+  case k_user_delfx_param_time:
+    s_state.p_time = valf;
+200193d4:	4b03      	ldr	r3, [pc, #12]	; (200193e4 <_hook_param+0x20>)
+200193d6:	edc3 7a09 	vstr	s15, [r3, #36]	; 0x24
+    break;
+200193da:	4770      	bx	lr
+  case k_user_delfx_param_depth:
+    s_state.p_depth = valf;
+200193dc:	4b01      	ldr	r3, [pc, #4]	; (200193e4 <_hook_param+0x20>)
+200193de:	edc3 7a0a 	vstr	s15, [r3, #40]	; 0x28
+    break;
+  default:
+    break;
+  }
+}
+200193e2:	4770      	bx	lr
+200193e4:	200194a8 	.word	0x200194a8
+
+200193e8 <_GLOBAL__sub_I__hook_init>:
+      mWriteIdx(0)
+200193e8:	4b04      	ldr	r3, [pc, #16]	; (200193fc <_GLOBAL__sub_I__hook_init+0x14>)
+200193ea:	2200      	movs	r2, #0
+200193ec:	2100      	movs	r1, #0
+200193ee:	e9c3 2202 	strd	r2, r2, [r3, #8]
+200193f2:	601a      	str	r2, [r3, #0]
+200193f4:	6059      	str	r1, [r3, #4]
+200193f6:	611a      	str	r2, [r3, #16]
+200193f8:	4770      	bx	lr
+200193fa:	bf00      	nop
+200193fc:	200194a8 	.word	0x200194a8
+
+20019400 <memset>:
+20019400:	0783      	lsls	r3, r0, #30
+20019402:	b530      	push	{r4, r5, lr}
+20019404:	d048      	beq.n	20019498 <memset+0x98>
+20019406:	1e54      	subs	r4, r2, #1
+20019408:	2a00      	cmp	r2, #0
+2001940a:	d03f      	beq.n	2001948c <memset+0x8c>
+2001940c:	b2ca      	uxtb	r2, r1
+2001940e:	4603      	mov	r3, r0
+20019410:	e001      	b.n	20019416 <memset+0x16>
+20019412:	3c01      	subs	r4, #1
+20019414:	d33a      	bcc.n	2001948c <memset+0x8c>
+20019416:	f803 2b01 	strb.w	r2, [r3], #1
+2001941a:	079d      	lsls	r5, r3, #30
+2001941c:	d1f9      	bne.n	20019412 <memset+0x12>
+2001941e:	2c03      	cmp	r4, #3
+20019420:	d92d      	bls.n	2001947e <memset+0x7e>
+20019422:	b2cd      	uxtb	r5, r1
+20019424:	ea45 2505 	orr.w	r5, r5, r5, lsl #8
+20019428:	2c0f      	cmp	r4, #15
+2001942a:	ea45 4505 	orr.w	r5, r5, r5, lsl #16
+2001942e:	d936      	bls.n	2001949e <memset+0x9e>
+20019430:	f1a4 0210 	sub.w	r2, r4, #16
+20019434:	f022 0c0f 	bic.w	ip, r2, #15
+20019438:	f103 0e20 	add.w	lr, r3, #32
+2001943c:	44e6      	add	lr, ip
+2001943e:	ea4f 1c12 	mov.w	ip, r2, lsr #4
+20019442:	f103 0210 	add.w	r2, r3, #16
+20019446:	e942 5504 	strd	r5, r5, [r2, #-16]
+2001944a:	e942 5502 	strd	r5, r5, [r2, #-8]
+2001944e:	3210      	adds	r2, #16
+20019450:	4572      	cmp	r2, lr
+20019452:	d1f8      	bne.n	20019446 <memset+0x46>
+20019454:	f10c 0201 	add.w	r2, ip, #1
+20019458:	f014 0f0c 	tst.w	r4, #12
+2001945c:	eb03 1202 	add.w	r2, r3, r2, lsl #4
+20019460:	f004 0c0f 	and.w	ip, r4, #15
+20019464:	d013      	beq.n	2001948e <memset+0x8e>
+20019466:	f1ac 0304 	sub.w	r3, ip, #4
+2001946a:	f023 0303 	bic.w	r3, r3, #3
+2001946e:	3304      	adds	r3, #4
+20019470:	4413      	add	r3, r2
+20019472:	f842 5b04 	str.w	r5, [r2], #4
+20019476:	4293      	cmp	r3, r2
+20019478:	d1fb      	bne.n	20019472 <memset+0x72>
+2001947a:	f00c 0403 	and.w	r4, ip, #3
+2001947e:	b12c      	cbz	r4, 2001948c <memset+0x8c>
+20019480:	b2ca      	uxtb	r2, r1
+20019482:	441c      	add	r4, r3
+20019484:	f803 2b01 	strb.w	r2, [r3], #1
+20019488:	429c      	cmp	r4, r3
+2001948a:	d1fb      	bne.n	20019484 <memset+0x84>
+2001948c:	bd30      	pop	{r4, r5, pc}
+2001948e:	4664      	mov	r4, ip
+20019490:	4613      	mov	r3, r2
+20019492:	2c00      	cmp	r4, #0
+20019494:	d1f4      	bne.n	20019480 <memset+0x80>
+20019496:	e7f9      	b.n	2001948c <memset+0x8c>
+20019498:	4603      	mov	r3, r0
+2001949a:	4614      	mov	r4, r2
+2001949c:	e7bf      	b.n	2001941e <memset+0x1e>
+2001949e:	461a      	mov	r2, r3
+200194a0:	46a4      	mov	ip, r4
+200194a2:	e7e0      	b.n	20019466 <memset+0x66>

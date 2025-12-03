@@ -1,0 +1,713 @@
+
+/Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/albedo.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+20019040 <_text_start>:
+__attribute__((weak))
+void _hook_process(float *xn, uint32_t frames)
+{
+  (void)xn;
+  (void)frames;
+}
+20019040:	4770      	bx	lr
+
+20019042 <_hook_suspend>:
+
+__attribute__((weak))
+void _hook_suspend(void)
+{
+
+}
+20019042:	4770      	bx	lr
+__attribute__((weak))
+void _hook_param(uint8_t index, int32_t value)
+{
+  (void)index;
+  (void)value;
+}
+20019044:	4770      	bx	lr
+
+20019046 <_hook_resume>:
+20019046:	4770      	bx	lr
+}
+20019048:	4770      	bx	lr
+
+2001904a <_entry>:
+{
+2001904a:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+    *(bss_p++) = 0;
+2001904e:	4a0e      	ldr	r2, [pc, #56]	; (20019088 <_entry+0x3e>)
+  const size_t count = __init_array_end - __init_array_start;
+20019050:	4d0e      	ldr	r5, [pc, #56]	; (2001908c <_entry+0x42>)
+20019052:	4c0f      	ldr	r4, [pc, #60]	; (20019090 <_entry+0x46>)
+{
+20019054:	4606      	mov	r6, r0
+    *(bss_p++) = 0;
+20019056:	480f      	ldr	r0, [pc, #60]	; (20019094 <_entry+0x4a>)
+{
+20019058:	460f      	mov	r7, r1
+    *(bss_p++) = 0;
+2001905a:	1a12      	subs	r2, r2, r0
+2001905c:	2100      	movs	r1, #0
+2001905e:	f000 fa41 	bl	200194e4 <memset>
+  const size_t count = __init_array_end - __init_array_start;
+20019062:	1b64      	subs	r4, r4, r5
+20019064:	10a4      	asrs	r4, r4, #2
+  for (size_t i = 0; i<count; ++i) {
+20019066:	f04f 0800 	mov.w	r8, #0
+2001906a:	45a0      	cmp	r8, r4
+2001906c:	d105      	bne.n	2001907a <_entry+0x30>
+  _hook_init(platform, api);
+2001906e:	4639      	mov	r1, r7
+20019070:	4630      	mov	r0, r6
+20019072:	f000 fa1f 	bl	200194b4 <_hook_init>
+}
+20019076:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+    __init_fptr init_p = (__init_fptr)__init_array_start[i];
+2001907a:	f855 3b04 	ldr.w	r3, [r5], #4
+    if (init_p != NULL)
+2001907e:	b103      	cbz	r3, 20019082 <_entry+0x38>
+      init_p();
+20019080:	4798      	blx	r3
+  for (size_t i = 0; i<count; ++i) {
+20019082:	f108 0801 	add.w	r8, r8, #1
+20019086:	e7f0      	b.n	2001906a <_entry+0x20>
+20019088:	200195c4 	.word	0x200195c4
+2001908c:	20019040 	.word	0x20019040
+20019090:	20019040 	.word	0x20019040
+20019094:	20019588 	.word	0x20019588
+
+20019098 <_ZN6Albedo4InitEmm>:
+#define AP6_OFF (D5_OFF + D5_LEN + 1)
+#define D6_OFF (AP6_OFF + AP6_LEN + 1)
+
+// Total used: ~32k samples. 64k buffer is plenty.
+
+void Albedo::Init(uint32_t platform, uint32_t api) {
+20019098:	b510      	push	{r4, lr}
+2001909a:	4604      	mov	r4, r0
+  (void)platform;
+  (void)api;
+
+  delay_ram = s_delay_ram;
+2001909c:	4809      	ldr	r0, [pc, #36]	; (200190c4 <_ZN6Albedo4InitEmm+0x2c>)
+2001909e:	6020      	str	r0, [r4, #0]
+
+  // CRITICAL: Clear buffer to prevent noise bursts
+  for (int i = 0; i < MAX_DELAY_RAM; i++) {
+    delay_ram[i] = 0.0f;
+200190a0:	f44f 2280 	mov.w	r2, #262144	; 0x40000
+200190a4:	2100      	movs	r1, #0
+200190a6:	f000 fa1d 	bl	200194e4 <memset>
+  }
+
+  write_pos = 0;
+200190aa:	2300      	movs	r3, #0
+200190ac:	6063      	str	r3, [r4, #4]
+  decay = 0.5f;
+200190ae:	f04f 537c 	mov.w	r3, #1056964608	; 0x3f000000
+200190b2:	60a3      	str	r3, [r4, #8]
+  diffusion = 0.5f;
+200190b4:	60e3      	str	r3, [r4, #12]
+  mix = 0.5f;
+200190b6:	6123      	str	r3, [r4, #16]
+  mix = 0.5f;
+  damp = 0.0f;
+200190b8:	2300      	movs	r3, #0
+200190ba:	6163      	str	r3, [r4, #20]
+  tank_L = 0.0f;
+200190bc:	61a3      	str	r3, [r4, #24]
+  tank_R = 0.0f;
+200190be:	61e3      	str	r3, [r4, #28]
+}
+200190c0:	bd10      	pop	{r4, pc}
+200190c2:	bf00      	nop
+200190c4:	c0420000 	.word	0xc0420000
+
+200190c8 <_ZN6Albedo7ProcessEPfm>:
+void Albedo::Process(float *xn, uint32_t frames) {
+  float *__restrict x = xn;
+  const float *x_e = x + 2 * frames;
+
+  // Parameters
+  float kDecay = decay * 0.9f + 0.1f; // 0.1 to 1.0 (avoid infinite)
+200190c8:	edd0 6a02 	vldr	s13, [r0, #8]
+200190cc:	eddf 7ae4 	vldr	s15, [pc, #912]	; 20019460 <_ZN6Albedo7ProcessEPfm+0x398>
+200190d0:	ed9f 7ae4 	vldr	s14, [pc, #912]	; 20019464 <_ZN6Albedo7ProcessEPfm+0x39c>
+  if (kDecay > 0.98f)
+    kDecay = 0.98f; // Safety cap
+
+  float kDiff = 0.3f + diffusion * 0.4f; // 0.3 to 0.7
+200190d4:	eddf 4ae4 	vldr	s9, [pc, #912]	; 20019468 <_ZN6Albedo7ProcessEPfm+0x3a0>
+    static float dc_in_R = 0.f, dc_out_R = 0.f;
+
+    float cur_wet_L = tank_L;
+    float cur_wet_R = tank_R;
+
+    dc_out_L = cur_wet_L - dc_in_L + 0.997f * dc_out_L;
+200190d8:	ed9f 0ae4 	vldr	s0, [pc, #912]	; 2001946c <_ZN6Albedo7ProcessEPfm+0x3a4>
+  float kDecay = decay * 0.9f + 0.1f; // 0.1 to 1.0 (avoid infinite)
+200190dc:	eea6 7aa7 	vfma.f32	s14, s13, s15
+void Albedo::Process(float *xn, uint32_t frames) {
+200190e0:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+  if (kDecay > 0.98f)
+200190e4:	eddf 7ae2 	vldr	s15, [pc, #904]	; 20019470 <_ZN6Albedo7ProcessEPfm+0x3a8>
+  float kDiff = 0.3f + diffusion * 0.4f; // 0.3 to 0.7
+200190e8:	eddf 6ae2 	vldr	s13, [pc, #904]	; 20019474 <_ZN6Albedo7ProcessEPfm+0x3ac>
+  if (fade < 1.0f)
+200190ec:	4ce2      	ldr	r4, [pc, #904]	; (20019478 <_ZN6Albedo7ProcessEPfm+0x3b0>)
+    kDecay = 0.98f; // Safety cap
+200190ee:	eeb4 7a67 	vcmp.f32	s14, s15
+200190f2:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+200190f6:	bfc8      	it	gt
+200190f8:	eeb0 7a67 	vmovgt.f32	s14, s15
+  float kDiff = 0.3f + diffusion * 0.4f; // 0.3 to 0.7
+200190fc:	edd0 7a03 	vldr	s15, [r0, #12]
+20019100:	ed94 5a01 	vldr	s10, [r4, #4]
+20019104:	edd4 5a02 	vldr	s11, [r4, #8]
+20019108:	edd4 3a03 	vldr	s7, [r4, #12]
+2001910c:	ed94 2a04 	vldr	s4, [r4, #16]
+20019110:	ed94 4a05 	vldr	s8, [r4, #20]
+20019114:	edd4 2a06 	vldr	s5, [r4, #24]
+  float kDamp =
+20019118:	eef7 1a00 	vmov.f32	s3, #112	; 0x3f800000  1.0
+  float kDiff = 0.3f + diffusion * 0.4f; // 0.3 to 0.7
+2001911c:	eee7 4aa6 	vfma.f32	s9, s15, s13
+  const float *x_e = x + 2 * frames;
+20019120:	eb01 03c2 	add.w	r3, r1, r2, lsl #3
+    float buf1 = s_delay_ram[AP1_OFF + idx1];
+20019124:	4ad5      	ldr	r2, [pc, #852]	; (2001947c <_ZN6Albedo7ProcessEPfm+0x3b4>)
+  float kDamp =
+20019126:	eef6 6a00 	vmov.f32	s13, #96	; 0x3f000000  0.5
+2001912a:	eeb0 1a61 	vmov.f32	s2, s3
+2001912e:	eea7 1ae6 	vfms.f32	s2, s15, s13
+    uint32_t idx1 = write_pos % AP1_LEN;
+20019132:	f04f 0a95 	mov.w	sl, #149	; 0x95
+    uint32_t idx2 = write_pos % AP2_LEN;
+20019136:	f240 1975 	movw	r9, #373	; 0x175
+  if (fade < 1.0f)
+2001913a:	edd4 7a00 	vldr	s15, [r4]
+2001913e:	eef4 7ae1 	vcmpe.f32	s15, s3
+20019142:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+    fade += 0.005f;
+20019146:	bf48      	it	mi
+20019148:	ed9f 6acd 	vldrmi	s12, [pc, #820]	; 20019480 <_ZN6Albedo7ProcessEPfm+0x3b8>
+void Albedo::Process(float *xn, uint32_t frames) {
+2001914c:	ed2d 8b04 	vpush	{d8-d9}
+    fade += 0.005f;
+20019150:	bf48      	it	mi
+20019152:	ee77 7a86 	vaddmi.f32	s15, s15, s12
+void Albedo::Process(float *xn, uint32_t frames) {
+20019156:	b083      	sub	sp, #12
+    fade += 0.005f;
+20019158:	bf48      	it	mi
+2001915a:	edc4 7a00 	vstrmi	s15, [r4]
+    float wetL = dc_out_L;
+    float wetR = dc_out_R;
+
+    // Mix
+    float m = mix;
+    *x++ = (in_L * (1.0f - m) + wetL * m) * fade;
+2001915e:	edd4 0a00 	vldr	s1, [r4]
+  const float *x_e = x + 2 * frames;
+20019162:	9301      	str	r3, [sp, #4]
+    float ap1_w = ap1_in + ap1_out * -0.5f;
+20019164:	eebe 3a00 	vmov.f32	s6, #224	; 0xbf000000 -0.5
+    *x++ = (in_L * (1.0f - m) + wetL * m) * fade;
+20019168:	2300      	movs	r3, #0
+    uint32_t idxD1 = write_pos % D1_LEN;
+2001916a:	f241 1e65 	movw	lr, #4453	; 0x1165
+    uint32_t idxD2 = write_pos % D2_LEN;
+2001916e:	f640 6cb9 	movw	ip, #3769	; 0xeb9
+  for (; x != x_e;) {
+20019172:	9d01      	ldr	r5, [sp, #4]
+20019174:	42a9      	cmp	r1, r5
+20019176:	f101 0608 	add.w	r6, r1, #8
+2001917a:	f000 814c 	beq.w	20019416 <_ZN6Albedo7ProcessEPfm+0x34e>
+    float ap1_out = read_delay(delay_ram, write_pos, AP1_LEN);
+2001917e:	e9d0 5300 	ldrd	r5, r3, [r0]
+    float in_R = *(x + 1);
+20019182:	ed91 8a01 	vldr	s16, [r1, #4]
+    float in_L = *x;
+20019186:	ed56 8a02 	vldr	s17, [r6, #-8]
+  uint32_t r_pos = (w_pos - offset) & (MAX_DELAY_RAM - 1);
+2001918a:	f1a3 0195 	sub.w	r1, r3, #149	; 0x95
+2001918e:	b289      	uxth	r1, r1
+  return ram[r_pos];
+20019190:	eb05 0181 	add.w	r1, r5, r1, lsl #2
+    float ap1_w = ap1_in + ap1_out * -0.5f;
+20019194:	edd1 7a00 	vldr	s15, [r1]
+    float in_mono = (in_L + in_R) * 0.5f;
+20019198:	ee38 9a88 	vadd.f32	s18, s17, s16
+    float ap1_w = ap1_in + ap1_out * -0.5f;
+2001919c:	ee67 7a83 	vmul.f32	s15, s15, s6
+  ram[w_pos & (MAX_DELAY_RAM - 1)] = val;
+200191a0:	b299      	uxth	r1, r3
+    float ap1_w = ap1_in + ap1_out * -0.5f;
+200191a2:	eee9 7a26 	vfma.f32	s15, s18, s13
+  ram[w_pos & (MAX_DELAY_RAM - 1)] = val;
+200191a6:	eb05 0581 	add.w	r5, r5, r1, lsl #2
+    uint32_t idx1 = write_pos % AP1_LEN;
+200191aa:	fbb3 f1fa 	udiv	r1, r3, sl
+200191ae:	fb0a 3111 	mls	r1, sl, r1, r3
+  ram[w_pos & (MAX_DELAY_RAM - 1)] = val;
+200191b2:	edc5 7a00 	vstr	s15, [r5]
+    float buf1 = s_delay_ram[AP1_OFF + idx1];
+200191b6:	eb02 0181 	add.w	r1, r2, r1, lsl #2
+200191ba:	ed91 6a00 	vldr	s12, [r1]
+    float w1 = in_mono + buf1 * -0.5f;
+200191be:	ee66 7a03 	vmul.f32	s15, s12, s6
+    uint32_t idx3 = write_pos % AP3_LEN;
+200191c2:	f240 2533 	movw	r5, #563	; 0x233
+    float w1 = in_mono + buf1 * -0.5f;
+200191c6:	eee9 7a26 	vfma.f32	s15, s18, s13
+    uint32_t idxAP5 = write_pos % AP5_LEN;
+200191ca:	f640 0705 	movw	r7, #2053	; 0x805
+    uint32_t idxAP6 = write_pos % AP6_LEN;
+200191ce:	f240 6bd3 	movw	fp, #1747	; 0x6d3
+    lpL = outD1 * (1.0f - kDamp) + lpL * kDamp;
+200191d2:	ee21 5a05 	vmul.f32	s10, s2, s10
+    s_delay_ram[AP1_OFF + idx1] = w1;
+200191d6:	edc1 7a00 	vstr	s15, [r1]
+    uint32_t idx2 = write_pos % AP2_LEN;
+200191da:	fbb3 f1f9 	udiv	r1, r3, r9
+200191de:	fb09 3111 	mls	r1, r9, r1, r3
+    float out1 = buf1 + w1 * 0.5f;
+200191e2:	eea7 6aa6 	vfma.f32	s12, s15, s13
+    float buf2 = s_delay_ram[AP2_OFF + idx2];
+200191e6:	3196      	adds	r1, #150	; 0x96
+200191e8:	eb02 0181 	add.w	r1, r2, r1, lsl #2
+200191ec:	edd1 7a00 	vldr	s15, [r1]
+    float w2 = out1 + buf2 * -0.5f;
+200191f0:	eea7 6a83 	vfma.f32	s12, s15, s6
+    lpR = outD4 * (1.0f - kDamp) + lpR * kDamp;
+200191f4:	ee61 5a25 	vmul.f32	s11, s2, s11
+    s_delay_ram[AP2_OFF + idx2] = w2;
+200191f8:	ed81 6a00 	vstr	s12, [r1]
+    uint32_t idx3 = write_pos % AP3_LEN;
+200191fc:	fbb3 f1f5 	udiv	r1, r3, r5
+20019200:	fb05 3111 	mls	r1, r5, r1, r3
+    float out2 = buf2 + w2 * 0.5f;
+20019204:	eee6 7a26 	vfma.f32	s15, s12, s13
+    float buf3 = s_delay_ram[AP3_OFF + idx3];
+20019208:	f501 7103 	add.w	r1, r1, #524	; 0x20c
+2001920c:	eb02 0181 	add.w	r1, r2, r1, lsl #2
+20019210:	ed91 6a00 	vldr	s12, [r1]
+    float w3 = out2 + buf3 * -0.5f;
+20019214:	eee6 7a03 	vfma.f32	s15, s12, s6
+    uint32_t idx4 = write_pos % AP4_LEN;
+20019218:	f240 35b9 	movw	r5, #953	; 0x3b9
+    s_delay_ram[AP3_OFF + idx3] = w3;
+2001921c:	edc1 7a00 	vstr	s15, [r1]
+    uint32_t idx4 = write_pos % AP4_LEN;
+20019220:	fbb3 f1f5 	udiv	r1, r3, r5
+20019224:	fb05 3111 	mls	r1, r5, r1, r3
+    float out3 = buf3 + w3 * 0.5f;
+20019228:	eea7 6aa6 	vfma.f32	s12, s15, s13
+    float buf4 = s_delay_ram[AP4_OFF + idx4];
+2001922c:	f501 6188 	add.w	r1, r1, #1088	; 0x440
+20019230:	eb02 0181 	add.w	r1, r2, r1, lsl #2
+20019234:	edd1 7a00 	vldr	s15, [r1]
+    float w4 = out3 + buf4 * -0.5f;
+20019238:	eea7 6a83 	vfma.f32	s12, s15, s6
+    float out4 = buf4 + w4 * 0.5f;
+2001923c:	eee6 7a26 	vfma.f32	s15, s12, s13
+    s_delay_ram[AP4_OFF + idx4] = w4;
+20019240:	ed81 6a00 	vstr	s12, [r1]
+    float tL_in = in_tank + tank_R * kDecay;
+20019244:	ed90 9a07 	vldr	s18, [r0, #28]
+    uint32_t idxD1 = write_pos % D1_LEN;
+20019248:	fbb3 f1fe 	udiv	r1, r3, lr
+    float tL_in = in_tank + tank_R * kDecay;
+2001924c:	eeb0 6a67 	vmov.f32	s12, s15
+20019250:	eea9 6a07 	vfma.f32	s12, s18, s14
+    uint32_t idxD1 = write_pos % D1_LEN;
+20019254:	fb0e 3111 	mls	r1, lr, r1, r3
+    s_delay_ram[D1_OFF + idxD1] = tL_in;
+20019258:	f201 75fa 	addw	r5, r1, #2042	; 0x7fa
+2001925c:	eb02 0585 	add.w	r5, r2, r5, lsl #2
+    outD1 = s_delay_ram[D1_OFF + ((idxD1 + 1) % D1_LEN)];
+20019260:	3101      	adds	r1, #1
+    s_delay_ram[D1_OFF + idxD1] = tL_in;
+20019262:	ed85 6a00 	vstr	s12, [r5]
+    outD1 = s_delay_ram[D1_OFF + ((idxD1 + 1) % D1_LEN)];
+20019266:	fbb1 f5fe 	udiv	r5, r1, lr
+2001926a:	fb0e 1115 	mls	r1, lr, r5, r1
+2001926e:	f201 71fa 	addw	r1, r1, #2042	; 0x7fa
+20019272:	eb02 0181 	add.w	r1, r2, r1, lsl #2
+    lpL = outD1 * (1.0f - kDamp) + lpL * kDamp;
+20019276:	ed91 9a00 	vldr	s18, [r1]
+    uint32_t idxD2 = write_pos % D2_LEN;
+2001927a:	fbb3 f1fc 	udiv	r1, r3, ip
+    lpL = outD1 * (1.0f - kDamp) + lpL * kDamp;
+2001927e:	ee31 6ac1 	vsub.f32	s12, s3, s2
+    uint32_t idxD2 = write_pos % D2_LEN;
+20019282:	fb0c 3111 	mls	r1, ip, r1, r3
+    lpL = outD1 * (1.0f - kDamp) + lpL * kDamp;
+20019286:	eea6 5a09 	vfma.f32	s10, s12, s18
+    s_delay_ram[D2_OFF + idxD2] = lpL;
+2001928a:	f501 55cb 	add.w	r5, r1, #6496	; 0x1960
+2001928e:	eb02 0585 	add.w	r5, r2, r5, lsl #2
+    float outD2 = s_delay_ram[D2_OFF + ((idxD2 + 1) % D2_LEN)];
+20019292:	3101      	adds	r1, #1
+    s_delay_ram[D2_OFF + idxD2] = lpL;
+20019294:	ed85 5a00 	vstr	s10, [r5]
+    uint32_t idxAP5 = write_pos % AP5_LEN;
+20019298:	fbb3 f5f7 	udiv	r5, r3, r7
+2001929c:	fb07 3515 	mls	r5, r7, r5, r3
+    float bufAP5 = s_delay_ram[AP5_OFF + idxAP5];
+200192a0:	f505 5520 	add.w	r5, r5, #10240	; 0x2800
+    float outD2 = s_delay_ram[D2_OFF + ((idxD2 + 1) % D2_LEN)];
+200192a4:	fbb1 f7fc 	udiv	r7, r1, ip
+200192a8:	fb0c 1117 	mls	r1, ip, r7, r1
+    float bufAP5 = s_delay_ram[AP5_OFF + idxAP5];
+200192ac:	351a      	adds	r5, #26
+    float outD2 = s_delay_ram[D2_OFF + ((idxD2 + 1) % D2_LEN)];
+200192ae:	f501 51cb 	add.w	r1, r1, #6496	; 0x1960
+    float bufAP5 = s_delay_ram[AP5_OFF + idxAP5];
+200192b2:	eb02 0585 	add.w	r5, r2, r5, lsl #2
+    float outD2 = s_delay_ram[D2_OFF + ((idxD2 + 1) % D2_LEN)];
+200192b6:	eb02 0181 	add.w	r1, r2, r1, lsl #2
+    float bufAP5 = s_delay_ram[AP5_OFF + idxAP5];
+200192ba:	ed95 9a00 	vldr	s18, [r5]
+    float wAP5 = outD2 + bufAP5 * -kDiff;
+200192be:	edd1 9a00 	vldr	s19, [r1]
+200192c2:	eee4 9ac9 	vfms.f32	s19, s9, s18
+    s_delay_ram[D3_OFF + idxD3] = outAP5;
+200192c6:	f243 0720 	movw	r7, #12320	; 0x3020
+    s_delay_ram[AP5_OFF + idxAP5] = wAP5;
+200192ca:	edc5 9a00 	vstr	s19, [r5]
+    float outAP5 = bufAP5 + wAP5 * kDiff;
+200192ce:	eea4 9aa9 	vfma.f32	s18, s9, s19
+    uint32_t idxD3 = write_pos % D3_LEN;
+200192d2:	f241 5517 	movw	r5, #5399	; 0x1517
+200192d6:	fbb3 f1f5 	udiv	r1, r3, r5
+200192da:	fb05 3111 	mls	r1, r5, r1, r3
+    s_delay_ram[D3_OFF + idxD3] = outAP5;
+200192de:	eb01 0807 	add.w	r8, r1, r7
+200192e2:	eb02 0888 	add.w	r8, r2, r8, lsl #2
+    float outD3 = s_delay_ram[D3_OFF + ((idxD3 + 1) % D3_LEN)];
+200192e6:	3101      	adds	r1, #1
+    s_delay_ram[D3_OFF + idxD3] = outAP5;
+200192e8:	ed88 9a00 	vstr	s18, [r8]
+    float outD3 = s_delay_ram[D3_OFF + ((idxD3 + 1) % D3_LEN)];
+200192ec:	fbb1 f8f5 	udiv	r8, r1, r5
+200192f0:	fb05 1818 	mls	r8, r5, r8, r1
+200192f4:	4447      	add	r7, r8
+200192f6:	eb02 0787 	add.w	r7, r2, r7, lsl #2
+200192fa:	ed97 9a00 	vldr	s18, [r7]
+    uint32_t idxD4 = write_pos % D4_LEN;
+200192fe:	f241 3545 	movw	r5, #4933	; 0x1345
+    float tR_in = in_tank + tank_L * kDecay;
+20019302:	eee7 7a09 	vfma.f32	s15, s14, s18
+    uint32_t idxD4 = write_pos % D4_LEN;
+20019306:	fbb3 f1f5 	udiv	r1, r3, r5
+    s_delay_ram[D4_OFF + idxD4] = tR_in;
+2001930a:	f244 5738 	movw	r7, #17720	; 0x4538
+    uint32_t idxD4 = write_pos % D4_LEN;
+2001930e:	fb05 3111 	mls	r1, r5, r1, r3
+    s_delay_ram[D4_OFF + idxD4] = tR_in;
+20019312:	eb01 0807 	add.w	r8, r1, r7
+20019316:	eb02 0888 	add.w	r8, r2, r8, lsl #2
+    float outD4 = s_delay_ram[D4_OFF + ((idxD4 + 1) % D4_LEN)];
+2001931a:	3101      	adds	r1, #1
+    tank_L = outD3;
+2001931c:	ed80 9a06 	vstr	s18, [r0, #24]
+    s_delay_ram[D4_OFF + idxD4] = tR_in;
+20019320:	edc8 7a00 	vstr	s15, [r8]
+    float outD4 = s_delay_ram[D4_OFF + ((idxD4 + 1) % D4_LEN)];
+20019324:	fbb1 f8f5 	udiv	r8, r1, r5
+20019328:	fb05 1818 	mls	r8, r5, r8, r1
+2001932c:	4447      	add	r7, r8
+2001932e:	eb02 0787 	add.w	r7, r2, r7, lsl #2
+    lpR = outD4 * (1.0f - kDamp) + lpR * kDamp;
+20019332:	edd7 7a00 	vldr	s15, [r7]
+    uint32_t idxD5 = write_pos % D5_LEN;
+20019336:	f640 475b 	movw	r7, #3163	; 0xc5b
+    lpR = outD4 * (1.0f - kDamp) + lpR * kDamp;
+2001933a:	eee6 5a27 	vfma.f32	s11, s12, s15
+    s_delay_ram[D5_OFF + idxD5] = lpR;
+2001933e:	f645 087e 	movw	r8, #22654	; 0x587e
+    uint32_t idxD5 = write_pos % D5_LEN;
+20019342:	fbb3 f1f7 	udiv	r1, r3, r7
+20019346:	fb07 3111 	mls	r1, r7, r1, r3
+    s_delay_ram[D5_OFF + idxD5] = lpR;
+2001934a:	eb01 0508 	add.w	r5, r1, r8
+2001934e:	eb02 0585 	add.w	r5, r2, r5, lsl #2
+20019352:	edc5 5a00 	vstr	s11, [r5]
+    float outD5 = s_delay_ram[D5_OFF + ((idxD5 + 1) % D5_LEN)];
+20019356:	3101      	adds	r1, #1
+    uint32_t idxAP6 = write_pos % AP6_LEN;
+20019358:	fbb3 f5fb 	udiv	r5, r3, fp
+2001935c:	fb0b 3515 	mls	r5, fp, r5, r3
+    float bufAP6 = s_delay_ram[AP6_OFF + idxAP6];
+20019360:	f505 45c9 	add.w	r5, r5, #25728	; 0x6480
+    float outD5 = s_delay_ram[D5_OFF + ((idxD5 + 1) % D5_LEN)];
+20019364:	fbb1 fbf7 	udiv	fp, r1, r7
+20019368:	fb07 111b 	mls	r1, r7, fp, r1
+2001936c:	4441      	add	r1, r8
+    float bufAP6 = s_delay_ram[AP6_OFF + idxAP6];
+2001936e:	355a      	adds	r5, #90	; 0x5a
+20019370:	eb02 0585 	add.w	r5, r2, r5, lsl #2
+    float outD5 = s_delay_ram[D5_OFF + ((idxD5 + 1) % D5_LEN)];
+20019374:	eb02 0181 	add.w	r1, r2, r1, lsl #2
+    float bufAP6 = s_delay_ram[AP6_OFF + idxAP6];
+20019378:	edd5 7a00 	vldr	s15, [r5]
+    float wAP6 = outD5 + bufAP6 * -kDiff;
+2001937c:	ed91 6a00 	vldr	s12, [r1]
+20019380:	eea4 6ae7 	vfms.f32	s12, s9, s15
+    s_delay_ram[D6_OFF + idxD6] = outAP6;
+20019384:	f646 37ae 	movw	r7, #27566	; 0x6bae
+    float outAP6 = bufAP6 + wAP6 * kDiff;
+20019388:	eee4 7a86 	vfma.f32	s15, s9, s12
+    s_delay_ram[AP6_OFF + idxAP6] = wAP6;
+2001938c:	ed85 6a00 	vstr	s12, [r5]
+    uint32_t idxD6 = write_pos % D6_LEN;
+20019390:	f241 05b1 	movw	r5, #4273	; 0x10b1
+20019394:	fbb3 f1f5 	udiv	r1, r3, r5
+20019398:	fb05 3111 	mls	r1, r5, r1, r3
+    s_delay_ram[D6_OFF + idxD6] = outAP6;
+2001939c:	eb01 0807 	add.w	r8, r1, r7
+200193a0:	eb02 0888 	add.w	r8, r2, r8, lsl #2
+    float outD6 = s_delay_ram[D6_OFF + ((idxD6 + 1) % D6_LEN)];
+200193a4:	3101      	adds	r1, #1
+    s_delay_ram[D6_OFF + idxD6] = outAP6;
+200193a6:	edc8 7a00 	vstr	s15, [r8]
+    float outD6 = s_delay_ram[D6_OFF + ((idxD6 + 1) % D6_LEN)];
+200193aa:	fbb1 f8f5 	udiv	r8, r1, r5
+200193ae:	fb05 1818 	mls	r8, r5, r8, r1
+200193b2:	4447      	add	r7, r8
+200193b4:	eb02 0787 	add.w	r7, r2, r7, lsl #2
+200193b8:	ed97 9a00 	vldr	s18, [r7]
+    tank_R = outD6;
+200193bc:	ed80 9a07 	vstr	s18, [r0, #28]
+    float cur_wet_L = tank_L;
+200193c0:	edd0 9a06 	vldr	s19, [r0, #24]
+    float m = mix;
+200193c4:	edd0 7a04 	vldr	s15, [r0, #16]
+    dc_out_R = cur_wet_R - dc_in_R + 0.997f * dc_out_R;
+200193c8:	ee39 4a44 	vsub.f32	s8, s18, s8
+    dc_out_L = cur_wet_L - dc_in_L + 0.997f * dc_out_L;
+200193cc:	ee79 3ae3 	vsub.f32	s7, s19, s7
+    dc_out_R = cur_wet_R - dc_in_R + 0.997f * dc_out_R;
+200193d0:	eea2 4a80 	vfma.f32	s8, s5, s0
+    float outD1 = s_delay_ram[D1_OFF + ((write_pos - D1_LEN + 1 + D1_LEN) %
+200193d4:	3301      	adds	r3, #1
+  for (; x != x_e;) {
+200193d6:	4631      	mov	r1, r6
+    dc_out_L = cur_wet_L - dc_in_L + 0.997f * dc_out_L;
+200193d8:	eee2 3a00 	vfma.f32	s7, s4, s0
+    dc_out_R = cur_wet_R - dc_in_R + 0.997f * dc_out_R;
+200193dc:	eef0 2a44 	vmov.f32	s5, s8
+    *x++ = (in_L * (1.0f - m) + wetL * m) * fade;
+200193e0:	ee23 6aa7 	vmul.f32	s12, s7, s15
+200193e4:	ee31 4ae7 	vsub.f32	s8, s3, s15
+    *x++ = (in_R * (1.0f - m) + wetR * m) * fade;
+200193e8:	ee62 7aa7 	vmul.f32	s15, s5, s15
+    *x++ = (in_L * (1.0f - m) + wetL * m) * fade;
+200193ec:	eea4 6a28 	vfma.f32	s12, s8, s17
+    *x++ = (in_R * (1.0f - m) + wetR * m) * fade;
+200193f0:	eee4 7a08 	vfma.f32	s15, s8, s16
+    *x++ = (in_L * (1.0f - m) + wetL * m) * fade;
+200193f4:	ee26 6a20 	vmul.f32	s12, s12, s1
+    *x++ = (in_R * (1.0f - m) + wetR * m) * fade;
+200193f8:	ee60 7aa7 	vmul.f32	s15, s1, s15
+    dc_out_L = cur_wet_L - dc_in_L + 0.997f * dc_out_L;
+200193fc:	eeb0 2a63 	vmov.f32	s4, s7
+    *x++ = (in_L * (1.0f - m) + wetL * m) * fade;
+20019400:	ed06 6a02 	vstr	s12, [r6, #-8]
+    *x++ = (in_R * (1.0f - m) + wetR * m) * fade;
+20019404:	ed46 7a01 	vstr	s15, [r6, #-4]
+    dc_in_R = cur_wet_R;
+20019408:	eeb0 4a49 	vmov.f32	s8, s18
+
+    write_pos++;
+2001940c:	6043      	str	r3, [r0, #4]
+    dc_in_L = cur_wet_L;
+2001940e:	eef0 3a69 	vmov.f32	s7, s19
+  for (; x != x_e;) {
+20019412:	2301      	movs	r3, #1
+20019414:	e6ad      	b.n	20019172 <_ZN6Albedo7ProcessEPfm+0xaa>
+20019416:	b15b      	cbz	r3, 20019430 <_ZN6Albedo7ProcessEPfm+0x368>
+20019418:	ed84 5a01 	vstr	s10, [r4, #4]
+2001941c:	edc4 5a02 	vstr	s11, [r4, #8]
+20019420:	edc4 3a03 	vstr	s7, [r4, #12]
+20019424:	ed84 2a04 	vstr	s4, [r4, #16]
+20019428:	ed84 4a05 	vstr	s8, [r4, #20]
+2001942c:	edc4 2a06 	vstr	s5, [r4, #24]
+  // Simply adding a tiny offset to the feedback path is safer.
+  // We'll rely on the DC blocker to remove it from output.
+  // Actually, let's just use a very small number addition in the loop if
+  // needed. But Cortex-M4 usually has FTZ enabled. Let's ensure we don't have
+  // NaN.
+  if (isnan(tank_L))
+20019430:	edd0 7a06 	vldr	s15, [r0, #24]
+20019434:	eef4 7a67 	vcmp.f32	s15, s15
+    tank_L = 0.f;
+  if (isnan(tank_R))
+20019438:	edd0 7a07 	vldr	s15, [r0, #28]
+  if (isnan(tank_L))
+2001943c:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+    tank_L = 0.f;
+20019440:	bf68      	it	vs
+20019442:	2300      	movvs	r3, #0
+  if (isnan(tank_R))
+20019444:	eef4 7a67 	vcmp.f32	s15, s15
+    tank_L = 0.f;
+20019448:	bf68      	it	vs
+2001944a:	6183      	strvs	r3, [r0, #24]
+  if (isnan(tank_R))
+2001944c:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+    tank_R = 0.f;
+20019450:	bf64      	itt	vs
+20019452:	2300      	movvs	r3, #0
+20019454:	61c3      	strvs	r3, [r0, #28]
+}
+20019456:	b003      	add	sp, #12
+20019458:	ecbd 8b04 	vpop	{d8-d9}
+2001945c:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+20019460:	3f666666 	.word	0x3f666666
+20019464:	3dcccccd 	.word	0x3dcccccd
+20019468:	3e99999a 	.word	0x3e99999a
+2001946c:	3f7f3b64 	.word	0x3f7f3b64
+20019470:	3f7ae148 	.word	0x3f7ae148
+20019474:	3ecccccd 	.word	0x3ecccccd
+20019478:	20019588 	.word	0x20019588
+2001947c:	c0420000 	.word	0xc0420000
+20019480:	3ba3d70a 	.word	0x3ba3d70a
+
+20019484 <_ZN6Albedo7OnParamEhl>:
+
+void Albedo::OnParam(uint8_t index, int32_t value) {
+  float val_f = (float)value * 0.01f; // 0-100 -> 0.0-1.0
+20019484:	ee07 2a90 	vmov	s15, r2
+20019488:	ed9f 7a09 	vldr	s14, [pc, #36]	; 200194b0 <_ZN6Albedo7OnParamEhl+0x2c>
+2001948c:	eef8 7ae7 	vcvt.f32.s32	s15, s15
+  switch (index) {
+20019490:	2901      	cmp	r1, #1
+  float val_f = (float)value * 0.01f; // 0-100 -> 0.0-1.0
+20019492:	ee67 7a87 	vmul.f32	s15, s15, s14
+  switch (index) {
+20019496:	d005      	beq.n	200194a4 <_ZN6Albedo7OnParamEhl+0x20>
+20019498:	2903      	cmp	r1, #3
+2001949a:	d006      	beq.n	200194aa <_ZN6Albedo7OnParamEhl+0x26>
+2001949c:	b939      	cbnz	r1, 200194ae <_ZN6Albedo7OnParamEhl+0x2a>
+  case k_user_revfx_param_time: // Decay
+    decay = val_f;
+2001949e:	edc0 7a02 	vstr	s15, [r0, #8]
+    break;
+200194a2:	4770      	bx	lr
+  case k_user_revfx_param_depth: // Diffusion
+    diffusion = val_f;
+200194a4:	edc0 7a03 	vstr	s15, [r0, #12]
+    break;
+200194a8:	4770      	bx	lr
+  case k_user_revfx_param_shift_depth: // Mix
+    mix = val_f;
+200194aa:	edc0 7a04 	vstr	s15, [r0, #16]
+    break;
+  default:
+    break;
+  }
+}
+200194ae:	4770      	bx	lr
+200194b0:	3c23d70a 	.word	0x3c23d70a
+
+200194b4 <_hook_init>:
+
+extern "C" {
+void REVFX_INIT(uint32_t platform, uint32_t api) {
+200194b4:	460a      	mov	r2, r1
+  s_albedo.Init(platform, api);
+200194b6:	4601      	mov	r1, r0
+200194b8:	4801      	ldr	r0, [pc, #4]	; (200194c0 <_hook_init+0xc>)
+200194ba:	f7ff bded 	b.w	20019098 <_ZN6Albedo4InitEmm>
+200194be:	bf00      	nop
+200194c0:	200195a4 	.word	0x200195a4
+
+200194c4 <_hook_process>:
+}
+void REVFX_PROCESS(float *xn, uint32_t frames) { s_albedo.Process(xn, frames); }
+200194c4:	460a      	mov	r2, r1
+200194c6:	4601      	mov	r1, r0
+200194c8:	4801      	ldr	r0, [pc, #4]	; (200194d0 <_hook_process+0xc>)
+200194ca:	f7ff bdfd 	b.w	200190c8 <_ZN6Albedo7ProcessEPfm>
+200194ce:	bf00      	nop
+200194d0:	200195a4 	.word	0x200195a4
+
+200194d4 <_hook_param>:
+void REVFX_PARAM(uint8_t index, int32_t value) {
+200194d4:	460a      	mov	r2, r1
+  s_albedo.OnParam(index, value);
+200194d6:	4601      	mov	r1, r0
+200194d8:	4801      	ldr	r0, [pc, #4]	; (200194e0 <_hook_param+0xc>)
+200194da:	f7ff bfd3 	b.w	20019484 <_ZN6Albedo7OnParamEhl>
+200194de:	bf00      	nop
+200194e0:	200195a4 	.word	0x200195a4
+
+200194e4 <memset>:
+200194e4:	0783      	lsls	r3, r0, #30
+200194e6:	b530      	push	{r4, r5, lr}
+200194e8:	d048      	beq.n	2001957c <memset+0x98>
+200194ea:	1e54      	subs	r4, r2, #1
+200194ec:	2a00      	cmp	r2, #0
+200194ee:	d03f      	beq.n	20019570 <memset+0x8c>
+200194f0:	b2ca      	uxtb	r2, r1
+200194f2:	4603      	mov	r3, r0
+200194f4:	e001      	b.n	200194fa <memset+0x16>
+200194f6:	3c01      	subs	r4, #1
+200194f8:	d33a      	bcc.n	20019570 <memset+0x8c>
+200194fa:	f803 2b01 	strb.w	r2, [r3], #1
+200194fe:	079d      	lsls	r5, r3, #30
+20019500:	d1f9      	bne.n	200194f6 <memset+0x12>
+20019502:	2c03      	cmp	r4, #3
+20019504:	d92d      	bls.n	20019562 <memset+0x7e>
+20019506:	b2cd      	uxtb	r5, r1
+20019508:	ea45 2505 	orr.w	r5, r5, r5, lsl #8
+2001950c:	2c0f      	cmp	r4, #15
+2001950e:	ea45 4505 	orr.w	r5, r5, r5, lsl #16
+20019512:	d936      	bls.n	20019582 <memset+0x9e>
+20019514:	f1a4 0210 	sub.w	r2, r4, #16
+20019518:	f022 0c0f 	bic.w	ip, r2, #15
+2001951c:	f103 0e20 	add.w	lr, r3, #32
+20019520:	44e6      	add	lr, ip
+20019522:	ea4f 1c12 	mov.w	ip, r2, lsr #4
+20019526:	f103 0210 	add.w	r2, r3, #16
+2001952a:	e942 5504 	strd	r5, r5, [r2, #-16]
+2001952e:	e942 5502 	strd	r5, r5, [r2, #-8]
+20019532:	3210      	adds	r2, #16
+20019534:	4572      	cmp	r2, lr
+20019536:	d1f8      	bne.n	2001952a <memset+0x46>
+20019538:	f10c 0201 	add.w	r2, ip, #1
+2001953c:	f014 0f0c 	tst.w	r4, #12
+20019540:	eb03 1202 	add.w	r2, r3, r2, lsl #4
+20019544:	f004 0c0f 	and.w	ip, r4, #15
+20019548:	d013      	beq.n	20019572 <memset+0x8e>
+2001954a:	f1ac 0304 	sub.w	r3, ip, #4
+2001954e:	f023 0303 	bic.w	r3, r3, #3
+20019552:	3304      	adds	r3, #4
+20019554:	4413      	add	r3, r2
+20019556:	f842 5b04 	str.w	r5, [r2], #4
+2001955a:	4293      	cmp	r3, r2
+2001955c:	d1fb      	bne.n	20019556 <memset+0x72>
+2001955e:	f00c 0403 	and.w	r4, ip, #3
+20019562:	b12c      	cbz	r4, 20019570 <memset+0x8c>
+20019564:	b2ca      	uxtb	r2, r1
+20019566:	441c      	add	r4, r3
+20019568:	f803 2b01 	strb.w	r2, [r3], #1
+2001956c:	429c      	cmp	r4, r3
+2001956e:	d1fb      	bne.n	20019568 <memset+0x84>
+20019570:	bd30      	pop	{r4, r5, pc}
+20019572:	4664      	mov	r4, ip
+20019574:	4613      	mov	r3, r2
+20019576:	2c00      	cmp	r4, #0
+20019578:	d1f4      	bne.n	20019564 <memset+0x80>
+2001957a:	e7f9      	b.n	20019570 <memset+0x8c>
+2001957c:	4603      	mov	r3, r0
+2001957e:	4614      	mov	r4, r2
+20019580:	e7bf      	b.n	20019502 <memset+0x1e>
+20019582:	461a      	mov	r2, r3
+20019584:	46a4      	mov	ip, r4
+20019586:	e7e0      	b.n	2001954a <memset+0x66>

@@ -1,0 +1,28 @@
+{
+    "header": {
+        "platform": "minilogue-xd",
+        "module": "mod",
+        "api": "1.1-0",
+        "dev_id": 0,
+        "prg_id": 0,
+        "version": "1.0-0",
+        "name": "Stator",
+        "num_param": 2,
+        "params": [
+            [
+                "Speed",
+                0,
+                100,
+                "%"
+            ],
+            [
+                "Depth",
+                0,
+                100,
+                "%"
+            ]
+        ],
+        "author": "Antigravity",
+        "copyright": "Copyright (c) 2023 Antigravity"
+    }
+}

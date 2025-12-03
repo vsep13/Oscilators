@@ -1,0 +1,307 @@
+Archive member included to satisfy reference by file (symbol)
+
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-wf_sqrt.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o (sqrtf)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-ef_sqrt.o)
+                              /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-wf_sqrt.o) (__ieee754_sqrtf)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-errno.o)
+                              /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-wf_sqrt.o) (__errno)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-impure.o)
+                              /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-errno.o) (_impure_ptr)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o (memset)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+SRAM             0x0000000020019000 0x0000000000003000 xr
+SDRAM            0x00000000c0420000 0x0000000000260000 rw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+LOAD /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+
+.hooks          0x0000000020019000       0x40
+                0x0000000020019000                . = ALIGN (0x4)
+                0x0000000020019000                _hooks_start = .
+ *(.hooks)
+ .hooks         0x0000000020019000       0x40 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+                0x0000000020019040                . = ALIGN (0x4)
+                0x0000000020019040                _hooks_end = .
+
+.init_array     0x0000000020019040        0x0
+                0x0000000020019040                . = ALIGN (0x4)
+                0x0000000020019040                PROVIDE (__init_array_start = .)
+ *(SORT_BY_NAME(.init_array.*))
+ *(.init_array*)
+                0x0000000020019040                . = ALIGN (0x4)
+                0x0000000020019040                PROVIDE (__init_array_end = .)
+
+.text           0x0000000020019040      0x440
+                0x0000000020019040                . = ALIGN (0x4)
+                0x0000000020019040                _text_start = .
+ *(.text)
+ .text          0x0000000020019040       0x58 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+                0x0000000020019042                _hook_suspend
+                0x0000000020019046                _hook_resume
+                0x000000002001904a                _entry
+ .text          0x0000000020019098      0x2ec /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+                0x0000000020019098                Albedo::Process(float*, unsigned long)
+                0x00000000200192e0                Albedo::OnParam(unsigned char, long)
+                0x000000002001932c                _hook_init
+                0x0000000020019364                _hook_process
+                0x0000000020019374                _hook_param
+ .text          0x0000000020019384        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-wf_sqrt.o)
+ .text          0x0000000020019384        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-ef_sqrt.o)
+ .text          0x0000000020019384        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-errno.o)
+ .text          0x0000000020019384        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-impure.o)
+ .text          0x0000000020019384        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+ *(.text.*)
+ .text.sqrtf    0x0000000020019384       0x44 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-wf_sqrt.o)
+                0x0000000020019384                sqrtf
+ .text.__ieee754_sqrtf
+                0x00000000200193c8        0x8 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-ef_sqrt.o)
+                0x00000000200193c8                __ieee754_sqrtf
+ .text.__errno  0x00000000200193d0        0xc /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-errno.o)
+                0x00000000200193d0                __errno
+ .text.memset   0x00000000200193dc       0xa4 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+                0x00000000200193dc                memset
+ *(.glue_7)
+ .glue_7        0x0000000020019480        0x0 linker stubs
+ *(.glue_7t)
+ .glue_7t       0x0000000020019480        0x0 linker stubs
+ *(.gcc*)
+                0x0000000020019480                . = ALIGN (0x4)
+                0x0000000020019480                _text_end = .
+
+.vfp11_veneer   0x0000000020019480        0x0
+ .vfp11_veneer  0x0000000020019480        0x0 linker stubs
+
+.v4_bx          0x0000000020019480        0x0
+ .v4_bx         0x0000000020019480        0x0 linker stubs
+
+.iplt           0x0000000020019480        0x0
+ .iplt          0x0000000020019480        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+
+.rodata         0x0000000020019480        0x4
+                0x0000000020019480                . = ALIGN (0x4)
+                0x0000000020019480                _rodata_start = .
+ *(.rodata)
+ *(.rodata.*)
+ .rodata._global_impure_ptr
+                0x0000000020019480        0x4 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-impure.o)
+                0x0000000020019480                _global_impure_ptr
+                0x0000000020019484                . = ALIGN (0x4)
+                0x0000000020019484                _rodata_end = .
+
+.rel.dyn        0x0000000020019484        0x0
+ .rel.iplt      0x0000000020019484        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+
+.data           0x0000000020019488      0x438
+                0x0000000020019488                . = ALIGN (0x8)
+                0x0000000020019488                _data_start = .
+ *(.data)
+ .data          0x0000000020019488        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+ .data          0x0000000020019488        0x4 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+ *fill*         0x000000002001948c        0x4 
+ .data          0x0000000020019490        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-wf_sqrt.o)
+ .data          0x0000000020019490        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-ef_sqrt.o)
+ .data          0x0000000020019490        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-errno.o)
+ .data          0x0000000020019490        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-impure.o)
+ .data          0x0000000020019490        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+ *(.data.*)
+ .data._impure_ptr
+                0x0000000020019490        0x4 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-impure.o)
+                0x0000000020019490                _impure_ptr
+ *fill*         0x0000000020019494        0x4 
+ .data.impure_data
+                0x0000000020019498      0x428 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-impure.o)
+                0x00000000200198c0                . = ALIGN (0x8)
+                0x00000000200198c0                _data_end = .
+
+.igot.plt       0x00000000200198c0        0x0
+ .igot.plt      0x00000000200198c0        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+
+.bss            0x00000000200198c0      0x19c
+                0x00000000200198c0                . = ALIGN (0x4)
+                0x00000000200198c0                _bss_start = .
+ *(.bss)
+ .bss           0x00000000200198c0        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+ .bss           0x00000000200198c0      0x19c /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+ .bss           0x0000000020019a5c        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-wf_sqrt.o)
+ .bss           0x0000000020019a5c        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-ef_sqrt.o)
+ .bss           0x0000000020019a5c        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-errno.o)
+ .bss           0x0000000020019a5c        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-impure.o)
+ .bss           0x0000000020019a5c        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+ *(.bss.*)
+ *(COMMON)
+                0x0000000020019a5c                . = ALIGN (0x4)
+                0x0000000020019a5c                _bss_end = .
+
+.ARM.extab      0x0000000020019a5c        0x0
+                0x0000000020019a5c                . = ALIGN (0x4)
+                0x0000000020019a5c                __extab_start = .
+ *(.ARM.extab* .gnu.linkonce.armextab.*)
+                0x0000000020019a5c                . = ALIGN (0x4)
+                0x0000000020019a5c                __extab_end = .
+
+.ARM.exidx      0x0000000020019a5c        0x0
+                0x0000000020019a5c                __exidx_start = .
+ *(.ARM.exidx* .gnu.linkonce.armexidx.*)
+                0x0000000020019a5c                __exidx_end = .
+
+.eh_frame_hdr   0x0000000020019a5c        0x0
+                0x0000000020019a5c                . = ALIGN (0x4)
+                0x0000000020019a5c                _eh_frame_hdr_start = .
+ *(.eh_frame_hdr)
+                0x0000000020019a5c                . = ALIGN (0x4)
+                0x0000000020019a5c                _eh_frame_hdr_end = .
+
+.eh_frame       0x0000000020019a5c        0x0
+                0x0000000020019a5c                . = ALIGN (0x4)
+                0x0000000020019a5c                _eh_frame_start = .
+ *(.eh_frame)
+                0x0000000020019a5c                . = ALIGN (0x4)
+                0x0000000020019a5c                _eh_frame_end = .
+
+.sdram          0x00000000c0420000    0x5dc00
+                0x00000000c0420000                . = ALIGN (0x4)
+                0x00000000c0420000                _usr_sdram_start = .
+ *(.sdram*)
+ .sdram         0x00000000c0420000    0x5dc00 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+                0x00000000c0420000                s_delay_ram
+                0x00000000c047dc00                . = ALIGN (0x4)
+                0x00000000c047dc00                _usr_sdram_end = .
+LOAD /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/ld/osc_api.syms
+                0x000000000800f000                k_osc_api_version = 0x800f000
+                0x000000000800f004                k_osc_api_platform = 0x800f004
+                0x000000000800f100                midi_to_hz_lut_f = 0x800f100
+                0x000000000800f360                sqrtm2log_lut_f = 0x800f360
+                0x000000000800f764                tanpi_lut_f = 0x800f764
+                0x000000000800fb68                log_lut_f = 0x800fb68
+                0x000000000800ff6c                bitres_lut_f = 0x800ff6c
+                0x0000000008010170                wt_par_lut_f = 0x8010170
+                0x0000000008010f8c                wt_par_notes = 0x8010f8c
+                0x0000000008010f94                wt_sqr_lut_f = 0x8010f94
+                0x0000000008011db0                wt_sqr_notes = 0x8011db0
+                0x0000000008011db8                wt_saw_lut_f = 0x8011db8
+                0x0000000008012bd4                wt_saw_notes = 0x8012bd4
+                0x0000000008012bdc                wt_sine_lut_f = 0x8012bdc
+                0x0000000008012de0                schetzen_lut_f = 0x8012de0
+                0x0000000008012fe4                cubicsat_lut_f = 0x8012fe4
+                0x00000000080131e8                wavesA = 0x80131e8
+                0x000000000801546c                wavesB = 0x801546c
+                0x00000000080174ec                wavesC = 0x80174ec
+                0x000000000801915c                wavesD = 0x801915c
+                0x000000000801abc4                wavesE = 0x801abc4
+                0x000000000801ca3c                wavesF = 0x801ca3c
+                0x000000000801eabc                _osc_mcu_hash = 0x801eabc
+                0x000000000801eac8                _osc_bl_saw_idx = 0x801eac8
+                0x000000000801ebb0                _osc_bl_sqr_idx = 0x801ebb0
+                0x000000000801ec98                _osc_bl_par_idx = 0x801ec98
+                0x000000000801ed80                _osc_rand = 0x801ed80
+                0x000000000801edb8                _osc_white = 0x801edb8
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a
+START GROUP
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m+fp/hard/libgcc.a
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc.a
+END GROUP
+OUTPUT(/Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/albedo.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000     0x21e5
+ .debug_info    0x0000000000000000      0x44e /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+ .debug_info    0x000000000000044e     0x1d97 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+
+.debug_abbrev   0x0000000000000000      0x5fb
+ .debug_abbrev  0x0000000000000000      0x209 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+ .debug_abbrev  0x0000000000000209      0x3f2 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+
+.debug_loc      0x0000000000000000      0x5db
+ .debug_loc     0x0000000000000000       0x91 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+ .debug_loc     0x0000000000000091      0x54a /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+
+.debug_aranges  0x0000000000000000       0x40
+ .debug_aranges
+                0x0000000000000000       0x20 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+ .debug_aranges
+                0x0000000000000020       0x20 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+
+.debug_ranges   0x0000000000000000       0xf0
+ .debug_ranges  0x0000000000000000       0x18 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+ .debug_ranges  0x0000000000000018       0xd8 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+
+.debug_line     0x0000000000000000      0x92f
+ .debug_line    0x0000000000000000      0x2b7 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+ .debug_line    0x00000000000002b7      0x678 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+
+.debug_str      0x0000000000000000     0x1043
+ .debug_str     0x0000000000000000      0x3b0 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+                                        0x421 (size before relaxing)
+ .debug_str     0x00000000000003b0      0xc93 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+                                        0xe59 (size before relaxing)
+
+.comment        0x0000000000000000       0x49
+ .comment       0x0000000000000000       0x49 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+                                         0x4a (size before relaxing)
+ .comment       0x0000000000000049       0x4a /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+
+.ARM.attributes
+                0x0000000000000000       0x34
+ .ARM.attributes
+                0x0000000000000000       0x34 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+ .ARM.attributes
+                0x0000000000000034       0x34 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+ .ARM.attributes
+                0x0000000000000068       0x34 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-wf_sqrt.o)
+ .ARM.attributes
+                0x000000000000009c       0x34 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-ef_sqrt.o)
+ .ARM.attributes
+                0x00000000000000d0       0x34 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-errno.o)
+ .ARM.attributes
+                0x0000000000000104       0x34 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-impure.o)
+ .ARM.attributes
+                0x0000000000000138       0x34 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+
+.debug_frame    0x0000000000000000      0x1c4
+ .debug_frame   0x0000000000000000       0x80 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+ .debug_frame   0x0000000000000080       0x94 /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+ .debug_frame   0x0000000000000114       0x44 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-wf_sqrt.o)
+ .debug_frame   0x0000000000000158       0x20 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-ef_sqrt.o)
+ .debug_frame   0x0000000000000178       0x20 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-errno.o)
+ .debug_frame   0x0000000000000198       0x2c /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+
+Cross Reference Table
+
+Symbol                                            File
+Albedo::OnParam(unsigned char, long)              /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+Albedo::Process(float*, unsigned long)            /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+__errno                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-errno.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-wf_sqrt.o)
+__ieee754_sqrtf                                   /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-ef_sqrt.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-wf_sqrt.o)
+__init_array_end                                  /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+__init_array_start                                /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+_bss_end                                          /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+_bss_start                                        /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+_entry                                            /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+_global_impure_ptr                                /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-impure.o)
+_hook_init                                        /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+_hook_param                                       /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+_hook_process                                     /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+_hook_resume                                      /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+_hook_suspend                                     /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+_impure_ptr                                       /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-impure.o)
+                                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-errno.o)
+memset                                            /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libg.a(lib_a-memset.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/_unit.o
+s_delay_ram                                       /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o
+sqrtf                                             /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(lib_a-wf_sqrt.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_revfx/albedo/build/obj/albedo.o

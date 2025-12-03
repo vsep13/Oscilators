@@ -1,0 +1,266 @@
+Archive member included to satisfy reference by file (symbol)
+
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o (__aeabi_fmul)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o (__aeabi_fsub)
+/opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                              /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o (__aeabi_fcmplt)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+SRAM             0x0000000020017800 0x0000000000001800 xr
+SDRAM            0x00000000c0400000 0x0000000000020000 rw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+LOAD /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+
+.hooks          0x0000000020017800       0x40
+                0x0000000020017800                . = ALIGN (0x4)
+                0x0000000020017800                _hooks_start = .
+ *(.hooks)
+ .hooks         0x0000000020017800       0x40 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+                0x0000000020017840                . = ALIGN (0x4)
+                0x0000000020017840                _hooks_end = .
+
+.init_array     0x0000000020017840        0x0
+                0x0000000020017840                . = ALIGN (0x4)
+                0x0000000020017840                PROVIDE (__init_array_start = .)
+ *(SORT_BY_NAME(.init_array.*))
+ *(.init_array*)
+                0x0000000020017840                . = ALIGN (0x4)
+                0x0000000020017840                PROVIDE (__init_array_end = .)
+
+.text           0x0000000020017840      0x8bc
+                0x0000000020017840                . = ALIGN (0x4)
+                0x0000000020017840                _text_start = .
+ *(.text)
+ .text          0x0000000020017840       0xd4 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+                0x0000000020017840                _entry
+                0x00000000200178e4                _hook_suspend
+                0x00000000200178f0                _hook_resume
+ .text          0x0000000020017914      0x378 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+                0x0000000020017914                Shift::Init(unsigned long, unsigned long)
+                0x000000002001794c                Shift::Process(float const*, float*, float const*, float*, unsigned long)
+                0x0000000020017bcc                Shift::OnParam(unsigned char, long)
+                0x0000000020017c18                _hook_init
+                0x0000000020017c38                _hook_process
+                0x0000000020017c68                _hook_param
+ .text          0x0000000020017c8c      0x168 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+                0x0000000020017c8c                __mulsf3
+                0x0000000020017c8c                __aeabi_fmul
+ .text          0x0000000020017df4      0x21c /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                0x0000000020017df4                __aeabi_frsub
+                0x0000000020017dfc                __aeabi_fsub
+                0x0000000020017dfc                __subsf3
+                0x0000000020017e00                __aeabi_fadd
+                0x0000000020017e00                __addsf3
+                0x0000000020017f60                __aeabi_ui2f
+                0x0000000020017f60                __floatunsisf
+                0x0000000020017f68                __floatsisf
+                0x0000000020017f68                __aeabi_i2f
+                0x0000000020017f84                __aeabi_ul2f
+                0x0000000020017f84                __floatundisf
+                0x0000000020017f94                __aeabi_l2f
+                0x0000000020017f94                __floatdisf
+ .text          0x0000000020018010       0xec /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                0x0000000020018010                __gesf2
+                0x0000000020018010                __gtsf2
+                0x0000000020018018                __ltsf2
+                0x0000000020018018                __lesf2
+                0x0000000020018020                __nesf2
+                0x0000000020018020                __eqsf2
+                0x0000000020018020                __cmpsf2
+                0x0000000020018080                __aeabi_cfrcmple
+                0x0000000020018088                __aeabi_cfcmpeq
+                0x0000000020018088                __aeabi_cfcmple
+                0x0000000020018098                __aeabi_fcmpeq
+                0x00000000200180ac                __aeabi_fcmplt
+                0x00000000200180c0                __aeabi_fcmple
+                0x00000000200180d4                __aeabi_fcmpge
+                0x00000000200180e8                __aeabi_fcmpgt
+ *(.text.*)
+ *(.glue_7)
+ .glue_7        0x00000000200180fc        0x0 linker stubs
+ *(.glue_7t)
+ .glue_7t       0x00000000200180fc        0x0 linker stubs
+ *(.gcc*)
+                0x00000000200180fc                . = ALIGN (0x4)
+                0x00000000200180fc                _text_end = .
+
+.vfp11_veneer   0x00000000200180fc        0x0
+ .vfp11_veneer  0x00000000200180fc        0x0 linker stubs
+
+.v4_bx          0x00000000200180fc        0x0
+ .v4_bx         0x00000000200180fc        0x0 linker stubs
+
+.iplt           0x00000000200180fc        0x0
+ .iplt          0x00000000200180fc        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+
+.rodata         0x00000000200180fc        0x4
+                0x00000000200180fc                . = ALIGN (0x4)
+                0x00000000200180fc                _rodata_start = .
+ *(.rodata)
+ .rodata        0x00000000200180fc        0x4 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+ *(.rodata.*)
+                0x0000000020018100                . = ALIGN (0x4)
+                0x0000000020018100                _rodata_end = .
+
+.data           0x0000000020018100        0x0
+                0x0000000020018100                . = ALIGN (0x8)
+                0x0000000020018100                _data_start = .
+ *(.data)
+ .data          0x0000000020018100        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+ .data          0x0000000020018100        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+ .data          0x0000000020018100        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .data          0x0000000020018100        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .data          0x0000000020018100        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+ *(.data.*)
+                0x0000000020018100                . = ALIGN (0x8)
+                0x0000000020018100                _data_end = .
+
+.igot.plt       0x0000000020018100        0x0
+ .igot.plt      0x0000000020018100        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+
+.bss            0x0000000020018100       0x10
+                0x0000000020018100                . = ALIGN (0x4)
+                0x0000000020018100                _bss_start = .
+ *(.bss)
+ .bss           0x0000000020018100        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+ .bss           0x0000000020018100       0x10 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+ .bss           0x0000000020018110        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .bss           0x0000000020018110        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .bss           0x0000000020018110        0x0 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+ *(.bss.*)
+ *(COMMON)
+                0x0000000020018110                . = ALIGN (0x4)
+                0x0000000020018110                _bss_end = .
+
+.ARM.extab      0x0000000020018110        0x0
+                0x0000000020018110                . = ALIGN (0x4)
+                0x0000000020018110                __extab_start = .
+ *(.ARM.extab* .gnu.linkonce.armextab.*)
+ .ARM.extab     0x0000000020018110        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+                0x0000000020018110                . = ALIGN (0x4)
+                0x0000000020018110                __extab_end = .
+
+.ARM.exidx      0x0000000020018110        0x8
+                0x0000000020018110                __exidx_start = .
+ *(.ARM.exidx* .gnu.linkonce.armexidx.*)
+ .ARM.exidx     0x0000000020018110        0x8 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+                                         0x30 (size before relaxing)
+                0x0000000020018118                __exidx_end = .
+
+.rel.dyn        0x0000000020018118        0x0
+ .rel.iplt      0x0000000020018118        0x0 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+
+.eh_frame_hdr   0x0000000020018118        0x0
+                0x0000000020018118                . = ALIGN (0x4)
+                0x0000000020018118                _eh_frame_hdr_start = .
+ *(.eh_frame_hdr)
+                0x0000000020018118                . = ALIGN (0x4)
+                0x0000000020018118                _eh_frame_hdr_end = .
+
+.eh_frame       0x0000000020018118        0x0
+                0x0000000020018118                . = ALIGN (0x4)
+                0x0000000020018118                _eh_frame_start = .
+ *(.eh_frame)
+                0x0000000020018118                . = ALIGN (0x4)
+                0x0000000020018118                _eh_frame_end = .
+
+.sdram          0x00000000c0400000        0x0
+                0x00000000c0400000                . = ALIGN (0x4)
+                0x00000000c0400000                _usr_sdram_start = .
+ *(.sdram*)
+                0x00000000c0400000                . = ALIGN (0x4)
+                0x00000000c0400000                _usr_sdram_end = .
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libm.a
+START GROUP
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a
+LOAD /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp/libc.a
+END GROUP
+OUTPUT(/Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/shift.elf elf32-littlearm)
+LOAD linker stubs
+
+.comment        0x0000000000000000       0x49
+ .comment       0x0000000000000000       0x49 /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+                                         0x4a (size before relaxing)
+ .comment       0x0000000000000049       0x4a /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+
+.ARM.attributes
+                0x0000000000000000       0x2e
+ .ARM.attributes
+                0x0000000000000000       0x2e /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+ .ARM.attributes
+                0x000000000000002e       0x2e /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+ .ARM.attributes
+                0x000000000000005c       0x1e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .ARM.attributes
+                0x000000000000007a       0x1e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .ARM.attributes
+                0x0000000000000098       0x1e /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+
+.debug_frame    0x0000000000000000      0x138
+ .debug_frame   0x0000000000000000       0x24 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+ .debug_frame   0x0000000000000024       0x4c /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+ .debug_frame   0x0000000000000070       0xc8 /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+
+Cross Reference Table
+
+Symbol                                            File
+Shift::Init(unsigned long, unsigned long)         /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+Shift::OnParam(unsigned char, long)               /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+Shift::Process(float const*, float*, float const*, float*, unsigned long) /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+__addsf3                                          /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__aeabi_cfcmpeq                                   /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_cfcmple                                   /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_cfrcmple                                  /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_fadd                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+__aeabi_fcmpeq                                    /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_fcmpge                                    /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+__aeabi_fcmpgt                                    /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_fcmple                                    /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__aeabi_fcmplt                                    /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+__aeabi_fmul                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+__aeabi_frsub                                     /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__aeabi_fsub                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+__aeabi_i2f                                       /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+__aeabi_l2f                                       /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__aeabi_ui2f                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__aeabi_ul2f                                      /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__cmpsf2                                          /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__eqsf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__floatdisf                                       /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__floatsisf                                       /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__floatundisf                                     /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__floatunsisf                                     /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+__gesf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__gtsf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__init_array_end                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+__init_array_start                                /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+__lesf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__ltsf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__mulsf3                                          /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_mulsf3.o)
+__nesf2                                           /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_cmpsf2.o)
+__subsf3                                          /opt/homebrew/Cellar/arm-gcc-bin@10/10.3-2021.10_1/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/libgcc.a(_arm_addsubsf3.o)
+_bss_end                                          /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+_bss_start                                        /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+_entry                                            /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+_hook_init                                        /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+_hook_param                                       /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+_hook_process                                     /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/shift.o
+                                                  /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+_hook_resume                                      /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
+_hook_suspend                                     /Users/paul/Documents/GitHub/Oscilllators/my_modfx/shift/build/obj/_unit.o
